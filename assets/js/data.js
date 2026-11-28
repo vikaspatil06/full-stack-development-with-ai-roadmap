@@ -1,5 +1,5 @@
 window.FSAI = {
-  "total": 127,
+  "total": 150,
   "modules": [
     {
       "id": "B",
@@ -7,7 +7,7 @@ window.FSAI = {
       "title": "Basics — Start From Zero",
       "desc": "True-beginner foundations: HTML, CSS and JavaScript from a blank file, Python from zero, Git and VS Code. No prior knowledge assumed — if you have never written a line of code, start here.",
       "meta": [
-        "Weeks 1–2 • 27 Nov – 10 Dec",
+        "Weeks 1–2 • 1 – 14 Dec",
         "Skills: HTML • CSS • JS • Python • Git • VS Code"
       ],
       "track": "basics",
@@ -19,7 +19,7 @@ window.FSAI = {
       "title": "DSA — Data Structures & Algorithms",
       "desc": "The interview filter. Patterns, not memorization: complexity, arrays, strings, recursion, linked lists, stacks, trees, heaps, graphs and DP — on Striver’s A2Z sheet with LeetCode practice, a mistake log, spaced re-solves and a Sunday contest. Runs daily alongside the full-stack track.",
       "meta": [
-        "Weeks 1–12 • 27 Nov – 18 Feb",
+        "Weeks 1–20 • 1 Dec – 19 Apr",
         "Spine: Striver A2Z • Practice: LeetCode"
       ],
       "track": "dsa",
@@ -31,7 +31,7 @@ window.FSAI = {
       "title": "Foundations — How the Web Actually Works",
       "desc": "HTTP, the browser rendering path, semantic HTML, the CSS box model, and JavaScript as behaviour. The base everything else stands on.",
       "meta": [
-        "Weeks 3–4 • 11 – 24 Dec",
+        "Weeks 6–7 • 5 – 18 Jan",
         "Files: index.html • style.css • app.js"
       ],
       "track": "frontend",
@@ -43,7 +43,7 @@ window.FSAI = {
       "title": "JavaScript Deep + Modern Frontend",
       "desc": "From JS that works to JS you can reason about — ES6+, async, state — then React, because that is what full-stack roles actually ask for.",
       "meta": [
-        "Weeks 5–6 • 25 Dec – 7 Jan",
+        "Weeks 8–10 • 19 Jan – 8 Feb",
         "Files: learn.js • sync.js • mastery.js"
       ],
       "track": "frontend",
@@ -55,7 +55,7 @@ window.FSAI = {
       "title": "Python Fluency — The Language Skillzify Teaches & Uses",
       "desc": "Python is both the subject and a tool: it generates Skillzify's flowcharts and it's the language of AI. Learn it to advanced level, in PyCharm.",
       "meta": [
-        "Weeks 7–8 • 8 – 21 Jan",
+        "Weeks 11–12 • 9 – 22 Feb",
         "Files: flowchart-gen.py • flowchart-algo.py"
       ],
       "track": "backend",
@@ -67,7 +67,7 @@ window.FSAI = {
       "title": "Backend — Node.js & Express, Properly",
       "desc": "Skillzify's entire backend is one 41KB server.js. By the end of this module you should be able to write it — and explain every protection inside it.",
       "meta": [
-        "Weeks 9–11 • 22 Jan – 11 Feb",
+        "Weeks 13–15 • 23 Feb – 15 Mar",
         "Files: server.js • package.json • .env"
       ],
       "track": "backend",
@@ -79,7 +79,7 @@ window.FSAI = {
       "title": "Data & Auth — Firebase, plus SQL",
       "desc": "Firestore's merge rules are the cleverest part of Skillzify. Learn them deeply — then learn relational data, because most companies do not run on Firestore.",
       "meta": [
-        "Weeks 12–13 • 12 – 25 Feb",
+        "Weeks 16–17 • 16 – 29 Mar",
         "Files: auth.js • sync.js • firestore.rules"
       ],
       "track": "database",
@@ -91,7 +91,7 @@ window.FSAI = {
       "title": "AI Engineering — From Gemini Calls to RAG Systems ★",
       "desc": "The longest module, on purpose. Skillzify already does real AI engineering — failover, rotation, caps. This module teaches the concepts underneath, plus the RAG stack sold elsewhere as 'AI full stack'.",
       "meta": [
-        "Weeks 14–17 • 26 Feb – 25 Mar",
+        "Weeks 18–20 • 30 Mar – 19 Apr",
         "Files: ai.js • server.js AI routes • 15 modes"
       ],
       "track": "ai",
@@ -103,7 +103,7 @@ window.FSAI = {
       "title": "Product Tools — Editor, In-Browser Runtime & Diagrams",
       "desc": "The 'how does the compiler run Python with no server?' module. Short, fascinating, and what makes Skillzify different from a tutorial site.",
       "meta": [
-        "Week 18 • 26 Mar – 1 Apr",
+        "Week 21 • 20 – 26 Apr",
         "Files: compiler.html • Pyodide • CodeMirror • Mermaid"
       ],
       "track": "frontend",
@@ -115,7 +115,7 @@ window.FSAI = {
       "title": "Android — Kotlin & Jetpack Compose",
       "desc": "Same product, second platform, same Firebase backend. Learn it screen by screen in Android Studio, saving Chaquopy for last.",
       "meta": [
-        "Weeks 19–21 • 2 – 22 Apr",
+        "Weeks 22–24 • 27 Apr – 17 May",
         "Files: android/ • Gradle 8.10.2 • JDK 17"
       ],
       "track": "android",
@@ -127,7 +127,7 @@ window.FSAI = {
       "title": "DevOps, Cloud & Shipping Like a Professional",
       "desc": "You already use GitHub Actions, Render and GA4 — now understand them line by line, and add the AWS/Docker literacy internships expect.",
       "meta": [
-        "Weeks 22–25 • 23 Apr – 20 May",
+        "Weeks 25–27 • 18 May – 7 Jun",
         "Files: build-apk.yml • render.yaml • SECURITY.md"
       ],
       "track": "devops",
@@ -139,11 +139,35 @@ window.FSAI = {
       "title": "M9 — Industry Add-Ons",
       "desc": "The industry layer on top of the Skillzify stack: React hooks, TypeScript, SQL deep, Vitest/Jest testing, system design for interviews, AWS basics, Docker Compose, Next.js, WebSockets and web performance. The tools job descriptions ask for, sequenced after the core stack.",
       "meta": [
-        "Weeks 26–28 • 21 May – 9 Jun",
+        "Weeks 28–30 • 8 – 28 Jun",
         "Skills: React • TypeScript • SQL • AWS • Next.js • Testing"
       ],
       "track": "industry",
       "count": 10
+    },
+    {
+      "id": "S6",
+      "badge": "S6",
+      "title": "Sem 6 — College Pre-Study",
+      "desc": "Pre-study for Semester 6 (college starts Mon 4 Jan 2027), front-loaded into December: Distributed Systems and Resource Management (transparency, logical clocks, consistency, Raft/Paxos, MapReduce), Internet of Things (architecture, sensors, MQTT/CoAP/LoRaWAN, edge vs cloud, security), and academic Artificial Intelligence (agents & PEAS, search incl. A*, logic, Bayesian networks, ML/NLP basics — the theory under Module 5). No exact syllabus yet, so standard topic coverage.",
+      "meta": [
+        "Weeks 2–5 • 8 Dec – 4 Jan",
+        "Subjects: Distributed Systems • IoT • AI"
+      ],
+      "track": "sem6",
+      "count": 15
+    },
+    {
+      "id": "P",
+      "badge": "P",
+      "title": "Bio-Rad Project — Patent Landscape",
+      "desc": "The learning track for the Bio-Rad mentored project (SRJ-202610-6218): build a patent landscape and white-space finder for a medical-device area. Patent basics and data sources, collecting with Python, cleaning with pandas, TF-IDF text mining, clustering with scikit-learn, trend and white-space scoring, and a Streamlit dashboard. Studied Dec–Jan, alongside the project itself.",
+      "meta": [
+        "Weeks 4–7 • 22 Dec – 18 Jan",
+        "Skills: patents • pandas • TF-IDF • Streamlit"
+      ],
+      "track": "project",
+      "count": 8
     }
   ],
   "lessons": [
@@ -5837,6 +5861,1547 @@ window.FSAI = {
         [
           "Immutable cache",
           "A Cache-Control setting telling browsers a versioned file will never change at that URL, so it can be cached for a year."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "S6.1",
+      "module": "S6",
+      "moduleTitle": "Sem 6 — College Pre-Study",
+      "title": "Distributed Systems Basics",
+      "sub": "Many computers, one illusion",
+      "mins": 40,
+      "track": "sem6",
+      "url": "lessons/s6-1.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=V81b1fo-Cmg",
+        "title": "The CAP Theorem Explained: The Choice Every Distributed Database Makes",
+        "channel": "SysSketch"
+      },
+      "subtopics": [
+        "1. What is a distributed system?",
+        "2. Transparency: hiding distribution",
+        "3. Scalability and heterogeneity",
+        "4. The CAP theorem: pick two"
+      ],
+      "checks": [
+        [
+          "What is a distributed system in one exam-ready sentence?",
+          "A collection of independent computers that communicate by message passing and appear to users as a single coherent system, with no shared memory or global clock."
+        ],
+        [
+          "Name any four types of transparency and what each hides.",
+          "Access hides data representation differences, location hides where a resource is, replication hides that copies exist, and failure hides failures and recovery from the user."
+        ],
+        [
+          "What are the three dimensions of scalability?",
+          "Size scalability for more users and resources, geographical scalability for far-apart users, and administrative scalability for many managing organisations."
+        ],
+        [
+          "State the CAP theorem and explain the real choice it forces.",
+          "A system can guarantee at most two of Consistency, Availability and Partition tolerance. Since partitions happen anyway, the real choice is CP versus AP when a partition occurs."
+        ]
+      ],
+      "cards": [
+        [
+          "Distributed system",
+          "Independent computers communicating by messages that appear to users as one coherent system, with no shared memory or global clock."
+        ],
+        [
+          "Transparency",
+          "Hiding distribution details such as location, replication and failure so users see one simple system."
+        ],
+        [
+          "Scalability",
+          "The ability to grow in size, geography and administration without performance collapsing."
+        ],
+        [
+          "Heterogeneity",
+          "Diversity of hardware, operating systems, networks and languages in one system, hidden by middleware and standards."
+        ],
+        [
+          "CAP theorem",
+          "At most two of Consistency, Availability and Partition tolerance can be guaranteed together in a distributed data system."
+        ],
+        [
+          "Partition tolerance",
+          "The system continues operating even when the network splits into groups that cannot communicate."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "S6.2",
+      "module": "S6",
+      "moduleTitle": "Sem 6 — College Pre-Study",
+      "title": "Communication & Coordination",
+      "sub": "RPC, queues and clocks that agree",
+      "mins": 40,
+      "track": "sem6",
+      "url": "lessons/s6-2.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=6REzFWBA6YQ",
+        "title": "Lamport Timestamps and Logical Clocks Explained | DDIA Explained L84",
+        "channel": "The Modern SDE"
+      },
+      "subtopics": [
+        "1. RPC and message-oriented communication",
+        "2. Physical clocks vs logical clocks",
+        "3. Lamport timestamps",
+        "4. Clock synchronisation: NTP, Cristian and Berkeley"
+      ],
+      "checks": [
+        [
+          "How does RPC hide distribution from the programmer?",
+          "Client and server stubs marshal and unmarshal arguments so a remote call looks like a local procedure call, hiding message passing and network details."
+        ],
+        [
+          "What is the happens-before relation?",
+          "Event a happens-before b if they are ordered in one process, or a is a send and b its receive, or the relation chains transitively. Otherwise events may be concurrent."
+        ],
+        [
+          "State the three Lamport clock rules.",
+          "Increment before each local event, attach the counter to sent messages, and on receive set the counter to max of local and received value then increment."
+        ],
+        [
+          "How do Cristian and Berkeley differ in where correct time comes from?",
+          "Cristian trusts a single time server and corrects for round-trip delay. Berkeley has no trusted server; a coordinator averages all clocks and adjusts each toward the mean."
+        ]
+      ],
+      "cards": [
+        [
+          "RPC",
+          "Remote Procedure Call: a remote procedure invocation made to look like a local call through client and server stubs and marshalling."
+        ],
+        [
+          "Message queue",
+          "A buffer where senders deposit messages and receivers collect them later, decoupling timing between processes."
+        ],
+        [
+          "Physical clock",
+          "Real wall-clock time on a machine, subject to drift between machines."
+        ],
+        [
+          "Logical clock",
+          "A counter that orders events by causality without measuring real time."
+        ],
+        [
+          "Lamport timestamp",
+          "An integer counter following increment, attach-on-send and max-plus-one-on-receive rules to preserve happens-before order."
+        ],
+        [
+          "NTP",
+          "Network Time Protocol: hierarchical clock synchronisation using strata from atomic clocks down to user machines."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "S6.3",
+      "module": "S6",
+      "moduleTitle": "Sem 6 — College Pre-Study",
+      "title": "Consistency & Replication",
+      "sub": "Copies of data, levels of truth",
+      "mins": 40,
+      "track": "sem6",
+      "url": "lessons/s6-3.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=2qkVSJ9QbQA",
+        "title": "SD 6 | Consistency Models: Strong vs Eventual | System Design Course | Uplatz",
+        "channel": "Uplatz"
+      },
+      "subtopics": [
+        "1. Why replicate data?",
+        "2. Consistency models from strict to eventual",
+        "3. Replication strategies: primary-backup and multi-master",
+        "4. CAP deep dive: CP vs AP systems"
+      ],
+      "checks": [
+        [
+          "What three purposes does replication serve?",
+          "Reliability so data survives failures, availability so another copy can answer, and performance so reads can use a nearby copy."
+        ],
+        [
+          "How does sequential consistency differ from strict consistency?",
+          "Strict requires reads to see the most recent write in real time. Sequential only requires all processes to see operations in one common order respecting each program order."
+        ],
+        [
+          "What is the main risk of asynchronous primary-backup replication?",
+          "The primary confirms writes before backups receive them, so if the primary fails, recently confirmed writes can be lost."
+        ],
+        [
+          "Define eventual consistency with an example.",
+          "If updates stop, all copies eventually converge to the same value, though readers may see stale data meanwhile. DNS is the standard example."
+        ]
+      ],
+      "cards": [
+        [
+          "Replication",
+          "Keeping copies of data on multiple machines for reliability, availability and performance."
+        ],
+        [
+          "Strict consistency",
+          "Every read returns the most recent write, as if one copy and a global clock existed; ideal but impractical over networks."
+        ],
+        [
+          "Sequential consistency",
+          "All processes see all operations in the same order, each process in program order, not necessarily real-time order."
+        ],
+        [
+          "Causal consistency",
+          "Causally related operations are seen in order by all; concurrent operations may be seen in any order."
+        ],
+        [
+          "Eventual consistency",
+          "Copies may disagree temporarily but converge to the same value if updates stop."
+        ],
+        [
+          "Primary-backup",
+          "One primary accepts writes and propagates to backups; simple ordering, but the primary is a bottleneck."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "S6.4",
+      "module": "S6",
+      "moduleTitle": "Sem 6 — College Pre-Study",
+      "title": "Fault Tolerance & Consensus",
+      "sub": "Agreeing on truth when machines fail",
+      "mins": 42,
+      "track": "sem6",
+      "url": "lessons/s6-4.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=53IMeWh-p0U",
+        "title": "Raft Consensus Explained: How Machines Agree Without a Boss",
+        "channel": "SysSketch"
+      },
+      "subtopics": [
+        "1. Failure models",
+        "2. Redundancy and fault tolerance",
+        "3. The Paxos idea",
+        "4. Raft: leader election and log replication"
+      ],
+      "checks": [
+        [
+          "What distinguishes Byzantine failure from crash failure?",
+          "A crashed process simply stops. A Byzantine process can behave arbitrarily, sending wrong or conflicting values, so tolerance needs more replicas and verification."
+        ],
+        [
+          "Name the three kinds of redundancy with one example each.",
+          "Information redundancy such as checksums, time redundancy such as retries, and physical redundancy such as replicated servers or RAID disks."
+        ],
+        [
+          "Why do majorities guarantee safety in Paxos and Raft?",
+          "Any two majorities of the same set overlap in at least one member, so a value accepted by one majority is visible to every later majority and cannot be lost."
+        ],
+        [
+          "How does Raft prevent a stale candidate from becoming leader?",
+          "Voters reject candidates whose log is less up-to-date than their own, so only a candidate containing all committed entries can collect a majority."
+        ]
+      ],
+      "cards": [
+        [
+          "Crash failure",
+          "A process halts and remains halted, sending nothing further."
+        ],
+        [
+          "Omission failure",
+          "A process or channel fails to send or receive some messages while otherwise continuing."
+        ],
+        [
+          "Byzantine failure",
+          "A faulty process behaves arbitrarily, including sending wrong or conflicting values to different peers."
+        ],
+        [
+          "Consensus",
+          "Agreement among unreliable processes on a single value or log order, safe despite failures."
+        ],
+        [
+          "Paxos",
+          "The classic consensus algorithm using proposer ballots and majority promises and accepts to choose one value."
+        ],
+        [
+          "Raft",
+          "An understandable consensus algorithm with leader election by term and majority-based log replication."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "S6.5",
+      "module": "S6",
+      "moduleTitle": "Sem 6 — College Pre-Study",
+      "title": "Resource Management & Scheduling",
+      "sub": "Sharing many machines fairly and fast",
+      "mins": 40,
+      "track": "sem6",
+      "url": "lessons/s6-5.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=hJaH_vtZlIc",
+        "title": "Introduction to Advanced MapReduce | Advanced MapReduce Programming Tutorial | Edureka",
+        "channel": "edureka!"
+      },
+      "subtopics": [
+        "1. Load balancing and resource allocation",
+        "2. Virtualization and cloud resources",
+        "3. Scheduling across many machines",
+        "4. The MapReduce model"
+      ],
+      "checks": [
+        [
+          "What does load balancing optimise and name two policies?",
+          "It spreads work to raise throughput and cut response time. Policies include round robin and least connections, plus power of two choices sampling."
+        ],
+        [
+          "How do containers differ from virtual machines?",
+          "Virtual machines virtualise hardware with a hypervisor and run separate kernels. Containers share the host kernel and virtualise the OS, so they start faster and pack denser."
+        ],
+        [
+          "What problem do two-level schedulers like YARN solve?",
+          "They let multiple frameworks share one cluster by negotiating resource offers, instead of one monolithic scheduler bottlenecking and poorly sharing between workloads."
+        ],
+        [
+          "List the MapReduce phases in order.",
+          "Input split, map to key-value pairs, shuffle and sort grouping by key, reduce aggregating per key, then output."
+        ]
+      ],
+      "cards": [
+        [
+          "Load balancing",
+          "Spreading requests or tasks across machines to improve throughput and response time."
+        ],
+        [
+          "Virtualization",
+          "Running multiple virtual machines or containers on one host through a hypervisor or container runtime."
+        ],
+        [
+          "Hypervisor",
+          "Software that creates and manages virtual machines on physical hardware."
+        ],
+        [
+          "Autoscaling",
+          "Automatically adding or removing instances as load changes in a cloud platform."
+        ],
+        [
+          "Scheduler",
+          "The component that matches tasks to machines under resource and placement constraints."
+        ],
+        [
+          "MapReduce",
+          "A batch model: map records to key-value pairs, shuffle by key, reduce to aggregate results."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "S6.6",
+      "module": "S6",
+      "moduleTitle": "Sem 6 — College Pre-Study",
+      "title": "IoT Architecture & Ecosystem",
+      "sub": "Things that sense, connect and act",
+      "mins": 38,
+      "track": "sem6",
+      "url": "lessons/s6-6.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=KeaeuUcw02Q",
+        "title": "IoT Architecture | Internet Of Things Architecture For Beginners | IoT Tutorial | Simplilearn",
+        "channel": "Simplilearn"
+      },
+      "subtopics": [
+        "1. What is the Internet of Things?",
+        "2. Layered architecture",
+        "3. M2M and Web of Things",
+        "4. IoT ecosystem and stakeholders"
+      ],
+      "checks": [
+        [
+          "Define IoT with its four essential elements.",
+          "A network of physical objects with sensors, software and connectivity that collect and exchange data over the internet and interact with the physical world."
+        ],
+        [
+          "What does each of the perception and network layers do?",
+          "Perception senses and actuates in the physical world and identifies objects. Network transports the data using technologies like Wi-Fi, cellular or LoRaWAN."
+        ],
+        [
+          "How does middleware help applications?",
+          "It manages devices, stores and processes data, and hides device heterogeneity so applications use uniform services instead of per-device details."
+        ],
+        [
+          "Distinguish M2M from IoT in one line each.",
+          "M2M is direct, often proprietary device-to-device communication. IoT connects things via internet protocols to cloud platforms and analytics at large scale."
+        ]
+      ],
+      "cards": [
+        [
+          "Internet of Things",
+          "Physical objects with sensors, software and connectivity that collect and exchange data over the internet."
+        ],
+        [
+          "Perception layer",
+          "The sensing and actuating layer: sensors, actuators and identifiers interacting with the physical world."
+        ],
+        [
+          "Network layer",
+          "The transport layer moving data from devices to gateways and servers over wired or wireless links."
+        ],
+        [
+          "Middleware layer",
+          "Device management, storage and processing services that hide heterogeneity from applications."
+        ],
+        [
+          "M2M",
+          "Machine-to-Machine: direct communication between devices without human involvement, often over proprietary links."
+        ],
+        [
+          "Web of Things",
+          "Applying web standards such as URLs and REST to things for interoperable discovery and control."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "S6.7",
+      "module": "S6",
+      "moduleTitle": "Sem 6 — College Pre-Study",
+      "title": "Sensors, Actuators & Embedded Basics",
+      "sub": "The hands and senses of a thing",
+      "mins": 38,
+      "track": "sem6",
+      "url": "lessons/s6-7.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=DPqiIzK97K0",
+        "title": "Arduino Course for Everybody",
+        "channel": "freeCodeCamp.org"
+      },
+      "subtopics": [
+        "1. Sensors: how devices sense",
+        "2. Actuators: how devices act",
+        "3. Arduino vs Raspberry Pi and GPIO",
+        "4. Analog vs digital signals"
+      ],
+      "checks": [
+        [
+          "What is the difference between a sensor and an actuator?",
+          "A sensor converts a physical quantity into an electrical signal for measurement. An actuator converts an electrical signal into physical action such as motion, light or switching."
+        ],
+        [
+          "Why is Arduino preferred over Raspberry Pi for a battery sensor node?",
+          "It runs one program on a microcontroller with very low power, instant boot and direct analog inputs, while the Pi runs a full Linux system consuming far more power."
+        ],
+        [
+          "What does GPIO stand for and what can pins do?",
+          "General Purpose Input Output: pins configurable by software as digital inputs to read signals or digital outputs to drive devices, within voltage and current limits."
+        ],
+        [
+          "How does an ADC let a microcontroller read an analog sensor?",
+          "It samples the continuous voltage and quantises it into a binary number, for example 0 to 1023 on a 10-bit converter, which the program can process."
+        ]
+      ],
+      "cards": [
+        [
+          "Sensor",
+          "A device converting a physical quantity such as temperature or light into an electrical signal."
+        ],
+        [
+          "Actuator",
+          "A device converting an electrical signal into physical action such as motion, light, sound or switching."
+        ],
+        [
+          "GPIO",
+          "General Purpose Input Output pins configurable as digital inputs or outputs under software control."
+        ],
+        [
+          "ADC",
+          "Analog-to-Digital Converter: samples a continuous voltage and quantises it into a binary number."
+        ],
+        [
+          "PWM",
+          "Pulse Width Modulation: rapid digital switching whose duty cycle simulates an analog output level."
+        ],
+        [
+          "Microcontroller",
+          "A single chip with CPU, memory and I/O running one embedded program, as in Arduino boards."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "S6.8",
+      "module": "S6",
+      "moduleTitle": "Sem 6 — College Pre-Study",
+      "title": "IoT Communication Protocols",
+      "sub": "MQTT, CoAP, LoRaWAN, Zigbee, BLE",
+      "mins": 42,
+      "track": "sem6",
+      "url": "lessons/s6-8.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=-zgEaB1QA6Y",
+        "title": "8 IoT Communication Protocols Explained | MQTT, HTTP, CoAP, OPC UA & More",
+        "channel": "Technifyi"
+      },
+      "subtopics": [
+        "1. MQTT publish-subscribe",
+        "2. CoAP for constrained devices",
+        "3. Long-range low-power: LoRaWAN",
+        "4. Short-range: Zigbee and BLE, choosing the right protocol"
+      ],
+      "checks": [
+        [
+          "How does MQTT publish-subscribe decouple devices?",
+          "Publishers send to topics on a broker and subscribers receive from topics; neither side knows the other, and the broker routes and buffers messages."
+        ],
+        [
+          "What do MQTT QoS 0, 1 and 2 guarantee?",
+          "QoS 0 at most once with no acknowledgement, QoS 1 at least once with acknowledgement and possible duplicates, QoS 2 exactly once via a four-step handshake."
+        ],
+        [
+          "Why does CoAP run over UDP instead of TCP?",
+          "UDP has far less overhead, suiting tiny devices and lossy networks; CoAP adds its own optional confirmable messages when reliability is needed."
+        ],
+        [
+          "When is LoRaWAN the right choice and when is it wrong?",
+          "Right for tiny, infrequent packets over kilometres on battery power, like metering. Wrong for streaming, large data or low-latency control."
+        ]
+      ],
+      "cards": [
+        [
+          "MQTT",
+          "A lightweight publish-subscribe messaging protocol over TCP using a broker and topics, with QoS 0, 1 and 2."
+        ],
+        [
+          "Broker",
+          "The central MQTT server that receives published messages and routes them to subscribers."
+        ],
+        [
+          "QoS",
+          "Quality of Service: MQTT delivery guarantees of at most once, at least once, or exactly once."
+        ],
+        [
+          "CoAP",
+          "Constrained Application Protocol: REST-style request-response over UDP for tiny devices."
+        ],
+        [
+          "LoRaWAN",
+          "A low-power wide-area network protocol with kilometre range and tiny bandwidth for battery sensors."
+        ],
+        [
+          "Zigbee",
+          "A low-power short-range mesh protocol where devices relay for each other, common in smart homes."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "S6.9",
+      "module": "S6",
+      "moduleTitle": "Sem 6 — College Pre-Study",
+      "title": "IoT Data & Cloud Platforms",
+      "sub": "Edge, fog and cloud working together",
+      "mins": 40,
+      "track": "sem6",
+      "url": "lessons/s6-9.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=QrkT91wz8Vo",
+        "title": "Edge Computing vs Cloud: Why You’re Probably Using the Wrong One!",
+        "channel": "projectcubicle"
+      },
+      "subtopics": [
+        "1. Edge, fog and cloud computing",
+        "2. Cloud IoT platforms: AWS IoT Core and ThingSpeak",
+        "3. Data pipelines from sensor to dashboard",
+        "4. When to process where"
+      ],
+      "checks": [
+        [
+          "How do edge, fog and cloud differ by location of processing?",
+          "Edge processes on or beside the device, fog processes on local gateways near a site, and cloud processes in remote data centres."
+        ],
+        [
+          "What is a device shadow in AWS IoT Core?",
+          "A stored document of desired and reported device state that lets applications read and set state even while the device is offline; it syncs on reconnect."
+        ],
+        [
+          "Why clean and validate sensor data in the pipeline?",
+          "Sensors produce impossible values, gaps and duplicates; cleaning prevents false alerts and bad analytics downstream."
+        ],
+        [
+          "What decides whether processing belongs at the edge or in the cloud?",
+          "Latency needs, data volume, compute weight and behaviour during link failure: fast, local and autonomous work at the edge; heavy analytics and storage in the cloud."
+        ]
+      ],
+      "cards": [
+        [
+          "Edge computing",
+          "Processing data on or beside the device for instant response and reduced network traffic."
+        ],
+        [
+          "Fog computing",
+          "Processing on local gateways between edge devices and the cloud, aggregating for a site."
+        ],
+        [
+          "AWS IoT Core",
+          "A managed cloud IoT platform with secure MQTT connectivity, thing registry, device shadows and rules engine."
+        ],
+        [
+          "ThingSpeak",
+          "A simple IoT platform where devices post readings to channels for storage, charts and analysis."
+        ],
+        [
+          "Data pipeline",
+          "The staged flow of ingestion, cleaning, storage, processing and visualisation for sensor data."
+        ],
+        [
+          "Stream processing",
+          "Processing data continuously as it arrives, used for real-time alerts and dashboards."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "S6.10",
+      "module": "S6",
+      "moduleTitle": "Sem 6 — College Pre-Study",
+      "title": "IoT Security & Applications",
+      "sub": "Protecting things, using things",
+      "mins": 40,
+      "track": "sem6",
+      "url": "lessons/s6-10.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=7DZR5UaAM0E",
+        "title": "What Is IoT | What Is IoT Technology And How It Works | Internet Of Things Explained | Simplilearn",
+        "channel": "Simplilearn"
+      },
+      "subtopics": [
+        "1. Threats at device, network and data levels",
+        "2. Security measures for IoT",
+        "3. Applications: smart home, healthcare and industry",
+        "4. Smart agriculture and smart cities"
+      ],
+      "checks": [
+        [
+          "Give one threat at each of device, network and data levels.",
+          "Device: default passwords enabling takeover. Network: man-in-the-middle altering messages. Data: theft or manipulation of sensor readings causing wrong actions."
+        ],
+        [
+          "Why are default credentials especially dangerous in IoT?",
+          "Thousands of identical devices ship with the same known password and are rarely changed, so one credential compromises entire fleets, as the Mirai botnet showed."
+        ],
+        [
+          "What do signed firmware updates protect against?",
+          "They ensure devices only install authentic, untampered updates, preventing attackers from pushing malicious firmware to unattended devices."
+        ],
+        [
+          "Name two smart city applications and one concern they raise.",
+          "Adaptive traffic signals and smart lighting or air quality monitoring. Concern: privacy and governance because city sensors observe public spaces and behaviour."
+        ]
+      ],
+      "cards": [
+        [
+          "Device-level threat",
+          "Attacks on the device itself: default passwords, unpatched firmware, tampering and cloning."
+        ],
+        [
+          "Network-level threat",
+          "Attacks on communication: eavesdropping, man-in-the-middle, jamming and denial of service."
+        ],
+        [
+          "Botnet",
+          "A network of compromised devices controlled remotely, often recruited through weak IoT credentials."
+        ],
+        [
+          "Signed updates",
+          "Firmware updates carrying a cryptographic signature so devices install only authentic software."
+        ],
+        [
+          "Industrial IoT",
+          "IoT applied to factories and infrastructure for predictive maintenance, quality and safety."
+        ],
+        [
+          "Network segmentation",
+          "Dividing a network into isolated zones so a compromised device cannot reach critical systems."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "S6.11",
+      "module": "S6",
+      "moduleTitle": "Sem 6 — College Pre-Study",
+      "title": "AI Foundations & Intelligent Agents",
+      "sub": "What AI is, and what an agent does",
+      "mins": 40,
+      "track": "sem6",
+      "url": "lessons/s6-11.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=sGa0PHP6b6Y",
+        "title": "What Are AI Agents? | Types Of AI Agents | AI Agents Explained | AI Agents Tutorial | Simplilearn",
+        "channel": "Simplilearn"
+      },
+      "subtopics": [
+        "1. What AI is: four ways to define it",
+        "2. Rational agents: percepts, actions and performance",
+        "3. PEAS: describing the task environment",
+        "4. The five agent types, weakest to strongest"
+      ],
+      "checks": [
+        [
+          "What makes an agent rational rather than merely correct?",
+          "A rational agent picks the action expected to maximise its performance measure given its percept sequence and knowledge. It is judged on expected success, not on knowing outcomes in advance — omniscience is not required."
+        ],
+        [
+          "What does PEAS stand for, and why write it first?",
+          "Performance measure, Environment, Actuators, Sensors. It forces you to define what success means and what the agent can see and do before choosing any algorithm."
+        ],
+        [
+          "Why does a simple reflex agent fail in a partially observable world?",
+          "It decides from the current percept alone and has no memory. If the current percept does not reveal the full state, it cannot choose correctly — it needs an internal model of past percepts."
+        ],
+        [
+          "How does a utility-based agent differ from a goal-based agent?",
+          "A goal-based agent only needs to reach a goal state. A utility-based agent scores outcomes with a utility function, so it can trade off competing goals and choose the best among several goal-reaching paths."
+        ]
+      ],
+      "cards": [
+        [
+          "Agent",
+          "Anything that perceives its environment through sensors and acts on it through actuators."
+        ],
+        [
+          "Rational agent",
+          "An agent that, for each percept sequence, chooses the action expected to maximise its performance measure."
+        ],
+        [
+          "PEAS",
+          "A task description: Performance measure, Environment, Actuators, Sensors — written before designing the agent."
+        ],
+        [
+          "Simple reflex agent",
+          "An agent that maps the current percept directly to an action with condition-action rules and no memory."
+        ],
+        [
+          "Utility function",
+          "A scoring of outcomes that lets an agent compare desirability and trade off conflicting goals."
+        ],
+        [
+          "Learning agent",
+          "An agent that improves its own behaviour from experience, using a critic, a learning element and a problem generator."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "S6.12",
+      "module": "S6",
+      "moduleTitle": "Sem 6 — College Pre-Study",
+      "title": "Search Algorithms — BFS to A*",
+      "sub": "Finding paths, with and without a map",
+      "mins": 45,
+      "track": "sem6",
+      "url": "lessons/s6-12.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=04sDgstdQUg",
+        "title": "Lec-3 :Why Informed Search is Better? | Uninformed vs Informed Searching | Artificial Intelligence",
+        "channel": "BILAL OFFICIAL"
+      },
+      "subtopics": [
+        "1. Formulating a problem as search",
+        "2. Uninformed search: BFS, DFS and UCS",
+        "3. Informed search: greedy best-first and A*",
+        "4. Adversarial search: minimax and alpha-beta"
+      ],
+      "checks": [
+        [
+          "When is BFS optimal, and when is it not?",
+          "BFS is optimal only when every step has the same cost, because it minimises the number of steps. With unequal costs it can return a short but expensive path; UCS or A-star must be used instead."
+        ],
+        [
+          "What makes a heuristic admissible, and why does it matter?",
+          "An admissible heuristic never overestimates the true remaining cost to the goal. With one, A-star is guaranteed to return an optimal path; overestimating can make A-star settle for a suboptimal route."
+        ],
+        [
+          "How do greedy best-first and A-star differ in one line?",
+          "Greedy expands by h(n) alone, ignoring cost already spent, so it is fast but not optimal. A-star expands by f(n) = g(n) + h(n), which keeps it optimal with an admissible heuristic."
+        ],
+        [
+          "Does alpha-beta pruning ever change the minimax answer?",
+          "No. It only skips branches that provably cannot affect the root value, so the move chosen is identical — the saving is purely in nodes expanded."
+        ]
+      ],
+      "cards": [
+        [
+          "Frontier",
+          "The set of generated but not yet expanded nodes; the rule for choosing from it defines the search algorithm."
+        ],
+        [
+          "Breadth-first search",
+          "Uninformed search expanding the shallowest node first (FIFO queue); complete, optimal for unit costs, memory-hungry."
+        ],
+        [
+          "Uniform-cost search",
+          "Search expanding the node with lowest path cost g(n); complete and optimal for positive step costs."
+        ],
+        [
+          "Heuristic h(n)",
+          "An estimate of the remaining cost from node n to the goal, used by informed search to guide expansion."
+        ],
+        [
+          "Admissible heuristic",
+          "A heuristic that never overestimates true remaining cost; it guarantees A-star optimality."
+        ],
+        [
+          "Minimax",
+          "Adversarial search alternating MAX and MIN levels, backing up terminal utilities assuming optimal play from both sides."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "S6.13",
+      "module": "S6",
+      "moduleTitle": "Sem 6 — College Pre-Study",
+      "title": "Knowledge Representation & Logic",
+      "sub": "Teaching machines to reason in symbols",
+      "mins": 40,
+      "track": "sem6",
+      "url": "lessons/s6-13.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=4LBJMEOpHAo",
+        "title": "B.Tech CSE 7th Semester AI Unit 3 | Knowledge Representation & Reasoning | AKTU 2026 #hilight",
+        "channel": "Tripathi Technical Gyan"
+      },
+      "subtopics": [
+        "1. Propositional logic: syntax and truth tables",
+        "2. First-order logic: objects, relations and quantifiers",
+        "3. Inference: rules, chaining and resolution",
+        "4. Knowledge bases and knowledge-based agents"
+      ],
+      "checks": [
+        [
+          "When is P IMPLIES Q false?",
+          "Only when P is true and Q is false. In every other row of the truth table the implication is true, including when P is false."
+        ],
+        [
+          "Why does the universal quantifier pair with implication and the existential with AND?",
+          "For-all claims usually say every object with property A also has property B, which is an implication. There-exists claims at least one object has both properties, which is a conjunction. Swapping them changes the meaning entirely."
+        ],
+        [
+          "What do sound and complete mean for an inference procedure?",
+          "Sound means it derives only sentences that are truly entailed. Complete means it can derive every sentence that is entailed. A procedure can be sound but incomplete if it misses some valid conclusions."
+        ],
+        [
+          "How do forward and backward chaining differ in direction?",
+          "Forward chaining starts from facts and fires rules to derive new facts until the goal appears. Backward chaining starts from the goal and recursively proves the premises of rules that could conclude it."
+        ]
+      ],
+      "cards": [
+        [
+          "Propositional logic",
+          "Logic over statements that are true or false, combined with NOT, AND, OR, IMPLIES and IFF."
+        ],
+        [
+          "Truth table",
+          "A listing of every truth assignment and the resulting value of a formula; 2 to the power n rows for n propositions."
+        ],
+        [
+          "First-order logic",
+          "Logic with objects, predicates, functions, variables and quantifiers, able to express relations over many objects in one sentence."
+        ],
+        [
+          "Modus Ponens",
+          "The inference rule: from P and (P IMPLIES Q), conclude Q."
+        ],
+        [
+          "Forward chaining",
+          "Data-driven inference that fires rules whose premises hold, deriving new facts until the goal is reached."
+        ],
+        [
+          "Resolution",
+          "A single complete refutation rule: negate the goal, convert to clauses, and derive the empty clause by resolving complementary literals."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "S6.14",
+      "module": "S6",
+      "moduleTitle": "Sem 6 — College Pre-Study",
+      "title": "Uncertainty & Probabilistic Reasoning",
+      "sub": "Reasoning when facts are not certain",
+      "mins": 40,
+      "track": "sem6",
+      "url": "lessons/s6-14.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=Ioxvc_Iqr9E",
+        "title": "7. Bayes Nets Explained: Compressing Probabilities | Machine Learning",
+        "channel": "First Principles AI"
+      },
+      "subtopics": [
+        "1. Probability basics: the language of uncertainty",
+        "2. Bayes theorem: turning evidence around",
+        "3. Bayesian networks: graphs plus CPTs",
+        "4. Inference by enumeration, and its limits"
+      ],
+      "checks": [
+        [
+          "State Bayes theorem and name each term.",
+          "P(A given B) = P(B given A) P(A) / P(B). P(A) is the prior, P(B given A) the likelihood, P(B) the evidence, and P(A given B) the posterior."
+        ],
+        [
+          "Why can a 99 percent accurate test still give mostly false positives?",
+          "Because of the base rate: if the disease is very rare, the large healthy population produces more false positives than the tiny diseased population produces true positives, so the posterior stays low."
+        ],
+        [
+          "What does a CPT store, and how big is it?",
+          "A conditional probability table stores P(node given parents) for every combination of parent values. With k boolean parents it needs 2 to the power k rows."
+        ],
+        [
+          "What does d-separation tell you?",
+          "It is the graphical test for conditional independence in a Bayesian network: whether evidence blocks the flow of dependence between two variables along every path between them."
+        ]
+      ],
+      "cards": [
+        [
+          "Conditional probability",
+          "P(A given B) = P(A, B) / P(B): belief in A after learning B."
+        ],
+        [
+          "Bayes theorem",
+          "P(A given B) = P(B given A) P(A) / P(B): posterior from likelihood times prior, normalised by evidence."
+        ],
+        [
+          "Prior and posterior",
+          "The prior is belief before evidence; the posterior is belief after conditioning on evidence."
+        ],
+        [
+          "Bayesian network",
+          "A directed acyclic graph of variables with a CPT per node, defining the full joint as a product of conditionals."
+        ],
+        [
+          "CPT",
+          "Conditional probability table: P(node given parents) for every combination of parent values."
+        ],
+        [
+          "d-separation",
+          "The graphical criterion deciding conditional independence in a Bayesian network from the graph structure and observed nodes."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "S6.15",
+      "module": "S6",
+      "moduleTitle": "Sem 6 — College Pre-Study",
+      "title": "Machine Learning & NLP Basics",
+      "sub": "Learning from data, and text as data",
+      "mins": 45,
+      "track": "sem6",
+      "url": "lessons/s6-15.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=G7IS82tTj0c",
+        "title": "Machine Learning Algorithms Overview - What all exist out there?",
+        "channel": "Vizuara"
+      },
+      "subtopics": [
+        "1. Three kinds of learning: supervised, unsupervised, reinforcement",
+        "2. Decision trees and k-NN: two classic classifiers",
+        "3. Neural networks: perceptron, layers and training",
+        "4. NLP pipeline: from raw text to TF-IDF"
+      ],
+      "checks": [
+        [
+          "What separates supervised from unsupervised learning?",
+          "Supervised learning trains on labelled examples to predict the label for new inputs. Unsupervised learning has no labels and finds structure such as clusters in the data itself."
+        ],
+        [
+          "Why must test data be separate from training data?",
+          "A model can memorise training examples, so accuracy on them is meaningless. Held-out test data measures generalisation — performance on examples the model has never seen."
+        ],
+        [
+          "Why can a single perceptron not learn XOR?",
+          "A perceptron draws one linear decision boundary, and XOR is not linearly separable — no single straight line separates its classes. Hidden layers are needed to build non-linear features."
+        ],
+        [
+          "What does TF-IDF reward, in one sentence?",
+          "It rewards words that are frequent in one document but rare across the whole corpus — the words that make that document distinctive."
+        ]
+      ],
+      "cards": [
+        [
+          "Supervised learning",
+          "Learning from labelled examples to predict labels (classification) or values (regression) for new inputs."
+        ],
+        [
+          "Overfitting",
+          "Memorising training data including noise, so performance on unseen test data collapses."
+        ],
+        [
+          "Decision tree",
+          "A classifier that asks a sequence of feature questions, choosing splits by information gain, with predictions at the leaves."
+        ],
+        [
+          "k-NN",
+          "A classifier that labels a point by majority vote of its k nearest training points under a distance measure."
+        ],
+        [
+          "Perceptron",
+          "A single neural unit: weighted sum of inputs plus bias, passed through an activation function."
+        ],
+        [
+          "TF-IDF",
+          "A word weighting: term frequency in a document times inverse document frequency across the corpus, rewarding distinctive words."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "P.1",
+      "module": "P",
+      "moduleTitle": "Bio-Rad Project — Patent Landscape",
+      "title": "Patent Basics — Families, Codes & Claims",
+      "sub": "Read a patent record without getting lost",
+      "mins": 40,
+      "track": "project",
+      "url": "lessons/p-1.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=PFgEbj2gY2Y",
+        "title": "What is a Patent - Patent Definition - Patents Basics #patent #rolfclaessen",
+        "channel": "Rolf Claessen"
+      },
+      "subtopics": [
+        "1. What a patent actually is",
+        "2. Patent families: one invention, many documents",
+        "3. Classification codes: CPC and IPC",
+        "4. Assignees, inventors, claims and prior art"
+      ],
+      "checks": [
+        [
+          "Why must the tool deduplicate by patent family before counting?",
+          "Because one invention filed in several countries creates several publications. Counting publications overcounts inventions and distorts assignee rankings and trends; counting families counts each invention once."
+        ],
+        [
+          "What is the difference between an inventor and an assignee?",
+          "The inventor is the person who created the invention. The assignee is the company or institution that owns the patent rights. Landscape analysis ranks assignees to show who is investing in an area."
+        ],
+        [
+          "Why search with CPC codes as well as keywords?",
+          "CPC codes are assigned by patent examiners and group inventions by technology even when titles use unusual words. Keywords alone miss documents; codes alone can be too broad. Together they give a reliable collection."
+        ],
+        [
+          "What do claims do that the abstract does not?",
+          "The abstract summarises the invention for readers. The claims are the legal sentences that define exactly what is protected, so they set the boundary of the right rather than just describing it."
+        ]
+      ],
+      "cards": [
+        [
+          "Patent",
+          "A time-limited legal right granted in exchange for disclosing an invention, recorded as a structured document with title, abstract, dates, people and codes."
+        ],
+        [
+          "Patent family",
+          "All publications for the same invention across jurisdictions, linked by priority claims; the unit you count to avoid double-counting."
+        ],
+        [
+          "CPC / IPC",
+          "Classification systems that tag patents by technology area; CPC is finer-grained and used with keywords to collect and group patents reliably."
+        ],
+        [
+          "Assignee",
+          "The company or institution that owns the patent; the basis for ranking who is active in a technology area."
+        ],
+        [
+          "Claims",
+          "The numbered legal sentences defining exactly what the patent protects, as opposed to the abstract which only summarises."
+        ],
+        [
+          "Prior art",
+          "Everything known before a filing date that limits what can be claimed as new; the reason filing dates matter in trend analysis."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "P.2",
+      "module": "P",
+      "moduleTitle": "Bio-Rad Project — Patent Landscape",
+      "title": "Patent Data Sources & APIs",
+      "sub": "Pick the right source for each job",
+      "mins": 40,
+      "track": "project",
+      "url": "lessons/p-2.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=UnjsKwGW9QI",
+        "title": "How to Do a Patent Search? (Before You File Anything)",
+        "channel": "J.D. Houvener / Bold Patents Law Firm"
+      },
+      "subtopics": [
+        "1. What you need from a source",
+        "2. The five sources at a glance",
+        "3. Rate limits, keys and bulk options",
+        "4. Choosing and documenting your sources"
+      ],
+      "checks": [
+        [
+          "Why is Google Patents a verification tool rather than the main collection source?",
+          "It has no official public API for bulk collection and its terms do not support automated scraping, but its search interface is excellent for manually checking that your collected counts look right."
+        ],
+        [
+          "What does an HTTP 429 response usually mean?",
+          "Too many requests: you have hit the source's rate limit. The correct response is to slow down, back off, and cache results instead of retrying immediately."
+        ],
+        [
+          "Why does family data quality decide between sources?",
+          "Without a reliable family identifier you cannot deduplicate one invention filed in many countries, so every count, ranking and trend downstream is inflated."
+        ],
+        [
+          "When do bulk downloads beat a paginated API?",
+          "When the technology area is so large that per-request limits make collection impractical. Bulk files remove the request ceiling at the cost of more local storage and parsing."
+        ]
+      ],
+      "cards": [
+        [
+          "PatentsView",
+          "The USPTO's API for clean US patent data with documented endpoints and research-friendly limits."
+        ],
+        [
+          "EPO OPS",
+          "The European Patent Office's Open Patent Services API, covering worldwide bibliographic and family data under a registered quota."
+        ],
+        [
+          "Rate limit",
+          "A cap on requests per time window tied to your API key; exceeding it returns errors such as HTTP 429."
+        ],
+        [
+          "Bulk data",
+          "Downloadable patent datasets published by an office, avoiding per-request limits for large collections."
+        ],
+        [
+          "Field coverage",
+          "Which of your required fields a source actually provides — the first check when choosing a source."
+        ],
+        [
+          "Decision log",
+          "A running record of source, query and scope choices and why they were made, so mentors can audit the method."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "P.3",
+      "module": "P",
+      "moduleTitle": "Bio-Rad Project — Patent Landscape",
+      "title": "Collecting Patent Data with Python",
+      "sub": "Polite, resumable, and saved raw",
+      "mins": 45,
+      "track": "project",
+      "url": "lessons/p-3.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=hCkFg9cE2pM",
+        "title": "10 Python API Requests Every Developer Should Know",
+        "channel": "Dev Level Up"
+      },
+      "subtopics": [
+        "1. The shape of a collection run",
+        "2. Requests, timeouts and status codes",
+        "3. Retries with backoff",
+        "4. Saving raw, resuming, and being a good citizen"
+      ],
+      "checks": [
+        [
+          "Why save raw JSON before cleaning anything?",
+          "So cleaning bugs never force a re-collection. Raw data is the evidence of what the source returned; every cleaned dataset can be rebuilt from it offline."
+        ],
+        [
+          "Which failures should be retried and which should not?",
+          "Retry transient failures: network errors, 429 rate limits and 5xx server errors. Do not retry 400-style errors, because the request itself is wrong and will fail identically every time."
+        ],
+        [
+          "What does exponential backoff do?",
+          "It increases the wait between retries (1s, 2s, 4s...) so a struggling or rate-limiting server gets room to recover instead of being hammered."
+        ],
+        [
+          "Why must every requests call have a timeout?",
+          "Without one, a hung connection can stall the whole collection forever. A timeout turns a hang into a catchable, retryable failure."
+        ]
+      ],
+      "cards": [
+        [
+          "Pagination",
+          "Fetching results page by page with a page size and page number until the reported total is collected."
+        ],
+        [
+          "Raw JSON",
+          "The API response saved exactly as received, before any cleaning, so datasets can be rebuilt offline."
+        ],
+        [
+          "Exponential backoff",
+          "Retrying after waits that double each time, giving a busy server room to recover."
+        ],
+        [
+          "Timeout",
+          "A maximum wait for a response, turning a hung connection into a retryable error instead of a stall."
+        ],
+        [
+          "HTTP 429",
+          "The status code for too many requests — the signal to slow down and back off."
+        ],
+        [
+          "Resumable collection",
+          "A collector that records finished pages and skips them on restart, so interruptions cost minutes, not the whole run."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "P.4",
+      "module": "P",
+      "moduleTitle": "Bio-Rad Project — Patent Landscape",
+      "title": "Cleaning Patent Data with pandas",
+      "sub": "From raw JSON to a table you can trust",
+      "mins": 45,
+      "track": "project",
+      "url": "lessons/p-4.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=bDhvCp3_lYw",
+        "title": "Data Cleaning in Pandas | Python Pandas Tutorials",
+        "channel": "Alex The Analyst"
+      },
+      "subtopics": [
+        "1. A DataFrame is the working table",
+        "2. Deduplicate by family",
+        "3. Normalising assignee names",
+        "4. Missing values and storage"
+      ],
+      "checks": [
+        [
+          "Why deduplicate on publication number before collapsing families?",
+          "The same document returned by overlapping searches is an exact duplicate. Removing those first keeps the family step meaningful and makes the row-count funnel easy to explain."
+        ],
+        [
+          "What goes wrong if assignee names are not normalised?",
+          "One company written several ways becomes several small assignees, so rankings understate real players and trend-per-assignee charts fragment."
+        ],
+        [
+          "How should missing values be handled?",
+          "Per column, deliberately: drop rows that cannot be deduplicated, flag rows missing text but keep them, and never invent a missing assignee. Count missing values before deciding."
+        ],
+        [
+          "CSV or SQLite for the cleaned table — what decides it?",
+          "CSV for small, shareable, inspectable datasets. SQLite when the data grows and you want filtered queries without loading everything into memory."
+        ]
+      ],
+      "cards": [
+        [
+          "DataFrame",
+          "pandas' table structure with named columns, built from records with pd.DataFrame and inspected with head, shape and isna."
+        ],
+        [
+          "drop_duplicates",
+          "The pandas method that removes repeated rows on chosen columns — here, one row per patent family."
+        ],
+        [
+          "Assignee normalisation",
+          "Cleaning company name variants (case, punctuation, legal suffixes) so one player is counted once."
+        ],
+        [
+          "groupby",
+          "Splitting a DataFrame by a column's values to count or aggregate per group, like patents per assignee."
+        ],
+        [
+          "Missing values",
+          "Empty fields counted with isna and handled per column by dropping, flagging or filling — never by guessing."
+        ],
+        [
+          "SQLite",
+          "A file-based database for storing the cleaned table when CSV becomes too big to load whole."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "P.5",
+      "module": "P",
+      "moduleTitle": "Bio-Rad Project — Patent Landscape",
+      "title": "Text Mining & TF-IDF",
+      "sub": "Turn patent words into numbers",
+      "mins": 40,
+      "track": "project",
+      "url": "lessons/p-5.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=O9aAwvk6SNI",
+        "title": "Term Frequency - Inverse Document Frequency (TF-IDF) | Feature Extraction | NLP | Python",
+        "channel": "Hackers Realm"
+      },
+      "subtopics": [
+        "1. Why text needs numbers",
+        "2. Tokenising and stop words",
+        "3. TF-IDF: common here, rare overall",
+        "4. Reading the vectors before trusting them"
+      ],
+      "checks": [
+        [
+          "Why does the word insulin score low in TF-IDF for an insulin pump collection?",
+          "Because inverse document frequency penalises words that appear in almost every document. A word everywhere cannot separate themes, however important it is to the topic."
+        ],
+        [
+          "What do stop words remove, and why add patent-specific ones?",
+          "They remove high-frequency words with no topic signal. Patent boilerplate like embodiment and comprising appears constantly, so a custom list stops it from polluting the vectors."
+        ],
+        [
+          "Why use ngrams instead of single words only?",
+          "Word pairs like insulin pump or occlusion detection carry meaning that single words lose. Bigrams let the vectoriser treat those phrases as single features."
+        ],
+        [
+          "What shape is the TF-IDF matrix and what does each row mean?",
+          "One row per patent and one column per vocabulary token, mostly zeros. Each row is that patent's numeric fingerprint, ready for clustering."
+        ]
+      ],
+      "cards": [
+        [
+          "Tokenising",
+          "Splitting text into words, lowercased and cleaned, as the first step from prose to numbers."
+        ],
+        [
+          "Stop words",
+          "High-frequency words with no topic signal, removed before vectorising; patent text needs custom additions."
+        ],
+        [
+          "TF-IDF",
+          "Term frequency times inverse document frequency: rewards words common in a document but rare across the collection."
+        ],
+        [
+          "TfidfVectorizer",
+          "scikit-learn's tool that learns a vocabulary from texts and produces the sparse TF-IDF matrix."
+        ],
+        [
+          "Ngram",
+          "A sequence of words treated as one token, like the bigram insulin pump, preserving phrase meaning."
+        ],
+        [
+          "Sparse matrix",
+          "A matrix stored by its non-zero entries only — the natural shape of TF-IDF output, mostly zeros."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "P.6",
+      "module": "P",
+      "moduleTitle": "Bio-Rad Project — Patent Landscape",
+      "title": "Clustering Patents with scikit-learn",
+      "sub": "Find the themes hiding in the collection",
+      "mins": 45,
+      "track": "project",
+      "url": "lessons/p-6.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=4Bbkl3xcc_c",
+        "title": "Unsupervised Learning Explained | K-Means, DBSCAN, PCA, Anomaly Detection + Python",
+        "channel": "Ai Engineer | Azizullah"
+      },
+      "subtopics": [
+        "1. What clustering gives the landscape",
+        "2. KMeans: pick centres, assign, repeat",
+        "3. Choosing k and the hierarchical alternative",
+        "4. Labelling clusters with terms and CPC codes"
+      ],
+      "checks": [
+        [
+          "Why set random_state in KMeans?",
+          "KMeans starts from random centres, so without a fixed seed each run can produce different clusters. A fixed random_state makes the landscape reproducible and discussable."
+        ],
+        [
+          "What do the elbow method and silhouette score each tell you?",
+          "The elbow shows where adding clusters stops improving tightness much. The silhouette score measures how well-separated clusters are. Together they narrow the plausible range for k."
+        ],
+        [
+          "How do you turn Cluster 3 into a readable name?",
+          "From the cluster's highest-weight TF-IDF terms and its most common CPC codes, checked against a few member patents read by hand."
+        ],
+        [
+          "When is hierarchical clustering preferable to KMeans?",
+          "When you do not know k in advance or want to see how themes nest inside larger themes. It is slower, so it often cross-checks KMeans on a sample rather than replacing it at scale."
+        ]
+      ],
+      "cards": [
+        [
+          "KMeans",
+          "A clustering algorithm that assigns points to k centres and recomputes the centres until assignments stabilise."
+        ],
+        [
+          "k",
+          "The number of clusters requested from KMeans; chosen by the analyst, not discovered automatically."
+        ],
+        [
+          "Elbow method",
+          "Plotting clustering tightness against k and choosing the bend where extra clusters stop helping much."
+        ],
+        [
+          "Silhouette score",
+          "A measure of how much closer points are to their own cluster than to the next nearest; higher means better separated."
+        ],
+        [
+          "Hierarchical clustering",
+          "Merging the closest points step by step into a tree that can be cut at any height to get clusters."
+        ],
+        [
+          "Cluster label",
+          "A human-readable name for a cluster derived from its top TF-IDF terms and dominant CPC codes."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "P.7",
+      "module": "P",
+      "moduleTitle": "Bio-Rad Project — Patent Landscape",
+      "title": "Trends & White-Space Scoring",
+      "sub": "Crowded, cooling, or wide open?",
+      "mins": 45,
+      "track": "project",
+      "url": "lessons/p-7.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=SlfF_vyTl1E",
+        "title": "[Tips&Tricks] How to carry out a Patent Landscape analysis with Orbit Intelligence?",
+        "channel": "Questel"
+      },
+      "subtopics": [
+        "1. Ranking the players",
+        "2. Filings per year: the trend lines",
+        "3. Density versus recent activity",
+        "4. A simple, explainable white-space score"
+      ],
+      "checks": [
+        [
+          "Why use filing year rather than publication year for trends?",
+          "Publication lags filing by about eighteen months, so publication-year trends are shifted late and the most recent years look artificially empty. Filing year shows when inventors actually acted."
+        ],
+        [
+          "Why is density alone not enough to find white spaces?",
+          "A small cluster might be new and heating up rather than open. White-space judgement needs both total density and recent activity to tell sparse-and-quiet from sparse-and-accelerating."
+        ],
+        [
+          "What can a sparse, quiet cluster mean besides opportunity?",
+          "It can mean the idea does not work, the market is absent, or the problem was solved another way. That is why the tool flags candidates for expert review instead of declaring opportunities."
+        ],
+        [
+          "Why keep the white-space score formula simple?",
+          "So every ingredient can be shown and challenged. An explainable score with visible weights is more trustworthy to mentors than a black-box number."
+        ]
+      ],
+      "cards": [
+        [
+          "Assignee ranking",
+          "Patent family counts per normalised assignee, sorted descending, with each player's share of the landscape."
+        ],
+        [
+          "Filing trend",
+          "Families counted by filing year, overall and per cluster or assignee, showing where investment is rising or cooling."
+        ],
+        [
+          "Density",
+          "How crowded a cluster is in total, usually its size relative to the largest cluster."
+        ],
+        [
+          "Recent activity",
+          "The share of a cluster's filings in the last few years, distinguishing heating-up areas from quiet ones."
+        ],
+        [
+          "White space",
+          "A sub-area with low density and low recent activity that may offer room to innovate, flagged for expert review."
+        ],
+        [
+          "White-space score",
+          "A simple transparent combination of normalised density and recent activity, ranking clusters from crowded to open."
+        ]
+      ],
+      "striver": null,
+      "leetcode": null
+    },
+    {
+      "id": "P.8",
+      "module": "P",
+      "moduleTitle": "Bio-Rad Project — Patent Landscape",
+      "title": "Dashboard with Streamlit",
+      "sub": "Make the landscape explorable",
+      "mins": 40,
+      "track": "project",
+      "url": "lessons/p-8.html",
+      "yt": {
+        "url": "https://www.youtube.com/watch?v=7yAw1nPareM",
+        "title": "Python Interactive Dashboard Development using Streamlit and Plotly",
+        "channel": "Programming Is Fun"
+      },
+      "subtopics": [
+        "1. Why Streamlit fits this project",
+        "2. Charts: ranking and trends",
+        "3. The cluster map table and filters",
+        "4. Export, limits and the demo"
+      ],
+      "checks": [
+        [
+          "How does Streamlit turn a script into an app?",
+          "It renders display calls as a web page and re-runs the whole script whenever a widget value changes, so filtered DataFrames and charts update automatically with no separate frontend code."
+        ],
+        [
+          "Why cache the data load with st.cache_data?",
+          "Because the script re-runs on every interaction. Caching stops the file being re-read from disk on each slider move, keeping the dashboard responsive."
+        ],
+        [
+          "Why must the CSV export reflect the current filters?",
+          "So a downloaded file is never mistaken for the full landscape. Exporting the filtered view, clearly labelled, keeps every number traceable to the patents behind it."
+        ],
+        [
+          "What is Streamlit not suited for here?",
+          "A public product with user accounts, fine-grained permissions and heavy concurrent traffic. It is ideal for a small-team internal demo tool, which is what this MVP needs."
+        ]
+      ],
+      "cards": [
+        [
+          "Streamlit",
+          "A Python framework that turns a script into a web app, re-running it on every widget interaction."
+        ],
+        [
+          "st.bar_chart / st.line_chart",
+          "Built-in charts that accept a DataFrame directly — here, assignee rankings and filings per year."
+        ],
+        [
+          "st.dataframe",
+          "An interactive table widget showing the cluster map and the underlying patent list."
+        ],
+        [
+          "Sidebar filter",
+          "A widget in the sidebar (slider, multiselect) whose value narrows the DataFrame feeding every view."
+        ],
+        [
+          "st.cache_data",
+          "A decorator that caches data loading so re-runs do not re-read files from disk."
+        ],
+        [
+          "st.download_button",
+          "A button that exports data — here the filtered patent list as CSV — for review outside the dashboard."
         ]
       ],
       "striver": null,

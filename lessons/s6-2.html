@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark light"/>
+<link rel="icon" href="data:,"/>
+<script>try{if(localStorage.getItem("fsai_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+<title>Lesson S6.2 — Communication &amp; Coordination — Full Stack + AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=5"/>
+</head>
+<body data-page="lesson" data-lesson="S6.2">
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="../index.html"><span class="brand-dot">&lt;/&gt;</span><span class="brand-text">Full Stack + AI — Study Lessons</span><span class="brand-text-short">Full Stack + AI</span></a>
+<nav class="nav" id="siteNav" aria-label="Site sections">
+<a href="../index.html#dashboard">Dashboard</a><a href="../index.html#lessons">Lessons</a><a href="../practice.html">Practice</a><div class="nav-drop"><button class="nav-drop-btn" id="modDropBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="modDropMenu">Modules ▾</button><div class="nav-drop-menu" id="modDropMenu" role="menu"><a href="../modules/b.html" role="menuitem">Basics — Start From Zero</a><a href="../modules/d.html" role="menuitem">DSA — Data Structures &amp; Algorithms</a><a href="../modules/m0.html" role="menuitem">M0 — Foundations</a><a href="../modules/m1.html" role="menuitem">M1 — JavaScript Deep</a><a href="../modules/m2.html" role="menuitem">M2 — Python Fluency</a><a href="../modules/m3.html" role="menuitem">M3 — Node &amp; Express</a><a href="../modules/m4.html" role="menuitem">M4 — Firebase + SQL</a><a href="../modules/m5.html" role="menuitem">M5 — AI Engineering ★</a><a href="../modules/m6.html" role="menuitem">M6 — Editor &amp; Runtime</a><a href="../modules/m7.html" role="menuitem">M7 — Android</a><a href="../modules/m8.html" role="menuitem">M8 — DevOps &amp; Shipping</a><a href="../modules/m9.html" role="menuitem">M9 — Industry Add-Ons</a><a href="../modules/s6.html" role="menuitem">Sem 6 — College Pre-Study</a><a href="../modules/p.html" role="menuitem">Bio-Rad Project — Patent Landscape</a></div></div>
+</nav><div class="topbar-right"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle light / dark theme">☀️</button><button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button><span class="xp-badge" data-xp-badge title="Total XP — +20 per completed lesson, +5 per self-check you mark “I knew it”">⚡ 0 XP</span></div></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html">Home</a> &nbsp;›&nbsp; <a href="../modules/s6.html">Sem 6 — College Pre-Study</a> &nbsp;›&nbsp; Lesson S6.2</p>
+<article class="reader lesson-page">
+<div class="reader-top"><span class="reader-crumb">Lesson S6.2 • Sem 6 — College Pre-Study • 40 min</span><button class="review-star" id="reviewStar" type="button" aria-pressed="false">☆ Mark for review</button></div>
+<div class="reader-body">
+<h2>Communication &amp; Coordination</h2>
+<p class="goal">RPC, queues and clocks that agree</p>
+<h3 class="lesson-sec" id="watch" data-acc="watch">1 · Watch <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="watch-box">
+<a class="yt-btn" href="https://www.youtube.com/watch?v=6REzFWBA6YQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch on YouTube</a>
+<p class="watch-meta"><b>Lamport Timestamps and Logical Clocks Explained | DDIA Explained L84</b><span>The Modern SDE</span></p>
+</div></div>
+<h3 class="lesson-sec" id="read" data-acc="read">2 · Read <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<ol class="sub-index">
+<li><a href="#sub-1">1. RPC and message-oriented communication</a></li>
+<li><a href="#sub-2">2. Physical clocks vs logical clocks</a></li>
+<li><a href="#sub-3">3. Lamport timestamps</a></li>
+<li><a href="#sub-4">4. Clock synchronisation: NTP, Cristian and Berkeley</a></li>
+</ol>
+<div class="callout why"><b>Goal — by the end of this lesson</b>By the end you can explain RPC and message queues, distinguish physical and logical clocks, apply Lamport timestamps, and compare NTP, Cristian and Berkeley synchronisation.</div>
+<h4 id="sub-1">1. RPC and message-oriented communication</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=6REzFWBA6YQ" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p><code>Remote Procedure Call</code> or <code>RPC</code> makes a call to a procedure on another machine look like a local call. The client stub packs arguments into a message called <code>marshalling</code>, the server stub unpacks them, runs the procedure, and returns the result. RPC is synchronous and simple to program, but the caller blocks and a failure can leave it unsure whether the call executed.</p><p><code>Message-oriented communication</code> decouples sender and receiver through queues. The sender puts a message in a <code>message queue</code> and continues; the receiver picks it up later. This supports asynchronous work, buffering during overload, and communication even when the receiver is temporarily down. Exam contrast: RPC is like a phone call, message queues are like email.</p><h4 id="sub-2">2. Physical clocks vs logical clocks</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=6REzFWBA6YQ" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>A <code>physical clock</code> is the real wall-clock time on a machine. Physical clocks drift because crystal oscillators run at slightly different rates, and they can be adjusted, so two machines rarely agree exactly. A <code>logical clock</code> does not measure real time at all; it only orders events so the system can say what happened before what.</p><p>The key relation is <code>happens-before</code>, written as a -&gt; b. It holds when a occurs before b in the same process, when a is the sending of a message and b is its receipt, or by transitivity through a chain. If neither a -&gt; b nor b -&gt; a, the events are <code>concurrent</code>. Logical clocks preserve this ordering without needing synchronised wall clocks.</p><h4 id="sub-3">3. Lamport timestamps</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=6REzFWBA6YQ" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>A <code>Lamport clock</code> is a simple integer counter per process. The rules are: increment the counter before each local event, include the counter value with every message sent, and on receiving a message set the counter to the maximum of the local counter and the received value, then increment. This guarantees that if a -&gt; b then the timestamp of a is smaller than the timestamp of b.</p><p>The converse is not true: a smaller timestamp does not prove happens-before, so Lamport clocks give a total order consistent with causality but cannot detect concurrency. <code>Vector clocks</code> fix this by keeping one counter per process, at the cost of larger messages. In exams, always write the three Lamport rules explicitly — they are the most commonly asked detail.</p><h4 id="sub-4">4. Clock synchronisation: NTP, Cristian and Berkeley</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=6REzFWBA6YQ" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p><code>Cristian algorithm</code>: a client asks a time server for the time, measures the round-trip delay, and sets its clock to server time plus half the round trip. It assumes symmetric delay and works well on a LAN. <code>Berkeley algorithm</code>: a coordinator polls all machines, averages their times, and tells each how much to adjust — no machine needs an accurate clock, only agreement.</p><p><code>Network Time Protocol</code> or <code>NTP</code> is the internet standard. It uses a hierarchy of <code>strata</code> from atomic clocks at stratum 0 down to user machines, exchanges timestamps, and continuously adjusts clock rate to reduce drift. Remember the contrast: Cristian trusts one server, Berkeley trusts the average, NTP trusts a hierarchy with redundancy.</p><p class="code-ref">▸ Code example — see the <a href="#code">Code section</a> below.</p>
+</div>
+<h3 class="lesson-sec" id="flashcards-sec" data-acc="flashcards">3 · Flashcards <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Tap a card to flip it. Shuffle when you want a fresh order — say the answer before you flip.</p><div id="flashcards"></div></div>
+<h3 class="lesson-sec" id="code" data-acc="code">4 · Code <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<p class="muted-note">▶ Run works for JavaScript snippets below — it runs in a sandboxed worker with a 2-second timeout. Python, HTML and CSS snippets are read-only here.</p>
+<div class="code-block"><button class="copy-btn" data-copy>Copy</button><pre>class LamportClock:
+    def __init__(self):
+        self.counter = 0
+
+    def local_event(self):
+        self.counter += 1
+        return self.counter
+
+    def send(self):
+        self.counter += 1
+        return self.counter  # attach to message
+
+    def receive(self, msg_time):
+        self.counter = max(self.counter, msg_time) + 1
+        return self.counter
+
+p1, p2 = LamportClock(), LamportClock()
+t = p1.send()
+print("P1 sends at", t)
+print("P2 receives, clock becomes", p2.receive(t))</pre></div>
+</div>
+<h3 class="lesson-sec" id="practice" data-acc="practice">5 · Practice <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="callout build"><b>Your task</b>Draw two processes P1 and P2 with three events each and one message from P1 to P2. Assign Lamport timestamps using the three rules and show your working. Then write a comparison table of Cristian, Berkeley and NTP with columns for how it works, assumption made, and one weakness.</div>
+</div>
+<h3 class="lesson-sec" id="check" data-acc="check">6 · Check <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Say your answer out loud first, then reveal. Mark “I knew it” for +5 XP each — or “Didn’t know it” to count it as a miss. Your score shows below.</p>
+<div class="quiz-q"><p class="qq">How does RPC hide distribution from the programmer?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="0">Didn't know it</button>
+<p class="quiz-answer">Client and server stubs marshal and unmarshal arguments so a remote call looks like a local procedure call, hiding message passing and network details.</p></div>
+<div class="quiz-q"><p class="qq">What is the happens-before relation?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="1">Didn't know it</button>
+<p class="quiz-answer">Event a happens-before b if they are ordered in one process, or a is a send and b its receive, or the relation chains transitively. Otherwise events may be concurrent.</p></div>
+<div class="quiz-q"><p class="qq">State the three Lamport clock rules.</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="2">Didn't know it</button>
+<p class="quiz-answer">Increment before each local event, attach the counter to sent messages, and on receive set the counter to max of local and received value then increment.</p></div>
+<div class="quiz-q"><p class="qq">How do Cristian and Berkeley differ in where correct time comes from?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="3">Didn't know it</button>
+<p class="quiz-answer">Cristian trusts a single time server and corrects for round-trip delay. Berkeley has no trusted server; a coordinator averages all clocks and adjusts each toward the mean.</p></div>
+<h4 class="bonus-head">Bonus round — flashcards (+5 XP each)</h4>
+<p class="muted-note">Define each term out loud before revealing. These count toward your score below.</p>
+<div class="quiz-q"><p class="qq">What is “RPC”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f0">Didn't know it</button>
+<p class="quiz-answer">Remote Procedure Call: a remote procedure invocation made to look like a local call through client and server stubs and marshalling.</p></div>
+<div class="quiz-q"><p class="qq">What is “Message queue”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f1">Didn't know it</button>
+<p class="quiz-answer">A buffer where senders deposit messages and receivers collect them later, decoupling timing between processes.</p></div>
+<div class="quiz-q"><p class="qq">What is “Physical clock”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f2">Didn't know it</button>
+<p class="quiz-answer">Real wall-clock time on a machine, subject to drift between machines.</p></div>
+<div class="quiz-q"><p class="qq">What is “Logical clock”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f3">Didn't know it</button>
+<p class="quiz-answer">A counter that orders events by causality without measuring real time.</p></div>
+<div class="quiz-q"><p class="qq">What is “Lamport timestamp”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f4">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f4">Didn't know it</button>
+<p class="quiz-answer">An integer counter following increment, attach-on-send and max-plus-one-on-receive rules to preserve happens-before order.</p></div>
+<div class="quiz-q"><p class="qq">What is “NTP”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f5">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f5">Didn't know it</button>
+<p class="quiz-answer">Network Time Protocol: hierarchical clock synchronisation using strata from atomic clocks down to user machines.</p></div>
+<p class="quiz-score" id="quizScore"></p>
+<button class="qbtn quiz-retry" id="quizRetry" type="button" style="display:none">↻ Retry quiz</button></div>
+<h3 class="lesson-sec" id="interview" data-acc="interview">7 · Interview <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<div class="interview-q"><p class="iq">When would you choose message queues over RPC?</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">When work is asynchronous, bursty or must survive receiver downtime: the queue buffers messages, decouples timing, and lets sender and receiver scale independently. RPC suits immediate request-response interactions.</p></div>
+<div class="interview-q"><p class="iq">Why can Lamport timestamps not detect concurrent events?</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">Because a smaller timestamp only shows possible causality, not proof of it. Two concurrent events still get different timestamps, so the order looks causal even when it is not. Vector clocks are needed to detect concurrency.</p></div>
+</div>
+<h3 class="lesson-sec" id="notes" data-acc="notes">8 · Notes <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<textarea class="notes-area" id="lessonNotes" placeholder="Your own words: what did this lesson teach you? What will you try next?"></textarea>
+<p><span class="saved-note" id="notesSaved"></span></p></div>
+</div>
+<div class="reader-foot">
+<button class="mark-btn" id="completeBtn">Mark lesson complete (+20 XP)</button>
+<a class="nav-btn prev" href="s6-1.html">← Lesson S6.1</a>
+<a class="nav-btn next" href="s6-3.html">Lesson S6.3 →</a>
+</div>
+</article>
+</main>
+<footer><div class="wrap">Study lessons for Vikas Patil • Skillzify v2 stack verified against the codebase (Nov 2026) • 150 lessons • 14 modules • Starts Tue 1 Dec 2026 • 31-week plan to 30 Jun 2027 • Full-stack + DSA together — daily DSA block, Sunday LeetCode contest, mistake log with 3- and 7-day re-solves.</div></footer>
+<script src="../assets/js/data.js?v=5"></script>
+<script src="../assets/js/app.js?v=5"></script>
+</body>
+</html>

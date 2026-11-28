@@ -1,0 +1,651 @@
+{
+ "lessons": [
+  {
+   "id": "S6.1",
+   "module": "S6",
+   "t": "Distributed Systems Basics",
+   "sub": "Many computers, one illusion",
+   "mins": 40,
+   "goal": "By the end you can define a distributed system, list the types of transparency, explain scalability and heterogeneity, and state the CAP theorem in exam-ready words.",
+   "body": "<h4>1. What is a distributed system?</h4><p>A <code>distributed system</code> is a collection of independent computers that appear to users as a single coherent system. The computers communicate only by passing messages over a network, they do not share memory or a global clock, and each can fail independently. Examples are the web, a bank ATM network, and a university library system spread across campuses.</p><p>Why distribute at all? Four reasons appear in almost every exam answer: <code>resource sharing</code> such as shared files and printers, <code>scalability</code> by adding machines instead of buying one huge machine, <code>fault tolerance</code> because the system survives individual failures, and <code>geographical distribution</code> because users and data are in different places. The price is complexity: network delays, partial failures, and no single view of time.</p><h4>2. Transparency: hiding distribution</h4><p><code>Transparency</code> means hiding the distributed nature of the system from users and applications. The standard types are: <code>access transparency</code> hides differences in data representation, <code>location transparency</code> hides where a resource physically is, <code>relocation transparency</code> hides that a resource moved, and <code>migration transparency</code> hides that it moved while in use.</p><p>Four more types complete the list: <code>replication transparency</code> hides that copies exist, <code>concurrency transparency</code> hides that others are using the same resource, <code>failure transparency</code> hides failures and recovery, and <code>persistence transparency</code> hides whether data is in memory or on disk. In an exam, write the name plus one line: what is hidden and why it helps the user.</p><h4>3. Scalability and heterogeneity</h4><p><code>Scalability</code> is the ability to grow without performance collapsing. It has three dimensions: <code>size scalability</code> means adding more users and resources, <code>geographical scalability</code> means users far apart, and <code>administrative scalability</code> means many organisations managing parts of the system. Centralised services, centralised data, and centralised algorithms are the three classic bottlenecks that break scalability.</p><p><code>Heterogeneity</code> means the system contains different hardware, operating systems, networks and programming languages. Middleware and standard protocols hide these differences so a Java client on Linux can talk to a Python server on Windows. Exam tip: always pair the two ideas — a system must be heterogeneous in reality but appear homogeneous through transparency.</p><h4>4. The CAP theorem: pick two</h4><p>The <code>CAP theorem</code> states that a distributed data system can guarantee at most two of three properties at the same time: <code>Consistency</code> meaning every read sees the latest write, <code>Availability</code> meaning every request gets a non-error response, and <code>Partition tolerance</code> meaning the system keeps working when the network splits into disconnected groups.</p><p>Since network partitions cannot be prevented in a real network, partition tolerance is not optional. The real choice is between <code>CP</code> systems that sacrifice availability to stay consistent, and <code>AP</code> systems that sacrifice consistency to stay available. A bank balance needs CP; a social media like counter can be AP. This one trade-off drives most distributed design decisions.</p><pre>import socket\n\ndef call_node(host, port, message):\n    # One client talks to two independent server nodes\n    with socket.socket() as s:\n        s.connect((host, port))\n        s.sendall(message.encode())\n        return s.recv(1024).decode()\n\n# Same logical service, two physical nodes\nnodes = [(\"node1.example\", 9001), (\"node2.example\", 9001)]\nfor host, port in nodes:\n    print(host, call_node(host, port, \"GET balance\"))</pre>",
+   "task": "Write the definition of a distributed system in two lines, then draw a table of the eight transparency types with columns for name, what is hidden, and one example. Below the table, state the CAP theorem and give one CP example and one AP example with a reason for each.",
+   "checks": [
+    [
+     "What is a distributed system in one exam-ready sentence?",
+     "A collection of independent computers that communicate by message passing and appear to users as a single coherent system, with no shared memory or global clock."
+    ],
+    [
+     "Name any four types of transparency and what each hides.",
+     "Access hides data representation differences, location hides where a resource is, replication hides that copies exist, and failure hides failures and recovery from the user."
+    ],
+    [
+     "What are the three dimensions of scalability?",
+     "Size scalability for more users and resources, geographical scalability for far-apart users, and administrative scalability for many managing organisations."
+    ],
+    [
+     "State the CAP theorem and explain the real choice it forces.",
+     "A system can guarantee at most two of Consistency, Availability and Partition tolerance. Since partitions happen anyway, the real choice is CP versus AP when a partition occurs."
+    ]
+   ],
+   "interview": [
+    [
+     "Why is a distributed system harder than a single-machine program?",
+     "Because of partial failure, network delay and no global clock: one part can fail while others continue, messages arrive late or out of order, and there is no single view of time. The system must be designed for these from the start."
+    ],
+    [
+     "Give one example each of a CP and an AP system and justify the choice.",
+     "A bank balance service is CP because showing a wrong balance is worse than a temporary error. A social media like counter is AP because a slightly stale count is acceptable if the page always loads."
+    ]
+   ],
+   "cards": [
+    [
+     "Distributed system",
+     "Independent computers communicating by messages that appear to users as one coherent system, with no shared memory or global clock."
+    ],
+    [
+     "Transparency",
+     "Hiding distribution details such as location, replication and failure so users see one simple system."
+    ],
+    [
+     "Scalability",
+     "The ability to grow in size, geography and administration without performance collapsing."
+    ],
+    [
+     "Heterogeneity",
+     "Diversity of hardware, operating systems, networks and languages in one system, hidden by middleware and standards."
+    ],
+    [
+     "CAP theorem",
+     "At most two of Consistency, Availability and Partition tolerance can be guaranteed together in a distributed data system."
+    ],
+    [
+     "Partition tolerance",
+     "The system continues operating even when the network splits into groups that cannot communicate."
+    ]
+   ]
+  },
+  {
+   "id": "S6.2",
+   "module": "S6",
+   "t": "Communication & Coordination",
+   "sub": "RPC, queues and clocks that agree",
+   "mins": 40,
+   "goal": "By the end you can explain RPC and message queues, distinguish physical and logical clocks, apply Lamport timestamps, and compare NTP, Cristian and Berkeley synchronisation.",
+   "body": "<h4>1. RPC and message-oriented communication</h4><p><code>Remote Procedure Call</code> or <code>RPC</code> makes a call to a procedure on another machine look like a local call. The client stub packs arguments into a message called <code>marshalling</code>, the server stub unpacks them, runs the procedure, and returns the result. RPC is synchronous and simple to program, but the caller blocks and a failure can leave it unsure whether the call executed.</p><p><code>Message-oriented communication</code> decouples sender and receiver through queues. The sender puts a message in a <code>message queue</code> and continues; the receiver picks it up later. This supports asynchronous work, buffering during overload, and communication even when the receiver is temporarily down. Exam contrast: RPC is like a phone call, message queues are like email.</p><h4>2. Physical clocks vs logical clocks</h4><p>A <code>physical clock</code> is the real wall-clock time on a machine. Physical clocks drift because crystal oscillators run at slightly different rates, and they can be adjusted, so two machines rarely agree exactly. A <code>logical clock</code> does not measure real time at all; it only orders events so the system can say what happened before what.</p><p>The key relation is <code>happens-before</code>, written as a -&gt; b. It holds when a occurs before b in the same process, when a is the sending of a message and b is its receipt, or by transitivity through a chain. If neither a -&gt; b nor b -&gt; a, the events are <code>concurrent</code>. Logical clocks preserve this ordering without needing synchronised wall clocks.</p><h4>3. Lamport timestamps</h4><p>A <code>Lamport clock</code> is a simple integer counter per process. The rules are: increment the counter before each local event, include the counter value with every message sent, and on receiving a message set the counter to the maximum of the local counter and the received value, then increment. This guarantees that if a -&gt; b then the timestamp of a is smaller than the timestamp of b.</p><p>The converse is not true: a smaller timestamp does not prove happens-before, so Lamport clocks give a total order consistent with causality but cannot detect concurrency. <code>Vector clocks</code> fix this by keeping one counter per process, at the cost of larger messages. In exams, always write the three Lamport rules explicitly — they are the most commonly asked detail.</p><h4>4. Clock synchronisation: NTP, Cristian and Berkeley</h4><p><code>Cristian algorithm</code>: a client asks a time server for the time, measures the round-trip delay, and sets its clock to server time plus half the round trip. It assumes symmetric delay and works well on a LAN. <code>Berkeley algorithm</code>: a coordinator polls all machines, averages their times, and tells each how much to adjust — no machine needs an accurate clock, only agreement.</p><p><code>Network Time Protocol</code> or <code>NTP</code> is the internet standard. It uses a hierarchy of <code>strata</code> from atomic clocks at stratum 0 down to user machines, exchanges timestamps, and continuously adjusts clock rate to reduce drift. Remember the contrast: Cristian trusts one server, Berkeley trusts the average, NTP trusts a hierarchy with redundancy.</p><pre>class LamportClock:\n    def __init__(self):\n        self.counter = 0\n\n    def local_event(self):\n        self.counter += 1\n        return self.counter\n\n    def send(self):\n        self.counter += 1\n        return self.counter  # attach to message\n\n    def receive(self, msg_time):\n        self.counter = max(self.counter, msg_time) + 1\n        return self.counter\n\np1, p2 = LamportClock(), LamportClock()\nt = p1.send()\nprint(\"P1 sends at\", t)\nprint(\"P2 receives, clock becomes\", p2.receive(t))</pre>",
+   "task": "Draw two processes P1 and P2 with three events each and one message from P1 to P2. Assign Lamport timestamps using the three rules and show your working. Then write a comparison table of Cristian, Berkeley and NTP with columns for how it works, assumption made, and one weakness.",
+   "checks": [
+    [
+     "How does RPC hide distribution from the programmer?",
+     "Client and server stubs marshal and unmarshal arguments so a remote call looks like a local procedure call, hiding message passing and network details."
+    ],
+    [
+     "What is the happens-before relation?",
+     "Event a happens-before b if they are ordered in one process, or a is a send and b its receive, or the relation chains transitively. Otherwise events may be concurrent."
+    ],
+    [
+     "State the three Lamport clock rules.",
+     "Increment before each local event, attach the counter to sent messages, and on receive set the counter to max of local and received value then increment."
+    ],
+    [
+     "How do Cristian and Berkeley differ in where correct time comes from?",
+     "Cristian trusts a single time server and corrects for round-trip delay. Berkeley has no trusted server; a coordinator averages all clocks and adjusts each toward the mean."
+    ]
+   ],
+   "interview": [
+    [
+     "When would you choose message queues over RPC?",
+     "When work is asynchronous, bursty or must survive receiver downtime: the queue buffers messages, decouples timing, and lets sender and receiver scale independently. RPC suits immediate request-response interactions."
+    ],
+    [
+     "Why can Lamport timestamps not detect concurrent events?",
+     "Because a smaller timestamp only shows possible causality, not proof of it. Two concurrent events still get different timestamps, so the order looks causal even when it is not. Vector clocks are needed to detect concurrency."
+    ]
+   ],
+   "cards": [
+    [
+     "RPC",
+     "Remote Procedure Call: a remote procedure invocation made to look like a local call through client and server stubs and marshalling."
+    ],
+    [
+     "Message queue",
+     "A buffer where senders deposit messages and receivers collect them later, decoupling timing between processes."
+    ],
+    [
+     "Physical clock",
+     "Real wall-clock time on a machine, subject to drift between machines."
+    ],
+    [
+     "Logical clock",
+     "A counter that orders events by causality without measuring real time."
+    ],
+    [
+     "Lamport timestamp",
+     "An integer counter following increment, attach-on-send and max-plus-one-on-receive rules to preserve happens-before order."
+    ],
+    [
+     "NTP",
+     "Network Time Protocol: hierarchical clock synchronisation using strata from atomic clocks down to user machines."
+    ]
+   ]
+  },
+  {
+   "id": "S6.3",
+   "module": "S6",
+   "t": "Consistency & Replication",
+   "sub": "Copies of data, levels of truth",
+   "mins": 40,
+   "goal": "By the end you can rank strict, sequential, causal and eventual consistency, compare primary-backup and multi-master replication, and explain CP versus AP with examples.",
+   "body": "<h4>1. Why replicate data?</h4><p><code>Replication</code> means keeping copies of data on multiple machines. It serves three purposes: <code>reliability</code> because data survives machine failure, <code>availability</code> because another copy can answer when one machine is down, and <code>performance</code> because reads can go to a nearby copy instead of crossing the network. Every large system — DNS, CDNs, databases — replicates for these reasons.</p><p>The cost is <code>consistency</code>: when copies exist, they can disagree. Updating one copy takes time to reach others, so a reader may see old data. The whole subject of this lesson is choosing how much disagreement to tolerate in exchange for speed and availability. There is no free replication; there is only a chosen trade-off.</p><h4>2. Consistency models from strict to eventual</h4><p><code>Strict consistency</code> demands that any read returns the value of the most recent write, as if there were one copy and a global clock. It is the ideal but impossible to guarantee across a network with delays. <code>Sequential consistency</code> relaxes this: all processes see all operations in the same order, and each process operations appear in program order, though not necessarily in real-time order.</p><p><code>Causal consistency</code> preserves order only for causally related operations: if a write depends on an earlier read, everyone sees them in that order, while unrelated writes may be seen in any order. <code>Eventual consistency</code> is the weakest useful model: if no new updates occur, all copies eventually converge to the same value. DNS and shopping carts are classic eventual examples.</p><h4>3. Replication strategies: primary-backup and multi-master</h4><p>In <code>primary-backup replication</code> one node, the primary, accepts all writes and propagates them to backups, which serve reads. It is simple and keeps a single order of writes, but the primary is a bottleneck and a single point of failure until a backup is promoted. Synchronous propagation waits for backups before confirming; asynchronous confirms immediately and risks losing recent writes on failure.</p><p>In <code>multi-master replication</code> several nodes accept writes simultaneously and reconcile later. It scales writes and survives partitions gracefully, but concurrent writes to the same data create <code>conflicts</code> that must be resolved by last-writer-wins, version vectors, or application logic. Exam line: primary-backup trades write availability for simplicity; multi-master trades simplicity for write availability.</p><h4>4. CAP deep dive: CP vs AP systems</h4><p>Recall CAP: under a network <code>partition</code>, a system must choose consistency or availability. A <code>CP system</code> refuses or delays requests it cannot answer consistently, so data is never wrong but sometimes unavailable. Examples include banking ledgers and coordination services like ZooKeeper and etcd, which use consensus to stay consistent.</p><p>An <code>AP system</code> answers every request from whichever copy is reachable, accepting that copies may temporarily disagree and converge later through eventual consistency. Examples include DNS, CDNs and many NoSQL stores such as Cassandra in its default mode. The design question is never which is better, but which failure the application can tolerate: wrong data or no answer.</p><pre># Read-after-write under two models (sketch)\nstore = {\"primary\": 0, \"replica\": 0}\n\ndef write_primary(v):\n    store[\"primary\"] = v  # replica updated later\n\ndef read_replica():\n    return store[\"replica\"]\n\ndef read_primary():\n    return store[\"primary\"]\n\nwrite_primary(42)\nprint(\"strong read:\", read_primary())   # 42, always latest\nprint(\"eventual read:\", read_replica())  # 0 until replication\nstore[\"replica\"] = store[\"primary\"]       # replication catches up\nprint(\"after sync:\", read_replica())     # 42</pre>",
+   "task": "Write a table comparing strict, sequential, causal and eventual consistency with columns for definition, guarantee given, and one real example. Then describe primary-backup and multi-master replication in five lines each, and classify a bank transfer and a social media feed as CP or AP with justification.",
+   "checks": [
+    [
+     "What three purposes does replication serve?",
+     "Reliability so data survives failures, availability so another copy can answer, and performance so reads can use a nearby copy."
+    ],
+    [
+     "How does sequential consistency differ from strict consistency?",
+     "Strict requires reads to see the most recent write in real time. Sequential only requires all processes to see operations in one common order respecting each program order."
+    ],
+    [
+     "What is the main risk of asynchronous primary-backup replication?",
+     "The primary confirms writes before backups receive them, so if the primary fails, recently confirmed writes can be lost."
+    ],
+    [
+     "Define eventual consistency with an example.",
+     "If updates stop, all copies eventually converge to the same value, though readers may see stale data meanwhile. DNS is the standard example."
+    ]
+   ],
+   "interview": [
+    [
+     "Your product team wants both perfect consistency and 100 percent availability during partitions. What do you tell them?",
+     "That CAP forbids it: during a partition the system must either refuse requests to stay consistent or answer possibly stale data to stay available. The team must choose per feature which failure is acceptable."
+    ],
+    [
+     "How would you handle write conflicts in multi-master replication?",
+     "Detect them with version vectors or timestamps, then resolve by a stated policy such as last-writer-wins for simple data or application-level merging for carts and documents, and log conflicts for audit."
+    ]
+   ],
+   "cards": [
+    [
+     "Replication",
+     "Keeping copies of data on multiple machines for reliability, availability and performance."
+    ],
+    [
+     "Strict consistency",
+     "Every read returns the most recent write, as if one copy and a global clock existed; ideal but impractical over networks."
+    ],
+    [
+     "Sequential consistency",
+     "All processes see all operations in the same order, each process in program order, not necessarily real-time order."
+    ],
+    [
+     "Causal consistency",
+     "Causally related operations are seen in order by all; concurrent operations may be seen in any order."
+    ],
+    [
+     "Eventual consistency",
+     "Copies may disagree temporarily but converge to the same value if updates stop."
+    ],
+    [
+     "Primary-backup",
+     "One primary accepts writes and propagates to backups; simple ordering, but the primary is a bottleneck."
+    ]
+   ]
+  },
+  {
+   "id": "S6.4",
+   "module": "S6",
+   "t": "Fault Tolerance & Consensus",
+   "sub": "Agreeing on truth when machines fail",
+   "mins": 42,
+   "goal": "By the end you can classify crash, omission and Byzantine failures, explain redundancy, outline the Paxos idea, and describe Raft leader election and log replication.",
+   "body": "<h4>1. Failure models</h4><p>A <code>failure model</code> states what can go wrong, because tolerance can only be designed against stated assumptions. In a <code>crash failure</code> a process halts and stays halted. In an <code>omission failure</code> a process or channel fails to send or receive some messages. Crash and omission together are often called <code>fail-stop</code> behaviour when the failure is detectable.</p><p>The hardest model is <code>Byzantine failure</code>, where a faulty process can behave arbitrarily: sending wrong values, different values to different peers, or acting maliciously. Byzantine tolerance needs many more replicas and cryptographic checks, which is why most data-centre systems assume crash failures only. Exam rule: the stronger the failure model, the more replicas and complexity required.</p><h4>2. Redundancy and fault tolerance</h4><p><code>Fault tolerance</code> means the system keeps providing correct service despite failures. The main technique is <code>redundancy</code>: <code>information redundancy</code> such as checksums and error-correcting codes, <code>time redundancy</code> such as retries, and <code>physical redundancy</code> such as extra machines and disks. RAID, replicated databases and redundant power supplies are physical redundancy in practice.</p><p>Redundancy only helps with a way to decide which copy is right. Simple <code>majority voting</code> uses the value agreed by more than half the replicas, so with 2f+1 replicas the system tolerates f crash failures. This quorum idea — read and write majorities that overlap — is the foundation under Paxos and Raft.</p><h4>3. The Paxos idea</h4><p><code>Paxos</code> is the classic <code>consensus</code> algorithm: getting a set of unreliable processes to agree on one value. It runs in phases. A proposer picks a ballot number and asks acceptors to promise not to accept lower ballots; if a majority promise, the proposer asks them to accept its value; if a majority accept, the value is chosen and learners are informed.</p><p>Paxos is famously correct but hard to understand and implement, and its liveness needs a stable leader to avoid duelling proposers. Its lasting contribution is the quorum insight: any two majorities overlap, so a chosen value can never be lost because at least one member of every later majority holds it. Exams usually ask for the phases and the majority argument, not a full proof.</p><h4>4. Raft: leader election and log replication</h4><p><code>Raft</code> was designed to be understandable. Servers are <code>followers</code>, <code>candidates</code> or the <code>leader</code>, and time is divided into <code>terms</code>. If a follower hears no heartbeat within an election timeout, it becomes a candidate, increments the term, votes for itself, and requests votes; a candidate with a majority becomes leader for that term.</p><p>The leader accepts client commands, appends them to its <code>log</code>, replicates entries to followers, and commits an entry once a majority store it. Committed entries are applied to the state machine in order on every server, so all replicas execute the same commands. Raft safety rests on election restriction: a candidate whose log is behind cannot win, so committed entries are never overwritten.</p><pre>def majority(n):\n    return n // 2 + 1\n\ndef can_elect(votes, n):\n    return votes &gt;= majority(n)\n\ndef can_commit(acks, n):\n    return acks &gt;= majority(n)\n\n# 5-node Raft cluster tolerates 2 failures\nprint(\"majority of 5:\", majority(5))        # 3\nprint(\"elected with 3 votes:\", can_elect(3, 5))\nprint(\"commit with 2 acks:\", can_commit(2, 5))  # False</pre>",
+   "task": "Write a table of crash, omission and Byzantine failures with definition, example and difficulty of tolerance. Then write Raft leader election as numbered pseudocode steps from timeout to leader, and state how many failures a 5-node and a 7-node cluster can tolerate with reasoning.",
+   "checks": [
+    [
+     "What distinguishes Byzantine failure from crash failure?",
+     "A crashed process simply stops. A Byzantine process can behave arbitrarily, sending wrong or conflicting values, so tolerance needs more replicas and verification."
+    ],
+    [
+     "Name the three kinds of redundancy with one example each.",
+     "Information redundancy such as checksums, time redundancy such as retries, and physical redundancy such as replicated servers or RAID disks."
+    ],
+    [
+     "Why do majorities guarantee safety in Paxos and Raft?",
+     "Any two majorities of the same set overlap in at least one member, so a value accepted by one majority is visible to every later majority and cannot be lost."
+    ],
+    [
+     "How does Raft prevent a stale candidate from becoming leader?",
+     "Voters reject candidates whose log is less up-to-date than their own, so only a candidate containing all committed entries can collect a majority."
+    ]
+   ],
+   "interview": [
+    [
+     "Explain consensus in one minute to a non-specialist.",
+     "Consensus is getting several machines that can crash or lose messages to agree on the same decision, such as the next log entry, and never disagree afterwards. Paxos and Raft achieve it with majorities: a decision counts only when more than half the machines hold it."
+    ],
+    [
+     "Why do most data-centre systems not handle Byzantine failures?",
+     "Because Byzantine tolerance is expensive in replicas and complexity, and inside one administrative domain malicious arbitrary behaviour is rare. Crash-failure protocols like Raft are sufficient and far simpler."
+    ]
+   ],
+   "cards": [
+    [
+     "Crash failure",
+     "A process halts and remains halted, sending nothing further."
+    ],
+    [
+     "Omission failure",
+     "A process or channel fails to send or receive some messages while otherwise continuing."
+    ],
+    [
+     "Byzantine failure",
+     "A faulty process behaves arbitrarily, including sending wrong or conflicting values to different peers."
+    ],
+    [
+     "Consensus",
+     "Agreement among unreliable processes on a single value or log order, safe despite failures."
+    ],
+    [
+     "Paxos",
+     "The classic consensus algorithm using proposer ballots and majority promises and accepts to choose one value."
+    ],
+    [
+     "Raft",
+     "An understandable consensus algorithm with leader election by term and majority-based log replication."
+    ]
+   ]
+  },
+  {
+   "id": "S6.5",
+   "module": "S6",
+   "t": "Resource Management & Scheduling",
+   "sub": "Sharing many machines fairly and fast",
+   "mins": 40,
+   "goal": "By the end you can explain load balancing, virtualization and cloud resource allocation, describe scheduling goals, and walk through the MapReduce model with a word-count example.",
+   "body": "<h4>1. Load balancing and resource allocation</h4><p><code>Resource management</code> decides which machine runs which work so the whole cluster stays busy but not overloaded. <code>Load balancing</code> spreads requests or tasks across machines: simple policies include <code>round robin</code>, <code>least connections</code>, and <code>power of two choices</code> where two random machines are sampled and the less loaded wins. Good balancing raises throughput and cuts response time.</p><p>Allocation must also respect <code>fairness</code> between users, <code>priorities</code> for urgent work, and <code>locality</code> because moving data is expensive. A scheduler that ignores data location will spend its life copying gigabytes across the network. Exam answers should always name the goal being optimised: throughput, latency, fairness or energy.</p><h4>2. Virtualization and cloud resources</h4><p><code>Virtualization</code> runs multiple virtual machines or containers on one physical host through a <code>hypervisor</code> or container runtime. It improves utilisation, isolates tenants, and allows <code>live migration</code> of a running workload to another host for maintenance or balancing. Containers virtualise the operating system only, so they start faster and pack denser than full virtual machines.</p><p>Cloud platforms expose resources elastically: <code>IaaS</code> rents virtual machines, <code>PaaS</code> rents a runtime platform, and <code>SaaS</code> rents finished software. <code>Autoscaling</code> adds or removes instances with load, and <code>multi-tenancy</code> shares hardware between customers with isolation. The management problem shifts from owning machines to scheduling shared, elastic capacity.</p><h4>3. Scheduling across many machines</h4><p>A cluster <code>scheduler</code> matches tasks to machines subject to CPU, memory, GPU and placement constraints. Monolithic schedulers like early Hadoop JobTracker decide centrally and can bottleneck; two-level schedulers like <code>Mesos</code> and <code>YARN</code> let frameworks negotiate for resource offers, improving sharing between batch and service workloads.</p><p>Scheduling policies trade off goals: <code>FIFO</code> is simple but suffers head-of-line blocking, <code>fair sharing</code> divides capacity equally over time, and <code>shortest-job-first</code> minimises average waiting time but can starve long jobs. <code>Preemption</code> and priorities let urgent work displace batch work. Always state which metric a policy optimises and what it sacrifices.</p><h4>4. The MapReduce model</h4><p><code>MapReduce</code> processes huge datasets by splitting work into two functions. <code>Map</code> transforms each input record into key-value pairs; the system then <code>shuffles</code> pairs so all values for one key reach one reducer; <code>Reduce</code> aggregates the values for each key into the final result. The runtime handles distribution, retries and data locality.</p><p>Word count is the canonical example: map emits each word with count one, shuffle groups by word, reduce sums the counts. MapReduce suits batch analytics over data too large for one machine, but its disk-based shuffle makes it slow for iterative algorithms, which motivated systems like Spark. Exam structure: input split, map, shuffle and sort, reduce, output.</p><pre>from collections import defaultdict\n\ndef mapper(text):\n    for word in text.lower().split():\n        yield (word, 1)\n\ndef shuffle(pairs):\n    grouped = defaultdict(list)\n    for k, v in pairs:\n        grouped[k].append(v)\n    return grouped\n\ndef reducer(grouped):\n    return {k: sum(vs) for k, vs in grouped.items()}\n\npairs = list(mapper(\"iot data iot cloud data iot\"))\nprint(reducer(shuffle(pairs)))  # iot: 3, data: 2, cloud: 1</pre>",
+   "task": "Write pseudocode for word count in MapReduce showing the map output for a given sentence, the shuffle grouping, and the reduce result. Then write a comparison table of round robin, least connections and power of two choices for load balancing with one strength and one weakness each.",
+   "checks": [
+    [
+     "What does load balancing optimise and name two policies?",
+     "It spreads work to raise throughput and cut response time. Policies include round robin and least connections, plus power of two choices sampling."
+    ],
+    [
+     "How do containers differ from virtual machines?",
+     "Virtual machines virtualise hardware with a hypervisor and run separate kernels. Containers share the host kernel and virtualise the OS, so they start faster and pack denser."
+    ],
+    [
+     "What problem do two-level schedulers like YARN solve?",
+     "They let multiple frameworks share one cluster by negotiating resource offers, instead of one monolithic scheduler bottlenecking and poorly sharing between workloads."
+    ],
+    [
+     "List the MapReduce phases in order.",
+     "Input split, map to key-value pairs, shuffle and sort grouping by key, reduce aggregating per key, then output."
+    ]
+   ],
+   "interview": [
+    [
+     "Explain MapReduce using word count in one minute.",
+     "Split the text across machines. Each mapper emits every word with a count of one. The shuffle sends all pairs with the same word to one reducer, which sums them. The framework handles placement, retries and failures."
+    ],
+    [
+     "When is shortest-job-first a bad scheduling policy?",
+     "When long jobs matter: they can starve indefinitely as short jobs keep arriving, and runtimes are rarely known in advance. Fair sharing or ageing is safer for mixed workloads."
+    ]
+   ],
+   "cards": [
+    [
+     "Load balancing",
+     "Spreading requests or tasks across machines to improve throughput and response time."
+    ],
+    [
+     "Virtualization",
+     "Running multiple virtual machines or containers on one host through a hypervisor or container runtime."
+    ],
+    [
+     "Hypervisor",
+     "Software that creates and manages virtual machines on physical hardware."
+    ],
+    [
+     "Autoscaling",
+     "Automatically adding or removing instances as load changes in a cloud platform."
+    ],
+    [
+     "Scheduler",
+     "The component that matches tasks to machines under resource and placement constraints."
+    ],
+    [
+     "MapReduce",
+     "A batch model: map records to key-value pairs, shuffle by key, reduce to aggregate results."
+    ]
+   ]
+  },
+  {
+   "id": "S6.6",
+   "module": "S6",
+   "t": "IoT Architecture & Ecosystem",
+   "sub": "Things that sense, connect and act",
+   "mins": 38,
+   "goal": "By the end you can define IoT, describe the perception, network, middleware and application layers, and distinguish IoT, M2M and Web of Things.",
+   "body": "<h4>1. What is the Internet of Things?</h4><p>The <code>Internet of Things</code> or <code>IoT</code> is a network of physical objects embedded with sensors, software and connectivity that collect and exchange data over the internet. A thing can be a temperature sensor, a smart watch, a vehicle, or an industrial machine. The defining idea is that everyday objects become addressable, sensing and controllable participants in a network.</p><p>IoT differs from the regular internet in scale and character: billions of devices, most generating small frequent data, many battery powered and unattended, and interacting with the physical world where wrong data or commands have physical consequences. Exam definitions should mention sensing, connectivity, data exchange and physical interaction — all four elements.</p><h4>2. Layered architecture</h4><p>The standard four-layer model starts with the <code>perception layer</code>: sensors and actuators that perceive and act on the physical world, identified by RFID, barcodes or device IDs. Above it, the <code>network layer</code> transports data using Wi-Fi, cellular, LoRaWAN or similar technologies from devices toward gateways and servers.</p><p>The <code>middleware layer</code> provides device management, data storage, processing and service discovery, hiding device heterogeneity from applications. The <code>application layer</code> delivers user-facing services such as smart home control or fleet tracking. Some models add a <code>business layer</code> for analytics and business rules. In exams, draw the stack bottom-up and give one function and one example per layer.</p><h4>3. M2M and Web of Things</h4><p><code>Machine-to-Machine</code> or <code>M2M</code> is direct communication between devices without human involvement, such as a meter reporting readings to a utility server. M2M is older, often uses proprietary protocols and closed systems, and focuses on device-to-device links. IoT generalises M2M with internet protocols, cloud platforms and data analytics at massive scale.</p><p>The <code>Web of Things</code> or <code>WoT</code> applies web standards to things: each device exposes resources through URLs and REST or WebSocket interfaces, described by standardised metadata. WoT aims at interoperability so applications can discover and use devices from different vendors uniformly. One-line contrast: M2M connects machines, IoT connects things to the internet, WoT connects things through web standards.</p><h4>4. IoT ecosystem and stakeholders</h4><p>The <code>IoT ecosystem</code> includes device makers, connectivity providers, platform providers, application developers, system integrators and end users. A smart agriculture deployment, for instance, combines soil sensors from one vendor, LoRaWAN connectivity from another, a cloud platform for storage, and a farmer-facing app — no single party builds it all.</p><p>This diversity creates the central ecosystem challenges: <code>interoperability</code> between vendors, <code>scalability</code> to billions of devices, <code>security</code> across the whole chain, and <code>data governance</code> over who owns sensor data. Standards bodies and open protocols exist precisely to manage these challenges. Exam answers score well when they name the stakeholder and the challenge together.</p><pre>iot_architecture = {\n    \"application\": [\"smart home app\", \"fleet dashboard\"],\n    \"middleware\": [\"device management\", \"data storage\", \"analytics\"],\n    \"network\": [\"Wi-Fi\", \"LoRaWAN\", \"cellular\"],\n    \"perception\": [\"temperature sensor\", \"RFID tag\", \"actuator\"],\n}\n\nfor layer in [\"perception\", \"network\", \"middleware\", \"application\"]:\n    print(layer, \"-&gt;\", \", \".join(iot_architecture[layer]))</pre>",
+   "task": "Draw the four-layer IoT architecture as a labelled stack diagram and write two functions plus one example for each layer. Then write a table comparing IoT, M2M and Web of Things on scope, protocols used, and openness, with three rows and three columns of content.",
+   "checks": [
+    [
+     "Define IoT with its four essential elements.",
+     "A network of physical objects with sensors, software and connectivity that collect and exchange data over the internet and interact with the physical world."
+    ],
+    [
+     "What does each of the perception and network layers do?",
+     "Perception senses and actuates in the physical world and identifies objects. Network transports the data using technologies like Wi-Fi, cellular or LoRaWAN."
+    ],
+    [
+     "How does middleware help applications?",
+     "It manages devices, stores and processes data, and hides device heterogeneity so applications use uniform services instead of per-device details."
+    ],
+    [
+     "Distinguish M2M from IoT in one line each.",
+     "M2M is direct, often proprietary device-to-device communication. IoT connects things via internet protocols to cloud platforms and analytics at large scale."
+    ]
+   ],
+   "interview": [
+    [
+     "Walk me through the IoT layers using a smart thermostat.",
+     "Perception: temperature sensor and relay actuator. Network: Wi-Fi to the home router. Middleware: cloud device management and history storage. Application: the phone app showing temperature and schedules."
+    ],
+    [
+     "Why is interoperability the hardest ecosystem problem?",
+     "Because devices, radios and platforms come from many vendors with different protocols and data formats. Without standards, every integration is custom, costly and fragile."
+    ]
+   ],
+   "cards": [
+    [
+     "Internet of Things",
+     "Physical objects with sensors, software and connectivity that collect and exchange data over the internet."
+    ],
+    [
+     "Perception layer",
+     "The sensing and actuating layer: sensors, actuators and identifiers interacting with the physical world."
+    ],
+    [
+     "Network layer",
+     "The transport layer moving data from devices to gateways and servers over wired or wireless links."
+    ],
+    [
+     "Middleware layer",
+     "Device management, storage and processing services that hide heterogeneity from applications."
+    ],
+    [
+     "M2M",
+     "Machine-to-Machine: direct communication between devices without human involvement, often over proprietary links."
+    ],
+    [
+     "Web of Things",
+     "Applying web standards such as URLs and REST to things for interoperable discovery and control."
+    ]
+   ]
+  },
+  {
+   "id": "S6.7",
+   "module": "S6",
+   "t": "Sensors, Actuators & Embedded Basics",
+   "sub": "The hands and senses of a thing",
+   "mins": 38,
+   "goal": "By the end you can classify common sensors and actuators, compare Arduino and Raspberry Pi, explain GPIO, and distinguish analog from digital signals.",
+   "body": "<h4>1. Sensors: how devices sense</h4><p>A <code>sensor</code> converts a physical quantity into an electrical signal. Common types by quantity: <code>temperature</code> sensors like DHT11 and DS18B20, <code>humidity</code>, <code>light</code> sensors like LDRs, <code>motion</code> sensors like PIR, <code>distance</code> sensors like ultrasonic HC-SR04, and <code>gas</code> sensors like MQ series. Sensors are also classified as active needing external power for sensing, or passive generating their own signal.</p><p>Key sensor specifications in exams: <code>range</code> of measurable values, <code>accuracy</code> versus the true value, <code>resolution</code> smallest detectable change, <code>response time</code>, and <code>sensitivity</code>. A sensor node typically combines the sensing element, signal conditioning, a microcontroller, a radio and a battery. Choosing a sensor is matching these specifications to the application and power budget.</p><h4>2. Actuators: how devices act</h4><p>An <code>actuator</code> converts an electrical signal into physical action. Examples: <code>motors</code> including DC, servo and stepper motors for movement, <code>relays</code> for switching high-power loads, <code>solenoids</code> for linear motion, <code>buzzers</code> and speakers for sound, and <code>LEDs</code> and displays for light. A smart lock, an irrigation valve and a drone propeller are all actuator-driven.</p><p>Actuators are classified by energy source: electric, hydraulic and pneumatic. In IoT most are electric because they interface directly with microcontrollers, often through driver circuits since GPIO pins cannot supply motor current directly. The sense-decide-act loop — sensor input, controller logic, actuator output — is the basic pattern of every embedded IoT device.</p><h4>3. Arduino vs Raspberry Pi and GPIO</h4><p><code>Arduino</code> is a microcontroller board: it runs one program directly on the chip, boots instantly, uses very little power, and excels at real-time sensing and control. <code>Raspberry Pi</code> is a single-board computer running Linux: it multitasks, runs full languages and networking, and suits gateways, cameras and data processing. Rule of thumb: Arduino at the edge sensing, Pi as the local brain or gateway.</p><p>Both expose <code>GPIO</code> or General Purpose Input Output pins that software can configure as digital inputs or outputs. Arduino adds dedicated analog input pins with an <code>ADC</code> that converts voltage to a number, typically 10-bit giving values 0 to 1023. The Pi has no built-in ADC, so analog sensors need an external converter chip. Never exceed pin voltage and current limits; use transistors and relays for loads.</p><h4>4. Analog vs digital signals</h4><p>An <code>analog signal</code> varies continuously, like the voltage from a temperature sensor or an LDR. A <code>digital signal</code> takes discrete values, usually 0 or 1, like a push button or a PIR motion output. Microcontrollers process digital values internally, so analog inputs pass through an <code>Analog-to-Digital Converter</code> that samples the voltage and quantises it into a binary number.</p><p>Some sensors are digital by design, speaking protocols like <code>I2C</code>, <code>SPI</code> or <code>1-Wire</code>, which reduces wiring noise and calibration burden. <code>PWM</code> or Pulse Width Modulation lets a digital pin simulate analog output by switching rapidly, controlling LED brightness and motor speed. Exam contrast: analog is continuous and noise-prone; digital is discrete, robust and directly processable.</p><pre>// Arduino sketch: blink LED and read temperature sensor\nconst int ledPin = 13;\nconst int tempPin = A0;  // analog temperature sensor\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int raw = analogRead(tempPin);        // 0..1023\n  float voltage = raw * (5.0 / 1023.0);\n  float tempC = voltage * 100.0;        // LM35 style sensor\n  Serial.print(\"Temp C: \");\n  Serial.println(tempC);\n  digitalWrite(ledPin, HIGH);\n  delay(500);\n  digitalWrite(ledPin, LOW);\n  delay(500);\n}</pre>",
+   "task": "Write a table of six sensor types with quantity measured, one example device, and analog or digital output. Then write Arduino pseudocode that reads a light sensor every second and turns an LED on when it is dark, and state two differences between Arduino and Raspberry Pi with a use case for each.",
+   "checks": [
+    [
+     "What is the difference between a sensor and an actuator?",
+     "A sensor converts a physical quantity into an electrical signal for measurement. An actuator converts an electrical signal into physical action such as motion, light or switching."
+    ],
+    [
+     "Why is Arduino preferred over Raspberry Pi for a battery sensor node?",
+     "It runs one program on a microcontroller with very low power, instant boot and direct analog inputs, while the Pi runs a full Linux system consuming far more power."
+    ],
+    [
+     "What does GPIO stand for and what can pins do?",
+     "General Purpose Input Output: pins configurable by software as digital inputs to read signals or digital outputs to drive devices, within voltage and current limits."
+    ],
+    [
+     "How does an ADC let a microcontroller read an analog sensor?",
+     "It samples the continuous voltage and quantises it into a binary number, for example 0 to 1023 on a 10-bit converter, which the program can process."
+    ]
+   ],
+   "interview": [
+    [
+     "Design the sense-decide-act loop for an automatic irrigation system.",
+     "Soil moisture sensor senses dryness, the microcontroller decides against a threshold, and a relay actuator opens the water valve. Add a float sensor and timeout as safety so a faulty reading cannot flood the field."
+    ],
+    [
+     "Why can you not drive a DC motor directly from a GPIO pin?",
+     "GPIO pins supply only small current at logic voltage; a motor needs far more current and generates back-EMF. A driver transistor or H-bridge with its own supply is required."
+    ]
+   ],
+   "cards": [
+    [
+     "Sensor",
+     "A device converting a physical quantity such as temperature or light into an electrical signal."
+    ],
+    [
+     "Actuator",
+     "A device converting an electrical signal into physical action such as motion, light, sound or switching."
+    ],
+    [
+     "GPIO",
+     "General Purpose Input Output pins configurable as digital inputs or outputs under software control."
+    ],
+    [
+     "ADC",
+     "Analog-to-Digital Converter: samples a continuous voltage and quantises it into a binary number."
+    ],
+    [
+     "PWM",
+     "Pulse Width Modulation: rapid digital switching whose duty cycle simulates an analog output level."
+    ],
+    [
+     "Microcontroller",
+     "A single chip with CPU, memory and I/O running one embedded program, as in Arduino boards."
+    ]
+   ]
+  },
+  {
+   "id": "S6.8",
+   "module": "S6",
+   "t": "IoT Communication Protocols",
+   "sub": "MQTT, CoAP, LoRaWAN, Zigbee, BLE",
+   "mins": 42,
+   "goal": "By the end you can explain MQTT publish-subscribe with QoS levels, describe CoAP, and choose between LoRaWAN, Zigbee and BLE by range, power and bandwidth.",
+   "body": "<h4>1. MQTT publish-subscribe</h4><p><code>MQTT</code> is a lightweight messaging protocol built for constrained devices and unreliable networks. It uses <code>publish-subscribe</code>: publishers send messages to named <code>topics</code> on a central <code>broker</code>, and subscribers receive messages on topics they subscribed to. Publishers and subscribers never know each other, and the broker handles routing and buffering.</p><p>MQTT offers three <code>Quality of Service</code> levels. <code>QoS 0</code> is at most once, fire and forget. <code>QoS 1</code> is at least once, with acknowledgement and possible duplicates. <code>QoS 2</code> is exactly once, using a four-step handshake. Features like <code>retained messages</code> and <code>last will</code> help late joiners and detect dead clients. Default port 1883, secure port 8883 with TLS.</p><h4>2. CoAP for constrained devices</h4><p><code>CoAP</code> or Constrained Application Protocol brings REST-style request-response to tiny devices. It runs over <code>UDP</code> instead of TCP, uses a compact binary header, and supports GET, POST, PUT and DELETE on resources identified by URIs. Confirmable messages get acknowledgements; non-confirmable messages are fire and forget, mirroring MQTT QoS ideas.</p><p>CoAP suits devices that are both clients and servers, like a smart bulb exposing a brightness resource. It includes resource discovery and observe subscriptions for change notifications. Contrast for exams: MQTT is broker-based publish-subscribe over TCP; CoAP is direct REST over UDP. Choose MQTT for many-to-many messaging, CoAP for direct device resource access.</p><h4>3. Long-range low-power: LoRaWAN</h4><p><code>LoRaWAN</code> is a Low Power Wide Area Network protocol using LoRa radio modulation. It reaches kilometres in rural areas with very low power, letting battery sensors run for years, but bandwidth is tiny — small packets of tens of bytes, sent infrequently. A <code>gateway</code> forwards packets to a network server, which deduplicates and routes them to applications.</p><p>LoRaWAN devices use classes: Class A is lowest power, listening only briefly after sending; Class C listens almost always for lowest latency at highest power cost. Typical uses: smart metering, agriculture sensors, asset tracking across a city. It is the wrong choice for streaming or frequent large data — that trade-off is the exam point.</p><h4>4. Short-range: Zigbee and BLE, choosing the right protocol</h4><p><code>Zigbee</code> is a low-power mesh protocol for short range: devices relay for each other, extending coverage and self-healing around failures. It suits smart homes and lighting with many mains-powered routers. <code>BLE</code> or Bluetooth Low Energy is short range, very low power, and star-topology around a phone or hub — ideal for wearables, beacons and health devices.</p><p>Choose by three axes. <code>Range</code>: BLE and Zigbee cover rooms and buildings, Wi-Fi covers a building with high bandwidth, LoRaWAN covers kilometres. <code>Power</code>: BLE and LoRaWAN sip battery; Wi-Fi is hungry. <code>Bandwidth</code>: Wi-Fi carries video, BLE and Zigbee carry small data, LoRaWAN carries tiny infrequent packets. State the application first, then match the axes.</p><pre>import paho.mqtt.client as mqtt\n\nBROKER = \"broker.example.com\"\nTOPIC = \"home/room1/temperature\"\n\ndef on_message(client, userdata, msg):\n    print(\"Received:\", msg.topic, msg.payload.decode())\n\nclient = mqtt.Client()\nclient.on_message = on_message\nclient.connect(BROKER, 1883, 60)\nclient.subscribe(TOPIC, qos=1)          # subscribe QoS 1\nclient.publish(TOPIC, \"28.5\", qos=1)    # publish a reading\nclient.loop_start()</pre>",
+   "task": "Write a comparison table of MQTT, CoAP, LoRaWAN, Zigbee and BLE with columns for model, range, power use, bandwidth and one application each. Then write pseudocode for an MQTT temperature publisher and subscriber including broker address, topic name and QoS choice with a reason.",
+   "checks": [
+    [
+     "How does MQTT publish-subscribe decouple devices?",
+     "Publishers send to topics on a broker and subscribers receive from topics; neither side knows the other, and the broker routes and buffers messages."
+    ],
+    [
+     "What do MQTT QoS 0, 1 and 2 guarantee?",
+     "QoS 0 at most once with no acknowledgement, QoS 1 at least once with acknowledgement and possible duplicates, QoS 2 exactly once via a four-step handshake."
+    ],
+    [
+     "Why does CoAP run over UDP instead of TCP?",
+     "UDP has far less overhead, suiting tiny devices and lossy networks; CoAP adds its own optional confirmable messages when reliability is needed."
+    ],
+    [
+     "When is LoRaWAN the right choice and when is it wrong?",
+     "Right for tiny, infrequent packets over kilometres on battery power, like metering. Wrong for streaming, large data or low-latency control."
+    ]
+   ],
+   "interview": [
+    [
+     "A farm needs soil sensors across 5 kilometres on battery for two years. Which protocol and why?",
+     "LoRaWAN: kilometre range, years of battery life, and soil readings are small and infrequent, matching its tiny bandwidth. A gateway at the farmhouse forwards to the cloud."
+    ],
+    [
+     "Contrast Zigbee mesh with BLE star for a smart home.",
+     "Zigbee mesh lets mains-powered devices relay, covering a whole house self-healingly for lights and switches. BLE star centres on a phone or hub, better for wearables and personal devices than house-wide control."
+    ]
+   ],
+   "cards": [
+    [
+     "MQTT",
+     "A lightweight publish-subscribe messaging protocol over TCP using a broker and topics, with QoS 0, 1 and 2."
+    ],
+    [
+     "Broker",
+     "The central MQTT server that receives published messages and routes them to subscribers."
+    ],
+    [
+     "QoS",
+     "Quality of Service: MQTT delivery guarantees of at most once, at least once, or exactly once."
+    ],
+    [
+     "CoAP",
+     "Constrained Application Protocol: REST-style request-response over UDP for tiny devices."
+    ],
+    [
+     "LoRaWAN",
+     "A low-power wide-area network protocol with kilometre range and tiny bandwidth for battery sensors."
+    ],
+    [
+     "Zigbee",
+     "A low-power short-range mesh protocol where devices relay for each other, common in smart homes."
+    ]
+   ]
+  },
+  {
+   "id": "S6.9",
+   "module": "S6",
+   "t": "IoT Data & Cloud Platforms",
+   "sub": "Edge, fog and cloud working together",
+   "mins": 40,
+   "goal": "By the end you can distinguish edge, fog and cloud computing, describe AWS IoT Core and ThingSpeak, and sketch a sensor-to-dashboard data pipeline.",
+   "body": "<h4>1. Edge, fog and cloud computing</h4><p><code>Cloud computing</code> processes and stores data in remote data centres: vast scale and analytics, but every reading crosses the network, adding latency and bandwidth cost. <code>Edge computing</code> processes data on or beside the device itself — a microcontroller filtering readings, or a camera detecting motion locally — giving instant response and sending only useful results onward.</p><p><code>Fog computing</code> sits between: local gateways or servers near the devices aggregate, filter and act for a whole site, then forward summaries to the cloud. The three form a continuum, not rivals. Exam rule: latency-critical and bandwidth-heavy work moves toward the edge; heavy analytics and long-term storage stay in the cloud.</p><h4>2. Cloud IoT platforms: AWS IoT Core and ThingSpeak</h4><p><code>AWS IoT Core</code> is a managed cloud platform where devices connect securely, usually over MQTT with certificates, and publish to topics. A <code>thing registry</code> tracks devices, <code>device shadows</code> store desired and reported state so apps can interact with offline devices, and a <code>rules engine</code> routes messages to storage, analytics and other AWS services.</p><p><code>ThingSpeak</code> is a simpler platform popular in education: devices post readings to channels with fields using a write API key over HTTP or MQTT, and the platform stores, visualises and analyses the data with built-in charts and MATLAB analytics. Contrast: AWS IoT Core is enterprise-scale with full device management; ThingSpeak is quick to start for prototypes and coursework.</p><h4>3. Data pipelines from sensor to dashboard</h4><p>A typical <code>data pipeline</code> has five stages. <code>Ingestion</code> receives device messages at a broker or endpoint. <code>Validation and cleaning</code> rejects impossible values and fills gaps. <code>Storage</code> keeps raw data in a time-series or object store. <code>Processing</code> computes aggregates, detects anomalies and triggers alerts. <code>Visualisation</code> presents dashboards and reports to users.</p><p>Design concerns at each stage: buffering so bursts do not lose data, time synchronisation so readings order correctly, and retention policies so storage cost stays bounded. <code>Stream processing</code> handles data as it arrives for alerts; <code>batch processing</code> handles historical data for reports. Most real systems use both on the same stored data.</p><h4>4. When to process where</h4><p>Decide placement by four questions. How fast must the response be? Safety shutoffs belong at the edge. How much data is generated? Video belongs at edge or fog with only events uploaded. How heavy is the analysis? Model training belongs in the cloud. What happens if the internet link fails? Sites needing autonomy need fog-level control.</p><p>A smart factory example ties it together: vibration sensors stream to a fog gateway that detects anomalies in milliseconds and stops a machine locally, while hourly summaries go to the cloud for predictive maintenance models across all factories. This split — act locally, learn globally — is the sentence to remember for exams and interviews.</p><pre>import requests\n\nAPI_KEY = \"YOUR_WRITE_KEY\"\nURL = \"https://api.thingspeak.com/update\"\n\ndef post_reading(temp_c, humidity):\n    payload = {\"api_key\": API_KEY, \"field1\": temp_c, \"field2\": humidity}\n    # Sketch only: no live call is made in this lesson\n    response = requests.post(URL, data=payload, timeout=10)\n    return response.status_code\n\n# Example usage\n# print(post_reading(28.5, 61))  # expects HTTP 200</pre>",
+   "task": "Draw a five-stage data pipeline from a temperature sensor to a phone dashboard, labelling ingestion, cleaning, storage, processing and visualisation with one tool or action per stage. Then write a table comparing edge, fog and cloud on latency, bandwidth use, compute power and one example each.",
+   "checks": [
+    [
+     "How do edge, fog and cloud differ by location of processing?",
+     "Edge processes on or beside the device, fog processes on local gateways near a site, and cloud processes in remote data centres."
+    ],
+    [
+     "What is a device shadow in AWS IoT Core?",
+     "A stored document of desired and reported device state that lets applications read and set state even while the device is offline; it syncs on reconnect."
+    ],
+    [
+     "Why clean and validate sensor data in the pipeline?",
+     "Sensors produce impossible values, gaps and duplicates; cleaning prevents false alerts and bad analytics downstream."
+    ],
+    [
+     "What decides whether processing belongs at the edge or in the cloud?",
+     "Latency needs, data volume, compute weight and behaviour during link failure: fast, local and autonomous work at the edge; heavy analytics and storage in the cloud."
+    ]
+   ],
+   "interview": [
+    [
+     "Explain act locally, learn globally with an example.",
+     "A factory gateway stops a vibrating machine within milliseconds locally, while summaries go to the cloud where models learn failure patterns across all factories and improve thresholds sent back down."
+    ],
+    [
+     "Why not send all raw sensor data straight to the cloud?",
+     "Bandwidth cost, latency and link dependence: high-rate data overwhelms uplinks and cloud processing cannot meet millisecond deadlines. Edge filtering sends only events and summaries."
+    ]
+   ],
+   "cards": [
+    [
+     "Edge computing",
+     "Processing data on or beside the device for instant response and reduced network traffic."
+    ],
+    [
+     "Fog computing",
+     "Processing on local gateways between edge devices and the cloud, aggregating for a site."
+    ],
+    [
+     "AWS IoT Core",
+     "A managed cloud IoT platform with secure MQTT connectivity, thing registry, device shadows and rules engine."
+    ],
+    [
+     "ThingSpeak",
+     "A simple IoT platform where devices post readings to channels for storage, charts and analysis."
+    ],
+    [
+     "Data pipeline",
+     "The staged flow of ingestion, cleaning, storage, processing and visualisation for sensor data."
+    ],
+    [
+     "Stream processing",
+     "Processing data continuously as it arrives, used for real-time alerts and dashboards."
+    ]
+   ]
+  },
+  {
+   "id": "S6.10",
+   "module": "S6",
+   "t": "IoT Security & Applications",
+   "sub": "Protecting things, using things",
+   "mins": 40,
+   "goal": "By the end you can classify IoT threats at device, network and data levels, list core security measures, and describe smart home, healthcare, industrial, agriculture and city applications.",
+   "body": "<h4>1. Threats at device, network and data levels</h4><p>IoT threats are usually grouped by layer. <code>Device-level threats</code> include weak default passwords, unpatched firmware, physical tampering, and device cloning. The Mirai botnet famously recruited cameras and routers through default credentials. <code>Network-level threats</code> include eavesdropping, man-in-the-middle attacks, jamming of wireless links, and denial of service against gateways and brokers.</p><p><code>Data-level threats</code> target the information itself: theft of personal or industrial data, manipulation of sensor readings to cause wrong actions, and privacy leakage from patterns in data. Cross-cutting threats include <code>botnets</code> of compromised devices, <code>ransomware</code> against connected systems, and supply-chain attacks through compromised components. Exam structure: name the layer, the threat, and the impact.</p><h4>2. Security measures for IoT</h4><p>Core measures mirror the threats. <code>Authentication</code>: unique per-device credentials and certificates, never shared defaults. <code>Encryption</code>: TLS for MQTT and HTTPS for APIs so data cannot be read or altered in transit. <code>Secure updates</code>: signed firmware with rollback protection so patches can be deployed safely to unattended devices.</p><p>Further measures: <code>access control</code> limiting each device to its own topics and data, <code>network segmentation</code> isolating IoT devices from critical systems, <code>intrusion detection</code> watching for abnormal device behaviour, and <code>physical security</code> such as tamper detection for field devices. Security must be designed in from the start; bolting it onto deployed devices is the classic IoT failure.</p><h4>3. Applications: smart home, healthcare and industry</h4><p><code>Smart home</code> applications include lighting, thermostats, locks, cameras and voice assistants that improve comfort, energy saving and security. <code>Healthcare</code> IoT includes wearable monitors, remote patient monitoring, smart beds and asset tracking in hospitals — valuable, but errors and breaches carry direct safety and privacy consequences.</p><p><code>Industrial IoT</code> or <code>IIoT</code> connects machines for predictive maintenance, quality monitoring, energy management and worker safety. Factories gain uptime and efficiency, but connecting operational technology to networks expands the attack surface into safety-critical systems. In exams, pair each application with its benefit and its specific risk.</p><h4>4. Smart agriculture and smart cities</h4><p><code>Smart agriculture</code> uses soil moisture, weather and crop sensors with automated irrigation, livestock tracking and yield prediction to save water and improve output. <code>Smart cities</code> apply IoT to traffic management, smart lighting, waste collection, air quality monitoring and smart grids, aiming at efficiency and quality of life at city scale.</p><p>Both domains share deployment realities: devices in harsh outdoor conditions, limited power and connectivity, and long lifetimes needing maintainable security. City systems also raise <code>privacy</code> and governance questions because sensors observe public spaces. A strong exam answer closes by noting that IoT value comes from decisions improved by data, not from sensors alone.</p><pre>def security_score(device):\n    checks = {\n        \"unique_password\": device.get(\"unique_password\", False),\n        \"tls_enabled\": device.get(\"tls_enabled\", False),\n        \"signed_updates\": device.get(\"signed_updates\", False),\n        \"access_control\": device.get(\"access_control\", False),\n        \"patched\": device.get(\"patched\", False),\n    }\n    score = sum(checks.values())\n    return score, [k for k, v in checks.items() if not v]\n\ncam = {\"unique_password\": False, \"tls_enabled\": True,\n       \"signed_updates\": False, \"access_control\": True, \"patched\": False}\nprint(security_score(cam))  # (2, [missing items...])</pre>",
+   "task": "Write a threat table with three rows for device, network and data levels giving one threat, one example and one impact per row. Then list six security measures matched to those threats, and describe one smart home and one industrial application with benefit and risk for each.",
+   "checks": [
+    [
+     "Give one threat at each of device, network and data levels.",
+     "Device: default passwords enabling takeover. Network: man-in-the-middle altering messages. Data: theft or manipulation of sensor readings causing wrong actions."
+    ],
+    [
+     "Why are default credentials especially dangerous in IoT?",
+     "Thousands of identical devices ship with the same known password and are rarely changed, so one credential compromises entire fleets, as the Mirai botnet showed."
+    ],
+    [
+     "What do signed firmware updates protect against?",
+     "They ensure devices only install authentic, untampered updates, preventing attackers from pushing malicious firmware to unattended devices."
+    ],
+    [
+     "Name two smart city applications and one concern they raise.",
+     "Adaptive traffic signals and smart lighting or air quality monitoring. Concern: privacy and governance because city sensors observe public spaces and behaviour."
+    ]
+   ],
+   "interview": [
+    [
+     "A startup wants to ship a smart lock quickly and add security later. What do you advise?",
+     "Security cannot be bolted on after deployment: unique credentials, encrypted communication and signed updates must be in the design, because deployed locks are hard to recall and a breach has physical safety impact."
+    ],
+    [
+     "How does industrial IoT change factory risk?",
+     "It improves predictive maintenance and efficiency but connects safety-critical operational systems to networks, so segmentation, access control and monitoring become essential to prevent cyber incidents becoming physical ones."
+    ]
+   ],
+   "cards": [
+    [
+     "Device-level threat",
+     "Attacks on the device itself: default passwords, unpatched firmware, tampering and cloning."
+    ],
+    [
+     "Network-level threat",
+     "Attacks on communication: eavesdropping, man-in-the-middle, jamming and denial of service."
+    ],
+    [
+     "Botnet",
+     "A network of compromised devices controlled remotely, often recruited through weak IoT credentials."
+    ],
+    [
+     "Signed updates",
+     "Firmware updates carrying a cryptographic signature so devices install only authentic software."
+    ],
+    [
+     "Industrial IoT",
+     "IoT applied to factories and infrastructure for predictive maintenance, quality and safety."
+    ],
+    [
+     "Network segmentation",
+     "Dividing a network into isolated zones so a compromised device cannot reach critical systems."
+    ]
+   ]
+  }
+ ],
+ "mastery": {
+  "S6": [
+   "I can explain distributed systems ideas such as transparency, CAP, consistency models, replication and consensus, and reason about the trade-offs in a replicated design.",
+   "I can describe IoT architecture, sensors and actuators, communication protocols and cloud platforms, and choose the right protocol and processing layer for a given application.",
+   "I can explain core artificial intelligence ideas such as search, knowledge representation and machine learning basics, and apply them to simple problem-solving and decision tasks."
+  ]
+ }
+}

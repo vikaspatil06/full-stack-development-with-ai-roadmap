@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark light"/>
+<link rel="icon" href="data:,"/>
+<script>try{if(localStorage.getItem("fsai_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+<title>Lesson S6.10 — IoT Security &amp; Applications — Full Stack + AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=5"/>
+</head>
+<body data-page="lesson" data-lesson="S6.10">
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="../index.html"><span class="brand-dot">&lt;/&gt;</span><span class="brand-text">Full Stack + AI — Study Lessons</span><span class="brand-text-short">Full Stack + AI</span></a>
+<nav class="nav" id="siteNav" aria-label="Site sections">
+<a href="../index.html#dashboard">Dashboard</a><a href="../index.html#lessons">Lessons</a><a href="../practice.html">Practice</a><div class="nav-drop"><button class="nav-drop-btn" id="modDropBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="modDropMenu">Modules ▾</button><div class="nav-drop-menu" id="modDropMenu" role="menu"><a href="../modules/b.html" role="menuitem">Basics — Start From Zero</a><a href="../modules/d.html" role="menuitem">DSA — Data Structures &amp; Algorithms</a><a href="../modules/m0.html" role="menuitem">M0 — Foundations</a><a href="../modules/m1.html" role="menuitem">M1 — JavaScript Deep</a><a href="../modules/m2.html" role="menuitem">M2 — Python Fluency</a><a href="../modules/m3.html" role="menuitem">M3 — Node &amp; Express</a><a href="../modules/m4.html" role="menuitem">M4 — Firebase + SQL</a><a href="../modules/m5.html" role="menuitem">M5 — AI Engineering ★</a><a href="../modules/m6.html" role="menuitem">M6 — Editor &amp; Runtime</a><a href="../modules/m7.html" role="menuitem">M7 — Android</a><a href="../modules/m8.html" role="menuitem">M8 — DevOps &amp; Shipping</a><a href="../modules/m9.html" role="menuitem">M9 — Industry Add-Ons</a><a href="../modules/s6.html" role="menuitem">Sem 6 — College Pre-Study</a><a href="../modules/p.html" role="menuitem">Bio-Rad Project — Patent Landscape</a></div></div>
+</nav><div class="topbar-right"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle light / dark theme">☀️</button><button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button><span class="xp-badge" data-xp-badge title="Total XP — +20 per completed lesson, +5 per self-check you mark “I knew it”">⚡ 0 XP</span></div></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html">Home</a> &nbsp;›&nbsp; <a href="../modules/s6.html">Sem 6 — College Pre-Study</a> &nbsp;›&nbsp; Lesson S6.10</p>
+<article class="reader lesson-page">
+<div class="reader-top"><span class="reader-crumb">Lesson S6.10 • Sem 6 — College Pre-Study • 40 min</span><button class="review-star" id="reviewStar" type="button" aria-pressed="false">☆ Mark for review</button></div>
+<div class="reader-body">
+<h2>IoT Security &amp; Applications</h2>
+<p class="goal">Protecting things, using things</p>
+<h3 class="lesson-sec" id="watch" data-acc="watch">1 · Watch <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="watch-box">
+<a class="yt-btn" href="https://www.youtube.com/watch?v=7DZR5UaAM0E" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch on YouTube</a>
+<p class="watch-meta"><b>What Is IoT | What Is IoT Technology And How It Works | Internet Of Things Explained | Simplilearn</b><span>Simplilearn</span></p>
+</div></div>
+<h3 class="lesson-sec" id="read" data-acc="read">2 · Read <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<ol class="sub-index">
+<li><a href="#sub-1">1. Threats at device, network and data levels</a></li>
+<li><a href="#sub-2">2. Security measures for IoT</a></li>
+<li><a href="#sub-3">3. Applications: smart home, healthcare and industry</a></li>
+<li><a href="#sub-4">4. Smart agriculture and smart cities</a></li>
+</ol>
+<div class="callout why"><b>Goal — by the end of this lesson</b>By the end you can classify IoT threats at device, network and data levels, list core security measures, and describe smart home, healthcare, industrial, agriculture and city applications.</div>
+<h4 id="sub-1">1. Threats at device, network and data levels</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=7DZR5UaAM0E" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>IoT threats are usually grouped by layer. <code>Device-level threats</code> include weak default passwords, unpatched firmware, physical tampering, and device cloning. The Mirai botnet famously recruited cameras and routers through default credentials. <code>Network-level threats</code> include eavesdropping, man-in-the-middle attacks, jamming of wireless links, and denial of service against gateways and brokers.</p><p><code>Data-level threats</code> target the information itself: theft of personal or industrial data, manipulation of sensor readings to cause wrong actions, and privacy leakage from patterns in data. Cross-cutting threats include <code>botnets</code> of compromised devices, <code>ransomware</code> against connected systems, and supply-chain attacks through compromised components. Exam structure: name the layer, the threat, and the impact.</p><h4 id="sub-2">2. Security measures for IoT</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=7DZR5UaAM0E" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>Core measures mirror the threats. <code>Authentication</code>: unique per-device credentials and certificates, never shared defaults. <code>Encryption</code>: TLS for MQTT and HTTPS for APIs so data cannot be read or altered in transit. <code>Secure updates</code>: signed firmware with rollback protection so patches can be deployed safely to unattended devices.</p><p>Further measures: <code>access control</code> limiting each device to its own topics and data, <code>network segmentation</code> isolating IoT devices from critical systems, <code>intrusion detection</code> watching for abnormal device behaviour, and <code>physical security</code> such as tamper detection for field devices. Security must be designed in from the start; bolting it onto deployed devices is the classic IoT failure.</p><h4 id="sub-3">3. Applications: smart home, healthcare and industry</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=7DZR5UaAM0E" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p><code>Smart home</code> applications include lighting, thermostats, locks, cameras and voice assistants that improve comfort, energy saving and security. <code>Healthcare</code> IoT includes wearable monitors, remote patient monitoring, smart beds and asset tracking in hospitals — valuable, but errors and breaches carry direct safety and privacy consequences.</p><p><code>Industrial IoT</code> or <code>IIoT</code> connects machines for predictive maintenance, quality monitoring, energy management and worker safety. Factories gain uptime and efficiency, but connecting operational technology to networks expands the attack surface into safety-critical systems. In exams, pair each application with its benefit and its specific risk.</p><h4 id="sub-4">4. Smart agriculture and smart cities</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=7DZR5UaAM0E" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p><code>Smart agriculture</code> uses soil moisture, weather and crop sensors with automated irrigation, livestock tracking and yield prediction to save water and improve output. <code>Smart cities</code> apply IoT to traffic management, smart lighting, waste collection, air quality monitoring and smart grids, aiming at efficiency and quality of life at city scale.</p><p>Both domains share deployment realities: devices in harsh outdoor conditions, limited power and connectivity, and long lifetimes needing maintainable security. City systems also raise <code>privacy</code> and governance questions because sensors observe public spaces. A strong exam answer closes by noting that IoT value comes from decisions improved by data, not from sensors alone.</p><p class="code-ref">▸ Code example — see the <a href="#code">Code section</a> below.</p>
+</div>
+<h3 class="lesson-sec" id="flashcards-sec" data-acc="flashcards">3 · Flashcards <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Tap a card to flip it. Shuffle when you want a fresh order — say the answer before you flip.</p><div id="flashcards"></div></div>
+<h3 class="lesson-sec" id="code" data-acc="code">4 · Code <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<p class="muted-note">▶ Run works for JavaScript snippets below — it runs in a sandboxed worker with a 2-second timeout. Python, HTML and CSS snippets are read-only here.</p>
+<div class="code-block"><button class="copy-btn" data-copy>Copy</button><pre>def security_score(device):
+    checks = {
+        "unique_password": device.get("unique_password", False),
+        "tls_enabled": device.get("tls_enabled", False),
+        "signed_updates": device.get("signed_updates", False),
+        "access_control": device.get("access_control", False),
+        "patched": device.get("patched", False),
+    }
+    score = sum(checks.values())
+    return score, [k for k, v in checks.items() if not v]
+
+cam = {"unique_password": False, "tls_enabled": True,
+       "signed_updates": False, "access_control": True, "patched": False}
+print(security_score(cam))  # (2, [missing items...])</pre></div>
+</div>
+<h3 class="lesson-sec" id="practice" data-acc="practice">5 · Practice <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="callout build"><b>Your task</b>Write a threat table with three rows for device, network and data levels giving one threat, one example and one impact per row. Then list six security measures matched to those threats, and describe one smart home and one industrial application with benefit and risk for each.</div>
+</div>
+<h3 class="lesson-sec" id="check" data-acc="check">6 · Check <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Say your answer out loud first, then reveal. Mark “I knew it” for +5 XP each — or “Didn’t know it” to count it as a miss. Your score shows below.</p>
+<div class="quiz-q"><p class="qq">Give one threat at each of device, network and data levels.</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="0">Didn't know it</button>
+<p class="quiz-answer">Device: default passwords enabling takeover. Network: man-in-the-middle altering messages. Data: theft or manipulation of sensor readings causing wrong actions.</p></div>
+<div class="quiz-q"><p class="qq">Why are default credentials especially dangerous in IoT?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="1">Didn't know it</button>
+<p class="quiz-answer">Thousands of identical devices ship with the same known password and are rarely changed, so one credential compromises entire fleets, as the Mirai botnet showed.</p></div>
+<div class="quiz-q"><p class="qq">What do signed firmware updates protect against?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="2">Didn't know it</button>
+<p class="quiz-answer">They ensure devices only install authentic, untampered updates, preventing attackers from pushing malicious firmware to unattended devices.</p></div>
+<div class="quiz-q"><p class="qq">Name two smart city applications and one concern they raise.</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="3">Didn't know it</button>
+<p class="quiz-answer">Adaptive traffic signals and smart lighting or air quality monitoring. Concern: privacy and governance because city sensors observe public spaces and behaviour.</p></div>
+<h4 class="bonus-head">Bonus round — flashcards (+5 XP each)</h4>
+<p class="muted-note">Define each term out loud before revealing. These count toward your score below.</p>
+<div class="quiz-q"><p class="qq">What is “Device-level threat”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f0">Didn't know it</button>
+<p class="quiz-answer">Attacks on the device itself: default passwords, unpatched firmware, tampering and cloning.</p></div>
+<div class="quiz-q"><p class="qq">What is “Network-level threat”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f1">Didn't know it</button>
+<p class="quiz-answer">Attacks on communication: eavesdropping, man-in-the-middle, jamming and denial of service.</p></div>
+<div class="quiz-q"><p class="qq">What is “Botnet”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f2">Didn't know it</button>
+<p class="quiz-answer">A network of compromised devices controlled remotely, often recruited through weak IoT credentials.</p></div>
+<div class="quiz-q"><p class="qq">What is “Signed updates”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f3">Didn't know it</button>
+<p class="quiz-answer">Firmware updates carrying a cryptographic signature so devices install only authentic software.</p></div>
+<div class="quiz-q"><p class="qq">What is “Industrial IoT”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f4">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f4">Didn't know it</button>
+<p class="quiz-answer">IoT applied to factories and infrastructure for predictive maintenance, quality and safety.</p></div>
+<div class="quiz-q"><p class="qq">What is “Network segmentation”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f5">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f5">Didn't know it</button>
+<p class="quiz-answer">Dividing a network into isolated zones so a compromised device cannot reach critical systems.</p></div>
+<p class="quiz-score" id="quizScore"></p>
+<button class="qbtn quiz-retry" id="quizRetry" type="button" style="display:none">↻ Retry quiz</button></div>
+<h3 class="lesson-sec" id="interview" data-acc="interview">7 · Interview <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<div class="interview-q"><p class="iq">A startup wants to ship a smart lock quickly and add security later. What do you advise?</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">Security cannot be bolted on after deployment: unique credentials, encrypted communication and signed updates must be in the design, because deployed locks are hard to recall and a breach has physical safety impact.</p></div>
+<div class="interview-q"><p class="iq">How does industrial IoT change factory risk?</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">It improves predictive maintenance and efficiency but connects safety-critical operational systems to networks, so segmentation, access control and monitoring become essential to prevent cyber incidents becoming physical ones.</p></div>
+</div>
+<h3 class="lesson-sec" id="notes" data-acc="notes">8 · Notes <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<textarea class="notes-area" id="lessonNotes" placeholder="Your own words: what did this lesson teach you? What will you try next?"></textarea>
+<p><span class="saved-note" id="notesSaved"></span></p></div>
+</div>
+<div class="reader-foot">
+<button class="mark-btn" id="completeBtn">Mark lesson complete (+20 XP)</button>
+<a class="nav-btn prev" href="s6-9.html">← Lesson S6.9</a>
+<a class="nav-btn next" href="s6-11.html">Lesson S6.11 →</a>
+</div>
+</article>
+</main>
+<footer><div class="wrap">Study lessons for Vikas Patil • Skillzify v2 stack verified against the codebase (Nov 2026) • 150 lessons • 14 modules • Starts Tue 1 Dec 2026 • 31-week plan to 30 Jun 2027 • Full-stack + DSA together — daily DSA block, Sunday LeetCode contest, mistake log with 3- and 7-day re-solves.</div></footer>
+<script src="../assets/js/data.js?v=5"></script>
+<script src="../assets/js/app.js?v=5"></script>
+</body>
+</html>

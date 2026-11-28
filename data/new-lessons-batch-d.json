@@ -1,0 +1,523 @@
+{
+ "lessons": [
+  {
+   "id": "P.1",
+   "module": "P",
+   "t": "Patent Basics — Families, Codes & Claims",
+   "sub": "Read a patent record without getting lost",
+   "mins": 40,
+   "goal": "By the end you can explain what a patent is, group records into families, read CPC and IPC codes, tell assignees from inventors, and separate claims from the abstract and prior art.",
+   "body": "<h4>1. What a patent actually is</h4><p>A patent is a time-limited legal right: the inventor discloses how an invention works, and in return the state grants the right to stop others from making or selling it for about twenty years. A patent document is therefore two things at once — a technical description and a legal boundary. For the Bio-Rad landscape tool, you never need to judge legality; you need to treat each patent as a structured record that says who filed what, when, and in which technology area.</p><p>Every record you will collect carries the same core fields: a <code>publication_number</code> that identifies the document, a <code>title</code> and <code>abstract</code> that describe the invention in plain words, filing and publication dates, and lists of <code>inventors</code> and <code>assignees</code>. If you can read those fields confidently, you can build the whole pipeline that follows.</p><h4>2. Patent families: one invention, many documents</h4><p>The same invention is usually filed in several countries — the United States, Europe, India, Japan — and each filing becomes its own publication with its own number. Those related documents form a <code>patent family</code>, linked by shared priority claims. Counting raw publications therefore overcounts inventions: one insulin pump mechanism filed in five jurisdictions looks like five inventions when it is really one.</p><p>Your tool must deduplicate by family before it counts anything, or assignee rankings and trend charts will be quietly wrong. The family identifier (often called <code>family_id</code> or a DOCDB/INPADOC family number, depending on the source) is the field that lets you collapse many documents into one invention.</p><h4>3. Classification codes: CPC and IPC</h4><p>Patent offices tag every document with technology codes so searchers can find related inventions without guessing keywords. The older international system is <code>IPC</code>; the finer-grained system used by the US and European offices is <code>CPC</code>. A code like <code>A61M 5/142</code> narrows from human necessities down to infusion devices — exactly the neighbourhood where insulin pumps live.</p><p>Codes are gold for your project because they are assigned by examiners, not by marketing language. Searching by keyword plus CPC catches inventions whose titles use unusual words, and grouping by CPC gives you a first, human-made clustering to compare against the text clusters you build later with TF-IDF.</p><h4>4. Assignees, inventors, claims and prior art</h4><p>The <code>inventor</code> is the person who created the invention; the <code>assignee</code> is the company or institution that owns it — Medtronic, Insulet, a university. Landscape analysis cares about assignees, because they show who is investing in an area. The <code>abstract</code> summarises the invention for readers, while the <code>claims</code> are the numbered legal sentences that define exactly what is protected. Claims are precise but hard to read; abstracts and titles are what your text mining will use.</p><p><code>Prior art</code> is everything already known before a filing date — earlier patents and publications that limit what can be claimed as new. You will not judge prior art legally, but the concept explains why dates matter: your trend analysis by filing year shows when an area heated up, and a crowded cluster full of recent filings is a very different signal from one that went quiet a decade ago.</p><pre>patent = {\n    \"publication_number\": \"US20240012345A1\",\n    \"family_id\": \"FAM-884120\",\n    \"title\": \"Insulin infusion pump with occlusion detection\",\n    \"abstract\": \"A pump that senses tube blockage and alerts the user.\",\n    \"assignees\": [\"Medtronic MiniMed, Inc.\"],\n    \"inventors\": [\"Jane Doe\", \"Arun Rao\"],\n    \"filing_date\": \"2023-04-11\",\n    \"cpc_codes\": [\"A61M 5/142\", \"A61M 5/172\"],\n}\n\ndef summarise(p):\n    print(p[\"publication_number\"], \"-\", p[\"title\"])\n    print(\"Assignee:\", \", \".join(p[\"assignees\"]))\n    print(\"Filed:\", p[\"filing_date\"], \"| CPC:\", \", \".join(p[\"cpc_codes\"]))\n    print(\"Family:\", p[\"family_id\"])\n\nsummarise(patent)</pre>",
+   "task": "Open Google Patents and pick one real insulin pump patent. Write down its publication number, title, assignees, inventors, filing date and CPC codes. Then create a Python file with a dict holding those values and a summarise function like the one in this lesson, and run it. Finish by finding one other document in the same family and noting how its publication number differs while the family stays the same.",
+   "checks": [
+    [
+     "Why must the tool deduplicate by patent family before counting?",
+     "Because one invention filed in several countries creates several publications. Counting publications overcounts inventions and distorts assignee rankings and trends; counting families counts each invention once."
+    ],
+    [
+     "What is the difference between an inventor and an assignee?",
+     "The inventor is the person who created the invention. The assignee is the company or institution that owns the patent rights. Landscape analysis ranks assignees to show who is investing in an area."
+    ],
+    [
+     "Why search with CPC codes as well as keywords?",
+     "CPC codes are assigned by patent examiners and group inventions by technology even when titles use unusual words. Keywords alone miss documents; codes alone can be too broad. Together they give a reliable collection."
+    ],
+    [
+     "What do claims do that the abstract does not?",
+     "The abstract summarises the invention for readers. The claims are the legal sentences that define exactly what is protected, so they set the boundary of the right rather than just describing it."
+    ]
+   ],
+   "interview": [
+    [
+     "Explain a patent family to a non-technical stakeholder.",
+     "It is the set of documents for one invention filed in different countries. They share priority claims, so grouping by family lets us count inventions once instead of counting every country filing separately."
+    ],
+    [
+     "Your landscape shows 500 patents but only 210 families. What do you report and why?",
+     "Report the family count as the invention count, and mention the publication count separately. Reporting 500 would inflate the landscape and make crowded areas look busier than they are."
+    ]
+   ],
+   "cards": [
+    [
+     "Patent",
+     "A time-limited legal right granted in exchange for disclosing an invention, recorded as a structured document with title, abstract, dates, people and codes."
+    ],
+    [
+     "Patent family",
+     "All publications for the same invention across jurisdictions, linked by priority claims; the unit you count to avoid double-counting."
+    ],
+    [
+     "CPC / IPC",
+     "Classification systems that tag patents by technology area; CPC is finer-grained and used with keywords to collect and group patents reliably."
+    ],
+    [
+     "Assignee",
+     "The company or institution that owns the patent; the basis for ranking who is active in a technology area."
+    ],
+    [
+     "Claims",
+     "The numbered legal sentences defining exactly what the patent protects, as opposed to the abstract which only summarises."
+    ],
+    [
+     "Prior art",
+     "Everything known before a filing date that limits what can be claimed as new; the reason filing dates matter in trend analysis."
+    ]
+   ]
+  },
+  {
+   "id": "P.2",
+   "module": "P",
+   "t": "Patent Data Sources & APIs",
+   "sub": "Pick the right source for each job",
+   "mins": 40,
+   "goal": "By the end you can compare Google Patents, Lens.org, USPTO PatentsView, EPO OPS and WIPO Patentscope, state what each gives you, and choose sources that fit the Bio-Rad tool's fields, terms and rate limits.",
+   "body": "<h4>1. What you need from a source</h4><p>Your tool needs, for every patent: title, abstract, assignees, inventors, filing and publication dates, CPC or IPC codes, and a family identifier. No single free source gives all of that perfectly, so the real skill is matching sources to jobs — one for discovery, one for clean bulk fields, one for family data. Write the field list down first; every source decision after that is just checking boxes against it.</p><p>Access terms matter as much as fields. Some sources offer a proper API with a key and documented limits, some offer bulk downloads, and some are search websites whose terms do not permit automated scraping. For a mentored Bio-Rad project, staying inside each source's terms is not optional — it is part of the deliverable, and your decision log should record which source supplied which field and under what terms.</p><h4>2. The five sources at a glance</h4><p><code>Google Patents</code> is the friendliest search interface and great for sanity-checking counts by eye, but it has no official public API for bulk collection. <code>Lens.org</code> offers a scholarly and patent search with an API for registered users and strong family and assignee data. <code>USPTO PatentsView</code> is the US office's own API: clean, well-documented, US-focused, and generous for research use.</p><p><code>EPO OPS</code> (Open Patent Services) is the European office's API, covering worldwide bibliographic data and families, with a free tier that requires registration and enforces quotas. <code>WIPO Patentscope</code> covers international PCT filings and many national collections, useful for spotting filings that have not yet entered national phases. A sensible MVP pairing is PatentsView or EPO OPS for structured collection, with Google Patents used only for manual verification.</p><h4>3. Rate limits, keys and bulk options</h4><p>APIs protect themselves with <code>rate limits</code>: a maximum number of requests per minute, hour or week, often tied to your API key. Exceeding them returns errors (commonly HTTP 429) and can get a key throttled or suspended. PatentsView and EPO OPS both document their quotas, so design collection around them — page politely, cache everything, and never re-fetch what you already saved.</p><p>Where an API is too slow for a large area, look for <code>bulk data</code>: downloadable datasets the office publishes for exactly this purpose. Bulk files avoid per-request limits but need more local storage and parsing work. For one technology area like insulin pumps, a paginated API collection is usually enough; bulk becomes attractive only when the area grows to tens of thousands of families.</p><h4>4. Choosing and documenting your sources</h4><p>Score each candidate source on four things: field coverage against your list, family data quality, access terms you can comply with, and limits your collection plan can respect. The winner for structured fields is rarely the winner for discovery, so a two-source design is normal — collect from one, verify counts in another, and record the choice.</p><p>For the Bio-Rad tool, document the decision in the README and decision log: source names, access dates, query strategy (keywords plus CPC), and known gaps such as US-only coverage. Mentors and the Bio-Rad Tech Team will ask where the data came from before they ask what it shows, and a clear answer is what makes the landscape trustworthy.</p><pre>sources = [\n    {\"name\": \"USPTO PatentsView\", \"api\": True, \"family\": True,\n     \"coverage\": \"US\", \"fields\": [\"title\", \"abstract\", \"assignee\", \"dates\", \"cpc\"]},\n    {\"name\": \"EPO OPS\", \"api\": True, \"family\": True,\n     \"coverage\": \"Worldwide\", \"fields\": [\"title\", \"abstract\", \"assignee\", \"dates\", \"cpc\"]},\n    {\"name\": \"Google Patents\", \"api\": False, \"family\": True,\n     \"coverage\": \"Worldwide\", \"fields\": [\"title\", \"abstract\", \"assignee\", \"dates\", \"cpc\"]},\n    {\"name\": \"Lens.org\", \"api\": True, \"family\": True,\n     \"coverage\": \"Worldwide\", \"fields\": [\"title\", \"abstract\", \"assignee\", \"dates\"]},\n    {\"name\": \"WIPO Patentscope\", \"api\": False, \"family\": True,\n     \"coverage\": \"PCT + national\", \"fields\": [\"title\", \"abstract\", \"dates\"]},\n]\n\nWANTED = [\"title\", \"abstract\", \"assignee\", \"dates\", \"cpc\"]\n\ndef pick_sources(min_fields=4):\n    chosen = []\n    for s in sources:\n        have = len([f for f in WANTED if f in s[\"fields\"]])\n        if s[\"api\"] and have &gt;= min_fields:\n            chosen.append(s[\"name\"])\n    return chosen\n\nprint(\"Collect from:\", pick_sources())\nprint(\"Verify counts manually in Google Patents.\")</pre>",
+   "task": "Make a comparison table for the five sources in this lesson: API or website only, coverage, family data yes or no, and which of the wanted fields each provides. Then pick one primary collection source and one verification source for the insulin pump area, and write two sentences justifying each pick, including how you will respect its rate limits.",
+   "checks": [
+    [
+     "Why is Google Patents a verification tool rather than the main collection source?",
+     "It has no official public API for bulk collection and its terms do not support automated scraping, but its search interface is excellent for manually checking that your collected counts look right."
+    ],
+    [
+     "What does an HTTP 429 response usually mean?",
+     "Too many requests: you have hit the source's rate limit. The correct response is to slow down, back off, and cache results instead of retrying immediately."
+    ],
+    [
+     "Why does family data quality decide between sources?",
+     "Without a reliable family identifier you cannot deduplicate one invention filed in many countries, so every count, ranking and trend downstream is inflated."
+    ],
+    [
+     "When do bulk downloads beat a paginated API?",
+     "When the technology area is so large that per-request limits make collection impractical. Bulk files remove the request ceiling at the cost of more local storage and parsing."
+    ]
+   ],
+   "interview": [
+    [
+     "How did you choose your patent data sources?",
+     "I listed the fields the tool needs first, then scored each source on field coverage, family data, access terms and rate limits. I collect from a documented API source and verify counts manually in a second source, and the choice is recorded in the decision log."
+    ],
+    [
+     "What is the risk of scraping a patent website without checking terms?",
+     "It can violate the source's terms, get your access blocked mid-project, and undermine trust in the deliverable. For a mentored industry project, using documented APIs and bulk data keeps the method defensible."
+    ]
+   ],
+   "cards": [
+    [
+     "PatentsView",
+     "The USPTO's API for clean US patent data with documented endpoints and research-friendly limits."
+    ],
+    [
+     "EPO OPS",
+     "The European Patent Office's Open Patent Services API, covering worldwide bibliographic and family data under a registered quota."
+    ],
+    [
+     "Rate limit",
+     "A cap on requests per time window tied to your API key; exceeding it returns errors such as HTTP 429."
+    ],
+    [
+     "Bulk data",
+     "Downloadable patent datasets published by an office, avoiding per-request limits for large collections."
+    ],
+    [
+     "Field coverage",
+     "Which of your required fields a source actually provides — the first check when choosing a source."
+    ],
+    [
+     "Decision log",
+     "A running record of source, query and scope choices and why they were made, so mentors can audit the method."
+    ]
+   ]
+  },
+  {
+   "id": "P.3",
+   "module": "P",
+   "t": "Collecting Patent Data with Python",
+   "sub": "Polite, resumable, and saved raw",
+   "mins": 45,
+   "goal": "By the end you can collect patents page by page with requests, retry transient failures with backoff, respect rate limits, and save raw JSON so the collection can resume and be re-cleaned without re-fetching.",
+   "body": "<h4>1. The shape of a collection run</h4><p>Patent APIs return results in <code>pages</code>: you ask for page one with a page size, read the total count, then keep asking until you have everything. A collection run is therefore a loop, not a single request. For the Bio-Rad tool, one run targets one technology area — a keyword set plus CPC codes and a date range — and produces one raw dataset that every later step reuses.</p><p>Two habits make runs trustworthy. First, save the <code>raw JSON</code> exactly as received before any cleaning, so a bug in cleaning never forces a re-collection. Second, log what you asked for: the query, the date, the page count and the total. When a mentor asks why the landscape has 1,240 families, the log is your answer.</p><h4>2. Requests, timeouts and status codes</h4><p>The <code>requests</code> library sends HTTP calls from Python. Always pass a <code>timeout</code> so a hung connection cannot stall the run forever, and always check the status code before trusting the body: 200 means success, 429 means slow down, 5xx means the server had a transient problem. Reading the body of an error response as if it were data is a classic silent-corruption bug.</p><p>Keep API keys out of code: read them from environment variables with <code>os.environ</code>, and never commit them to the repository. A key in Git history is a key anyone can use, and the rate-limit consequences land on your account, not theirs.</p><h4>3. Retries with backoff</h4><p>Networks and servers fail transiently, so a good collector retries — but politely. <code>Exponential backoff</code> waits a little, then longer, then longer still between attempts, usually with a cap on total tries. Retrying a 429 immediately makes things worse; waiting respects the limit and usually succeeds. Retrying a 400 (bad request) never helps, because the request itself is wrong — retry only transient failures.</p><p>Structure the code so the retry logic lives in one <code>fetch_page</code> function that takes a URL and parameters and returns parsed JSON or raises after the final attempt. One well-tested function beats retry loops copy-pasted through the script, and it is easy to test with a fake response instead of the live API.</p><h4>4. Saving raw, resuming, and being a good citizen</h4><p>Write each page to disk as it arrives — one JSON file per page, or one file per run with pages appended — and record which pages are done. If the run stops at page 37 of 80, a resumable collector restarts at page 38 instead of page 1. Add a small <code>sleep</code> between requests to stay under the documented rate limit even when everything is succeeding.</p><p>Politeness is also correctness. A collector that hammers an API gets throttled, receives partial or error responses, and produces a dataset with invisible holes. The Bio-Rad landscape is only as good as its collection, so slow and complete beats fast and patchy every time.</p><pre>import json\nimport time\nimport requests\n\ndef fetch_page(url, params, tries=4, timeout=20):\n    delay = 1.0\n    for attempt in range(tries):\n        try:\n            resp = requests.get(url, params=params, timeout=timeout)\n        except requests.RequestException:\n            if attempt == tries - 1:\n                raise\n            time.sleep(delay)\n            delay *= 2\n            continue\n        if resp.status_code == 200:\n            return resp.json()\n        if resp.status_code in (429, 500, 502, 503) and attempt &lt; tries - 1:\n            time.sleep(delay)\n            delay *= 2\n            continue\n        resp.raise_for_status()\n    raise RuntimeError(\"unreachable\")\n\ndef save_raw(pages, path):\n    with open(path, \"w\", encoding=\"utf-8\") as f:\n        json.dump(pages, f, indent=2)\n    print(\"Saved\", len(pages), \"pages to\", path)\n\n# Demo only: no live call is made here.\nif __name__ == \"__main__\":\n    demo = [{\"page\": 1, \"results\": [{\"title\": \"Demo patent\"}]}]\n    save_raw(demo, \"raw_demo.json\")</pre>",
+   "task": "Write a collector script with a fetch_page function that retries on status 429 and 5xx with doubling delays and gives up after four tries. Test it without any live call by feeding it a fake response object you create yourself. Then add a page loop that saves each page to a raw JSON file and skips pages whose files already exist, so a stopped run can resume.",
+   "checks": [
+    [
+     "Why save raw JSON before cleaning anything?",
+     "So cleaning bugs never force a re-collection. Raw data is the evidence of what the source returned; every cleaned dataset can be rebuilt from it offline."
+    ],
+    [
+     "Which failures should be retried and which should not?",
+     "Retry transient failures: network errors, 429 rate limits and 5xx server errors. Do not retry 400-style errors, because the request itself is wrong and will fail identically every time."
+    ],
+    [
+     "What does exponential backoff do?",
+     "It increases the wait between retries (1s, 2s, 4s...) so a struggling or rate-limiting server gets room to recover instead of being hammered."
+    ],
+    [
+     "Why must every requests call have a timeout?",
+     "Without one, a hung connection can stall the whole collection forever. A timeout turns a hang into a catchable, retryable failure."
+    ]
+   ],
+   "interview": [
+    [
+     "Your collection stops halfway. How do you avoid starting over?",
+     "Each page is saved to disk as it arrives and the script skips pages that already exist, so a restart resumes from the first missing page. The raw files also let me rebuild cleaned data without touching the API again."
+    ],
+    [
+     "How do you stay inside an API's rate limit?",
+     "I read the documented quota, add a small delay between requests, cache every response, and back off exponentially on 429 responses instead of retrying instantly."
+    ]
+   ],
+   "cards": [
+    [
+     "Pagination",
+     "Fetching results page by page with a page size and page number until the reported total is collected."
+    ],
+    [
+     "Raw JSON",
+     "The API response saved exactly as received, before any cleaning, so datasets can be rebuilt offline."
+    ],
+    [
+     "Exponential backoff",
+     "Retrying after waits that double each time, giving a busy server room to recover."
+    ],
+    [
+     "Timeout",
+     "A maximum wait for a response, turning a hung connection into a retryable error instead of a stall."
+    ],
+    [
+     "HTTP 429",
+     "The status code for too many requests — the signal to slow down and back off."
+    ],
+    [
+     "Resumable collection",
+     "A collector that records finished pages and skips them on restart, so interruptions cost minutes, not the whole run."
+    ]
+   ]
+  },
+  {
+   "id": "P.4",
+   "module": "P",
+   "t": "Cleaning Patent Data with pandas",
+   "sub": "From raw JSON to a table you can trust",
+   "mins": 45,
+   "goal": "By the end you can load patent records into a pandas DataFrame, deduplicate by family, normalise assignee names, handle missing values deliberately, and store the cleaned table as CSV or SQLite.",
+   "body": "<h4>1. A DataFrame is the working table</h4><p>pandas turns a list of patent dicts into a <code>DataFrame</code> — a table with named columns you can filter, sort and group. <code>pd.DataFrame(records)</code> is the entry point; <code>df.head()</code>, <code>df.shape</code> and <code>df.isna().sum()</code> are your first three inspections. For the Bio-Rad tool, every analysis after this lesson reads the cleaned table, so time spent understanding its shape here pays off everywhere.</p><p>Keep one row per patent document at this stage, with columns for publication number, family id, title, abstract, assignee, filing date and CPC codes. Dates should be parsed into real dates with <code>pd.to_datetime</code> early, because trend analysis by year is impossible on strings that sort wrong.</p><h4>2. Deduplicate by family</h4><p>Raw collections contain the same invention many times: once per jurisdiction, sometimes once per overlapping query. <code>drop_duplicates</code> on the family column collapses those to one row per invention. Decide which row survives — usually the earliest filing or the one with the most complete fields — and record the choice, because it affects dates in trend charts.</p><p>Also deduplicate on publication number first: the same document returned by two overlapping searches is a pure duplicate, not a family member. Order matters — exact duplicates first, then family collapse — and the row count before and after each step belongs in your log so the funnel from raw to cleaned is auditable.</p><h4>3. Normalising assignee names</h4><p>The same company appears as Medtronic, Inc., MEDTRONIC INC and Medtronic MiniMed, Inc. across documents. Without <code>normalisation</code>, your assignee ranking splits one player into three small ones. The fix is mechanical: uppercase, strip punctuation and legal suffixes like INC, LTD and GMBH, collapse extra spaces — then review the top names by hand and merge obvious variants with a mapping dictionary.</p><p>Normalisation is judgement, not magic. Subsidiary names sometimes should stay separate, and an aggressive merge can hide a real distinction. For the MVP, normalise conservatively, keep the original name in its own column, and document every manual merge so mentors can see exactly what was combined.</p><h4>4. Missing values and storage</h4><p>Real patent data has holes: missing abstracts, absent assignees, unparsed dates. Count them per column, then decide per column: drop rows missing a family id (they cannot be deduplicated), keep rows missing an abstract but flag them (title-only text mining still works), and never silently fill a missing assignee with a guess. <code>fillna</code> is a decision, not a default.</p><p>Store the cleaned table as <code>CSV</code> for easy sharing and inspection, or <code>SQLite</code> when the dataset grows and you want queries without loading everything into memory. Either way, the cleaned file plus the raw JSON plus the cleaning script together make the dataset reproducible — anyone can rerun the pipeline for a new technology area.</p><pre>import pandas as pd\n\nrows = [\n    {\"pub\": \"US1\", \"family\": \"F1\", \"title\": \"Insulin pump A\",\n     \"assignee\": \"Medtronic, Inc.\", \"year\": 2021},\n    {\"pub\": \"EP1\", \"family\": \"F1\", \"title\": \"Insulin pump A\",\n     \"assignee\": \"MEDTRONIC INC\", \"year\": 2021},\n    {\"pub\": \"US2\", \"family\": \"F2\", \"title\": \"Insulin pump B\",\n     \"assignee\": \"Insulet Corporation\", \"year\": 2023},\n    {\"pub\": \"US3\", \"family\": \"F3\", \"title\": \"Patch pump C\",\n     \"assignee\": \"Insulet Corp.\", \"year\": 2023},\n]\ndf = pd.DataFrame(rows)\n\ndef normalise(name):\n    n = name.upper().replace(\".\", \"\").replace(\",\", \"\")\n    for suffix in (\" INC\", \" CORPORATION\", \" CORP\"):\n        n = n.replace(suffix, \"\")\n    return \" \".join(n.split())\n\ndf[\"assignee_norm\"] = df[\"assignee\"].map(normalise)\ndf = df.drop_duplicates(subset=[\"family\"], keep=\"first\")\nprint(df.groupby(\"assignee_norm\").size().sort_values(ascending=False))</pre>",
+   "task": "Build a small DataFrame from at least eight hand-made patent rows, including two documents sharing one family and the same company written three different ways. Normalise the assignee names, deduplicate by family, print the row count before and after, and show a groupby count per normalised assignee. Save the result to a CSV file and reload it to confirm the shape matches.",
+   "checks": [
+    [
+     "Why deduplicate on publication number before collapsing families?",
+     "The same document returned by overlapping searches is an exact duplicate. Removing those first keeps the family step meaningful and makes the row-count funnel easy to explain."
+    ],
+    [
+     "What goes wrong if assignee names are not normalised?",
+     "One company written several ways becomes several small assignees, so rankings understate real players and trend-per-assignee charts fragment."
+    ],
+    [
+     "How should missing values be handled?",
+     "Per column, deliberately: drop rows that cannot be deduplicated, flag rows missing text but keep them, and never invent a missing assignee. Count missing values before deciding."
+    ],
+    [
+     "CSV or SQLite for the cleaned table — what decides it?",
+     "CSV for small, shareable, inspectable datasets. SQLite when the data grows and you want filtered queries without loading everything into memory."
+    ]
+   ],
+   "interview": [
+    [
+     "Walk me through your cleaning pipeline.",
+     "Load raw JSON into a DataFrame, parse dates, drop exact publication duplicates, collapse to one row per family, normalise assignee names conservatively with the original kept alongside, count and handle missing values per column, then save CSV or SQLite with row counts logged at each step."
+    ],
+    [
+     "How do you prove your cleaning did not lose inventions?",
+     "I log row counts before and after every step and can trace any family back to its raw documents. The funnel from raw to cleaned is reproducible from the saved raw JSON."
+    ]
+   ],
+   "cards": [
+    [
+     "DataFrame",
+     "pandas' table structure with named columns, built from records with pd.DataFrame and inspected with head, shape and isna."
+    ],
+    [
+     "drop_duplicates",
+     "The pandas method that removes repeated rows on chosen columns — here, one row per patent family."
+    ],
+    [
+     "Assignee normalisation",
+     "Cleaning company name variants (case, punctuation, legal suffixes) so one player is counted once."
+    ],
+    [
+     "groupby",
+     "Splitting a DataFrame by a column's values to count or aggregate per group, like patents per assignee."
+    ],
+    [
+     "Missing values",
+     "Empty fields counted with isna and handled per column by dropping, flagging or filling — never by guessing."
+    ],
+    [
+     "SQLite",
+     "A file-based database for storing the cleaned table when CSV becomes too big to load whole."
+    ]
+   ]
+  },
+  {
+   "id": "P.5",
+   "module": "P",
+   "t": "Text Mining & TF-IDF",
+   "sub": "Turn patent words into numbers",
+   "mins": 40,
+   "goal": "By the end you can tokenise patent titles and abstracts, remove stop words, build TF-IDF vectors with scikit-learn's TfidfVectorizer, and read the top terms that describe each document.",
+   "body": "<h4>1. Why text needs numbers</h4><p>Clustering algorithms cannot read English; they compare numbers. <code>Text mining</code> is the bridge: it turns each patent's title and abstract into a numeric vector so that patents about occlusion detection sit near each other and far from patents about adhesive patches. For the Bio-Rad tool, this is the step that makes theme discovery possible at all.</p><p>The raw material is already in your cleaned table: combine title and abstract into one text field per patent. Titles are short and precise; abstracts carry the detail. Using both gives the vectoriser enough signal without needing the full claims, which are long, legalistic and noisy for this purpose.</p><h4>2. Tokenising and stop words</h4><p><code>Tokenising</code> splits text into words (tokens), usually lowercased, with punctuation removed. Some tokens carry no topic signal — the, and, of, a — and these <code>stop words</code> are removed so they do not dominate every document. Patent text adds its own noise words: invention, embodiment, comprising, device. A small custom stop list for patent boilerplate noticeably sharpens the clusters.</p><p>Two more choices matter. <code>ngrams</code> keep word pairs like insulin pump together as one token, which is far more meaningful than insulin and pump separately. And a minimum document frequency drops tokens that appear in only one patent, which are usually typos or one-off names rather than themes.</p><h4>3. TF-IDF: common here, rare overall</h4><p><code>TF-IDF</code> scores each token by two forces multiplied together. Term frequency rewards words that appear often in this document; inverse document frequency rewards words that are rare across the whole collection. A word like insulin appears everywhere in an insulin pump collection, so it scores low — it cannot separate themes. A word like occlusion appears in few documents but repeatedly in those, so it scores high and pulls its documents together.</p><p>scikit-learn's <code>TfidfVectorizer</code> does all of this in a few lines: fit it on your texts, and it learns the vocabulary and produces a sparse matrix — one row per patent, one column per token, mostly zeros. That matrix is the direct input to clustering in the next lesson.</p><h4>4. Reading the vectors before trusting them</h4><p>Before clustering, inspect: print the vocabulary size, and for a few patents print their top-scoring terms. If the top terms look like the patent's actual topic, the vectors are sane. If they are boilerplate, your stop list or ngram settings need work. This five-minute check prevents hours of debugging clusters built on garbage features.</p><p>Also keep the vectoriser object itself: it holds the vocabulary mapping that later lets you label clusters with their most characteristic words. In the Bio-Rad dashboard, those labels are what turn Cluster 3 into Occlusion detection and alarms — the difference between a chart and an insight.</p><pre>from sklearn.feature_extraction.text import TfidfVectorizer\n\ntitles = [\n    \"Insulin pump with occlusion detection and alarm\",\n    \"Occlusion alarm for insulin infusion pump\",\n    \"Adhesive patch for wearable insulin pump\",\n    \"Wearable patch pump with adhesive skin interface\",\n]\n\nvec = TfidfVectorizer(stop_words=\"english\", ngram_range=(1, 2))\nmatrix = vec.fit_transform(titles)\nterms = vec.get_feature_names_out()\n\nfor i, row in enumerate(matrix.toarray()):\n    top = sorted(zip(terms, row), key=lambda x: x[1], reverse=True)[:3]\n    print(i, [t for t, s in top if s &gt; 0])</pre>",
+   "task": "Write six short patent-style titles, three about one sub-topic and three about another, and run them through a TfidfVectorizer with English stop words and ngram_range set to include word pairs. Print the vocabulary size and the top three terms per title. Then add one boilerplate word like embodiment to every title, observe what happens to its score, and remove it with a custom stop word list.",
+   "checks": [
+    [
+     "Why does the word insulin score low in TF-IDF for an insulin pump collection?",
+     "Because inverse document frequency penalises words that appear in almost every document. A word everywhere cannot separate themes, however important it is to the topic."
+    ],
+    [
+     "What do stop words remove, and why add patent-specific ones?",
+     "They remove high-frequency words with no topic signal. Patent boilerplate like embodiment and comprising appears constantly, so a custom list stops it from polluting the vectors."
+    ],
+    [
+     "Why use ngrams instead of single words only?",
+     "Word pairs like insulin pump or occlusion detection carry meaning that single words lose. Bigrams let the vectoriser treat those phrases as single features."
+    ],
+    [
+     "What shape is the TF-IDF matrix and what does each row mean?",
+     "One row per patent and one column per vocabulary token, mostly zeros. Each row is that patent's numeric fingerprint, ready for clustering."
+    ]
+   ],
+   "interview": [
+    [
+     "Explain TF-IDF in one minute.",
+     "It scores each word by how often it appears in a document multiplied by how rare it is across all documents. Words that are frequent here but rare overall — like occlusion in a pump collection — get high scores and define what makes each document distinctive."
+    ],
+    [
+     "Your clusters look like boilerplate. What do you check first?",
+     "The top terms per document. If they are words like embodiment or comprising, I extend the stop word list, check ngram settings, and raise the minimum document frequency before touching the clustering itself."
+    ]
+   ],
+   "cards": [
+    [
+     "Tokenising",
+     "Splitting text into words, lowercased and cleaned, as the first step from prose to numbers."
+    ],
+    [
+     "Stop words",
+     "High-frequency words with no topic signal, removed before vectorising; patent text needs custom additions."
+    ],
+    [
+     "TF-IDF",
+     "Term frequency times inverse document frequency: rewards words common in a document but rare across the collection."
+    ],
+    [
+     "TfidfVectorizer",
+     "scikit-learn's tool that learns a vocabulary from texts and produces the sparse TF-IDF matrix."
+    ],
+    [
+     "Ngram",
+     "A sequence of words treated as one token, like the bigram insulin pump, preserving phrase meaning."
+    ],
+    [
+     "Sparse matrix",
+     "A matrix stored by its non-zero entries only — the natural shape of TF-IDF output, mostly zeros."
+    ]
+   ]
+  },
+  {
+   "id": "P.6",
+   "module": "P",
+   "t": "Clustering Patents with scikit-learn",
+   "sub": "Find the themes hiding in the collection",
+   "mins": 45,
+   "goal": "By the end you can cluster TF-IDF vectors with KMeans, compare it with hierarchical clustering, choose and justify the number of clusters, and label each cluster from its top terms and CPC codes.",
+   "body": "<h4>1. What clustering gives the landscape</h4><p>A list of two thousand patents is not a landscape; a map of twelve themes is. <code>Clustering</code> groups patents whose TF-IDF vectors are similar, so each group reads as a technology sub-area: occlusion alarms, patch adhesives, dose-control algorithms. For Bio-Rad, these clusters are the units everything else is measured on — density, trends and white spaces are all per-cluster statements.</p><p>Clustering is unsupervised: there is no correct answer key. The output is only as good as your features and your labelling, which is why the previous lesson's top-term inspection matters. Treat clusters as hypotheses to be named and sanity-checked, not as ground truth handed down by the algorithm.</p><h4>2. KMeans: pick centres, assign, repeat</h4><p><code>KMeans</code> works by choosing k centre points, assigning every patent to its nearest centre, recomputing each centre as the average of its members, and repeating until assignments stop changing. It is fast and simple, and scikit-learn's implementation handles sparse TF-IDF matrices well. Set <code>random_state</code> so runs are reproducible — a landscape that changes every run cannot be discussed with mentors.</p><p>The catch is that you must choose <code>k</code>, the number of clusters, up front. Too few and distinct themes merge into mush; too many and one theme shatters into near-duplicates. There is no formula that removes judgement, only tools that inform it.</p><h4>3. Choosing k and the hierarchical alternative</h4><p>Two practical guides help choose k. The <code>elbow method</code> plots clustering tightness against k and looks for the bend where more clusters stop helping much. The <code>silhouette score</code> measures how much closer each patent is to its own cluster than to the next one; higher is better. Try a small range, compare both, then read the top terms per cluster — the right k is the one whose clusters a human can name.</p><p><code>Hierarchical clustering</code> takes the opposite approach: it merges the closest patents step by step into a tree (a dendrogram), and you cut the tree at the height that gives a sensible number of groups. It needs no k up front and shows how themes nest inside bigger themes, but it is slower on large collections. Many landscape tools prototype with KMeans for speed and cross-check with hierarchical on a sample.</p><h4>4. Labelling clusters with terms and CPC codes</h4><p>A cluster number means nothing to an R&amp;D reader. Label each cluster from its highest-weight TF-IDF terms (the average vector of its members, top words first) and from the most common <code>CPC codes</code> among its patents. When the text label and the examiner-assigned codes agree, you can name the cluster confidently; when they disagree, inspect a few member patents by hand before naming it.</p><p>Store the label, the top terms and the dominant CPC codes alongside the cluster id in your cleaned table. The dashboard then shows names instead of numbers, and the white-space scoring in the next lesson can talk about named sub-areas — which is the whole point of the tool.</p><pre>from sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.cluster import KMeans\n\ntitles = [\n    \"Insulin pump with occlusion detection and alarm\",\n    \"Occlusion alarm for insulin infusion pump\",\n    \"Tube blockage sensor for infusion pump\",\n    \"Adhesive patch for wearable insulin pump\",\n    \"Wearable patch pump with adhesive skin interface\",\n    \"Skin adhesive for patch insulin delivery\",\n]\n\nvec = TfidfVectorizer(stop_words=\"english\")\nmatrix = vec.fit_transform(titles)\n\nkm = KMeans(n_clusters=2, random_state=42, n_init=10)\nlabels = km.fit_predict(matrix)\n\nterms = vec.get_feature_names_out()\nfor c in range(2):\n    centre = km.cluster_centers_[c]\n    top = sorted(zip(terms, centre), key=lambda x: x[1], reverse=True)[:3]\n    print(\"Cluster\", c, \"top terms:\", [t for t, s in top])\nprint(\"Labels:\", list(labels))</pre>",
+   "task": "Take the six demo titles from this lesson, vectorise them, and cluster with KMeans at k equals 2 and then k equals 3. For each run, print the top three terms per cluster and the label of every title. Write one sentence naming each cluster in plain words, and note which value of k produced clusters you could name more confidently.",
+   "checks": [
+    [
+     "Why set random_state in KMeans?",
+     "KMeans starts from random centres, so without a fixed seed each run can produce different clusters. A fixed random_state makes the landscape reproducible and discussable."
+    ],
+    [
+     "What do the elbow method and silhouette score each tell you?",
+     "The elbow shows where adding clusters stops improving tightness much. The silhouette score measures how well-separated clusters are. Together they narrow the plausible range for k."
+    ],
+    [
+     "How do you turn Cluster 3 into a readable name?",
+     "From the cluster's highest-weight TF-IDF terms and its most common CPC codes, checked against a few member patents read by hand."
+    ],
+    [
+     "When is hierarchical clustering preferable to KMeans?",
+     "When you do not know k in advance or want to see how themes nest inside larger themes. It is slower, so it often cross-checks KMeans on a sample rather than replacing it at scale."
+    ]
+   ],
+   "interview": [
+    [
+     "How did you choose the number of clusters?",
+     "I tried a small range of k, compared the elbow curve and silhouette scores, then read the top terms per cluster. I picked the k whose clusters were both statistically reasonable and nameable by a human, and recorded the reasoning."
+    ],
+    [
+     "A cluster's top terms and CPC codes disagree. What do you do?",
+     "I read several member patents manually before labelling. Disagreement usually means the cluster mixes two themes or the text features are noisy, so I may raise k or fix stop words rather than force a name."
+    ]
+   ],
+   "cards": [
+    [
+     "KMeans",
+     "A clustering algorithm that assigns points to k centres and recomputes the centres until assignments stabilise."
+    ],
+    [
+     "k",
+     "The number of clusters requested from KMeans; chosen by the analyst, not discovered automatically."
+    ],
+    [
+     "Elbow method",
+     "Plotting clustering tightness against k and choosing the bend where extra clusters stop helping much."
+    ],
+    [
+     "Silhouette score",
+     "A measure of how much closer points are to their own cluster than to the next nearest; higher means better separated."
+    ],
+    [
+     "Hierarchical clustering",
+     "Merging the closest points step by step into a tree that can be cut at any height to get clusters."
+    ],
+    [
+     "Cluster label",
+     "A human-readable name for a cluster derived from its top TF-IDF terms and dominant CPC codes."
+    ]
+   ]
+  },
+  {
+   "id": "P.7",
+   "module": "P",
+   "t": "Trends & White-Space Scoring",
+   "sub": "Crowded, cooling, or wide open?",
+   "mins": 45,
+   "goal": "By the end you can rank assignees, chart filings per year overall and per cluster, and compute a simple white-space score from patent density and recent activity to flag crowded and open sub-areas.",
+   "body": "<h4>1. Ranking the players</h4><p>With a cleaned, clustered table, the first landscape question is who is here. A <code>groupby</code> count on normalised assignee, sorted descending, gives the ranking; dividing by the total gives each player's share. Read the top of the list critically: one dominant assignee with forty percent of families is a very different landscape from twenty players at five percent each.</p><p>Break the ranking down per cluster as well. An assignee who is minor overall may dominate one sub-area — the patch-adhesive cluster, say — and that local dominance is exactly what an R&amp;D team needs to know before entering it. Overall rank plus per-cluster rank is the complete picture.</p><h4>2. Filings per year: the trend lines</h4><p>Counting families by filing year gives the landscape's pulse. A rising line means growing investment; a peak followed by decline can mean a maturing area, a solved problem, or attention moving elsewhere. Always use <code>filing year</code>, not publication year, for trends: publication lags filing by roughly eighteen months, and the most recent filing years are always undercounted because many applications are not yet published.</p><p>Draw the same line per cluster and per top assignee. The interesting stories live in the crossings: a cluster quiet for a decade that suddenly accelerates, or a leader whose filings stop while a newcomer's start. Those crossings are the raw material for white-space thinking.</p><h4>3. Density versus recent activity</h4><p>A <code>white space</code> is a sub-area with room to innovate: few patents overall and little recent activity, inside a technology area that still matters. Density alone is not enough — a cluster can be small because it is new and heating up, which is opportunity of a different kind. So score two things: how crowded the cluster is in total, and how active it has been in the last few years.</p><p>Crowded and active means hard to enter without stepping on existing rights. Crowded but cooling may mean the problem got solved or the market moved. Sparse and quiet is the classic white-space candidate — but it can also mean the idea does not work, which is why the tool flags candidates for human review rather than declaring opportunities.</p><h4>4. A simple, explainable white-space score</h4><p>Keep the MVP score deliberately simple and explainable: combine normalised density (cluster size relative to the largest cluster) with normalised recent activity (share of the cluster's filings in the last five years), and subtract from one so that sparse-and-quiet scores highest. Every number in the formula can be shown in the dashboard, and a mentor can challenge the weights — which is a feature, not a flaw.</p><p>Present the score as a ranking with its ingredients visible, never as a bare verdict. The deliverable is a shortlist of candidate white spaces with the evidence attached: cluster name, size, recent trend, top assignees. Bio-Rad's experts then judge which candidates are real opportunities and which are empty for a good reason.</p><pre>import pandas as pd\n\ndf = pd.DataFrame([\n    {\"assignee\": \"MEDTRONIC\", \"year\": 2019, \"cluster\": \"Occlusion\"},\n    {\"assignee\": \"MEDTRONIC\", \"year\": 2022, \"cluster\": \"Occlusion\"},\n    {\"assignee\": \"INSULET\", \"year\": 2023, \"cluster\": \"Patch\"},\n    {\"assignee\": \"INSULET\", \"year\": 2024, \"cluster\": \"Patch\"},\n    {\"assignee\": \"TANDEM\", \"year\": 2016, \"cluster\": \"Dosing\"},\n])\n\nprint(df.groupby(\"assignee\").size().sort_values(ascending=False))\nprint(df.groupby(\"year\").size())\n\ndef white_space_score(size, recent, max_size, max_recent):\n    density = size / max_size if max_size else 0\n    activity = recent / max_recent if max_recent else 0\n    return round(1 - (0.5 * density + 0.5 * activity), 3)\n\nstats = df.groupby(\"cluster\").agg(size=(\"year\", \"size\"),\n                                  recent=(\"year\", lambda s: (s &gt;= 2020).sum()))\nfor name, row in stats.iterrows():\n    score = white_space_score(row[\"size\"], row[\"recent\"],\n                              stats[\"size\"].max(), stats[\"recent\"].max())\n    print(name, \"white-space score:\", score)</pre>",
+   "task": "Extend the demo table in this lesson to at least twelve rows across three clusters and four assignees, with years from 2015 to 2024. Print the assignee ranking with shares, the filings per year, and a white-space score per cluster using the function from the lesson. Then write two sentences: which cluster looks most crowded, and which looks like the best white-space candidate, citing the numbers.",
+   "checks": [
+    [
+     "Why use filing year rather than publication year for trends?",
+     "Publication lags filing by about eighteen months, so publication-year trends are shifted late and the most recent years look artificially empty. Filing year shows when inventors actually acted."
+    ],
+    [
+     "Why is density alone not enough to find white spaces?",
+     "A small cluster might be new and heating up rather than open. White-space judgement needs both total density and recent activity to tell sparse-and-quiet from sparse-and-accelerating."
+    ],
+    [
+     "What can a sparse, quiet cluster mean besides opportunity?",
+     "It can mean the idea does not work, the market is absent, or the problem was solved another way. That is why the tool flags candidates for expert review instead of declaring opportunities."
+    ],
+    [
+     "Why keep the white-space score formula simple?",
+     "So every ingredient can be shown and challenged. An explainable score with visible weights is more trustworthy to mentors than a black-box number."
+    ]
+   ],
+   "interview": [
+    [
+     "How do you define a white space in your tool?",
+     "A cluster with low total density and low recent filing activity relative to the rest of the landscape. I score both ingredients transparently, rank the clusters, and present candidates with their evidence for expert judgement rather than as automatic verdicts."
+    ],
+    [
+     "A cluster is crowded but its filings stopped three years ago. How do you read that?",
+     "As cooling: possibly a solved problem or a market that moved on. It is not a classic white space because the existing rights still crowd it, but the trend is worth flagging with the caveat that recent years are undercounted."
+    ]
+   ],
+   "cards": [
+    [
+     "Assignee ranking",
+     "Patent family counts per normalised assignee, sorted descending, with each player's share of the landscape."
+    ],
+    [
+     "Filing trend",
+     "Families counted by filing year, overall and per cluster or assignee, showing where investment is rising or cooling."
+    ],
+    [
+     "Density",
+     "How crowded a cluster is in total, usually its size relative to the largest cluster."
+    ],
+    [
+     "Recent activity",
+     "The share of a cluster's filings in the last few years, distinguishing heating-up areas from quiet ones."
+    ],
+    [
+     "White space",
+     "A sub-area with low density and low recent activity that may offer room to innovate, flagged for expert review."
+    ],
+    [
+     "White-space score",
+     "A simple transparent combination of normalised density and recent activity, ranking clusters from crowded to open."
+    ]
+   ]
+  },
+  {
+   "id": "P.8",
+   "module": "P",
+   "t": "Dashboard with Streamlit",
+   "sub": "Make the landscape explorable",
+   "mins": 40,
+   "goal": "By the end you can build a Streamlit dashboard with bar and line charts, a cluster map table, sidebar filters, and a CSV download, so mentors can explore the patent landscape without touching code.",
+   "body": "<h4>1. Why Streamlit fits this project</h4><p><code>Streamlit</code> turns a plain Python script into a web app: you write top-to-bottom Python, call display functions, and Streamlit renders the page and re-runs the script whenever a widget changes. There is no separate frontend, no HTML or JavaScript to maintain — the same pandas table you cleaned becomes the dashboard's data with a few lines. For a solo, mentored MVP with a demo at the end, that speed is the whole argument.</p><p>The mental model is simple: the script is the app. Widgets like sliders and dropdowns return values, you filter the DataFrame with them, and charts drawn from the filtered frame update automatically. Keep the script organised in sections — load data, sidebar filters, charts, table, download — and it stays readable as it grows.</p><h4>2. Charts: ranking and trends</h4><p>The two charts the Bio-Rad landscape needs first are a <code>bar chart</code> of assignee ranking and a <code>line chart</code> of filings per year. Streamlit's built-ins, <code>st.bar_chart</code> and <code>st.line_chart</code>, accept a DataFrame directly, so the groupby results from the previous lesson drop straight in. Order bars descending and keep axis labels honest — a chart that hides its units misleads faster than no chart.</p><p>Add the per-cluster trend as a multi-line chart by pivoting years against clusters. That one view shows the crossings — a quiet cluster accelerating, a leader cooling — that the white-space discussion is built on.</p><h4>3. The cluster map table and filters</h4><p>Charts summarise; the table proves. Show the cluster map as a <code>st.dataframe</code>: one row per cluster with its label, size, top terms, dominant CPC codes, recent activity and white-space score. Then the full patent list beneath it, so any number on screen can be traced to the actual patents behind it.</p><p><code>Sidebar filters</code> make it explorable: a year-range slider, a cluster multiselect, an assignee search box. Every filter narrows the same DataFrame that feeds every chart and table, so the whole page stays consistent. Cache the data load with <code>st.cache_data</code> so moving a slider does not re-read the file from disk each time.</p><h4>4. Export, limits and the demo</h4><p>End with a <code>download button</code> that exports the currently filtered patent list as CSV. Mentors and the Bio-Rad team will want the underlying list for their own review, and export turns your dashboard from a presentation into a working tool. Label the export clearly with the filters applied, so a downloaded file never gets mistaken for the full landscape.</p><p>Know the limits before the demo: Streamlit is perfect for a small-team internal tool, not a public product with accounts and fine-grained permissions. Say so plainly, show the landscape working end to end — collect, clean, cluster, score, explore — and let the feedback decide what the next iteration needs.</p><pre>import pandas as pd\nimport streamlit as st\n\nst.title(\"Patent Landscape: Insulin Pumps\")\n\ndf = pd.DataFrame([\n    {\"assignee\": \"MEDTRONIC\", \"year\": 2021, \"cluster\": \"Occlusion\"},\n    {\"assignee\": \"MEDTRONIC\", \"year\": 2023, \"cluster\": \"Occlusion\"},\n    {\"assignee\": \"INSULET\", \"year\": 2023, \"cluster\": \"Patch\"},\n    {\"assignee\": \"INSULET\", \"year\": 2024, \"cluster\": \"Patch\"},\n    {\"assignee\": \"TANDEM\", \"year\": 2019, \"cluster\": \"Dosing\"},\n])\n\nyears = st.sidebar.slider(\"Filing years\", 2015, 2024, (2015, 2024))\nview = df[(df[\"year\"] &gt;= years[0]) &amp; (df[\"year\"] &lt;= years[1])]\n\nst.subheader(\"Patents per assignee\")\nst.bar_chart(view.groupby(\"assignee\").size())\n\nst.subheader(\"Filings per year\")\nst.line_chart(view.groupby(\"year\").size())\n\nst.subheader(\"Patent list\")\nst.dataframe(view)\n\nst.download_button(\"Download CSV\", view.to_csv(index=False),\n                   file_name=\"patents_filtered.csv\", mime=\"text/csv\")</pre>",
+   "task": "Save the skeleton from this lesson as app.py, install streamlit with pip, and run it with streamlit run app.py. Add a cluster multiselect in the sidebar that filters every chart and the table, and confirm the download button exports only the filtered rows. Finish by writing three sentences for the demo: what the dashboard shows, what it cannot do yet, and what feedback you want from mentors.",
+   "checks": [
+    [
+     "How does Streamlit turn a script into an app?",
+     "It renders display calls as a web page and re-runs the whole script whenever a widget value changes, so filtered DataFrames and charts update automatically with no separate frontend code."
+    ],
+    [
+     "Why cache the data load with st.cache_data?",
+     "Because the script re-runs on every interaction. Caching stops the file being re-read from disk on each slider move, keeping the dashboard responsive."
+    ],
+    [
+     "Why must the CSV export reflect the current filters?",
+     "So a downloaded file is never mistaken for the full landscape. Exporting the filtered view, clearly labelled, keeps every number traceable to the patents behind it."
+    ],
+    [
+     "What is Streamlit not suited for here?",
+     "A public product with user accounts, fine-grained permissions and heavy concurrent traffic. It is ideal for a small-team internal demo tool, which is what this MVP needs."
+    ]
+   ],
+   "interview": [
+    [
+     "Why did you choose Streamlit for the dashboard?",
+     "It turns the same Python and pandas code used for analysis into an explorable web app with no separate frontend, which fits a solo MVP timeline. The trade-off — no accounts or fine-grained permissions — is acceptable for a mentored internal demo and stated openly."
+    ],
+    [
+     "How does a user verify a number on your dashboard?",
+     "Every chart is backed by the patent table on the same page, filters apply consistently to all views, and the CSV export downloads exactly the filtered list, so any figure can be traced to its source patents."
+    ]
+   ],
+   "cards": [
+    [
+     "Streamlit",
+     "A Python framework that turns a script into a web app, re-running it on every widget interaction."
+    ],
+    [
+     "st.bar_chart / st.line_chart",
+     "Built-in charts that accept a DataFrame directly — here, assignee rankings and filings per year."
+    ],
+    [
+     "st.dataframe",
+     "An interactive table widget showing the cluster map and the underlying patent list."
+    ],
+    [
+     "Sidebar filter",
+     "A widget in the sidebar (slider, multiselect) whose value narrows the DataFrame feeding every view."
+    ],
+    [
+     "st.cache_data",
+     "A decorator that caches data loading so re-runs do not re-read files from disk."
+    ],
+    [
+     "st.download_button",
+     "A button that exports data — here the filtered patent list as CSV — for review outside the dashboard."
+    ]
+   ]
+  }
+ ],
+ "mastery": {
+  "P": [
+   "I can collect patent data for a technology area from documented sources, deduplicate it by family, and clean it into a table with normalised assignees and parsed dates.",
+   "I can turn patent titles and abstracts into TF-IDF vectors, cluster them into named technology themes, and check the clusters against CPC codes and top terms.",
+   "I can rank assignees, chart filing trends, score clusters for white-space potential from density and recent activity, and present the landscape in a Streamlit dashboard with filters and CSV export."
+  ]
+ }
+}

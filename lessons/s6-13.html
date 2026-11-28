@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark light"/>
+<link rel="icon" href="data:,"/>
+<script>try{if(localStorage.getItem("fsai_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+<title>Lesson S6.13 — Knowledge Representation &amp; Logic — Full Stack + AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=5"/>
+</head>
+<body data-page="lesson" data-lesson="S6.13">
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="../index.html"><span class="brand-dot">&lt;/&gt;</span><span class="brand-text">Full Stack + AI — Study Lessons</span><span class="brand-text-short">Full Stack + AI</span></a>
+<nav class="nav" id="siteNav" aria-label="Site sections">
+<a href="../index.html#dashboard">Dashboard</a><a href="../index.html#lessons">Lessons</a><a href="../practice.html">Practice</a><div class="nav-drop"><button class="nav-drop-btn" id="modDropBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="modDropMenu">Modules ▾</button><div class="nav-drop-menu" id="modDropMenu" role="menu"><a href="../modules/b.html" role="menuitem">Basics — Start From Zero</a><a href="../modules/d.html" role="menuitem">DSA — Data Structures &amp; Algorithms</a><a href="../modules/m0.html" role="menuitem">M0 — Foundations</a><a href="../modules/m1.html" role="menuitem">M1 — JavaScript Deep</a><a href="../modules/m2.html" role="menuitem">M2 — Python Fluency</a><a href="../modules/m3.html" role="menuitem">M3 — Node &amp; Express</a><a href="../modules/m4.html" role="menuitem">M4 — Firebase + SQL</a><a href="../modules/m5.html" role="menuitem">M5 — AI Engineering ★</a><a href="../modules/m6.html" role="menuitem">M6 — Editor &amp; Runtime</a><a href="../modules/m7.html" role="menuitem">M7 — Android</a><a href="../modules/m8.html" role="menuitem">M8 — DevOps &amp; Shipping</a><a href="../modules/m9.html" role="menuitem">M9 — Industry Add-Ons</a><a href="../modules/s6.html" role="menuitem">Sem 6 — College Pre-Study</a><a href="../modules/p.html" role="menuitem">Bio-Rad Project — Patent Landscape</a></div></div>
+</nav><div class="topbar-right"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle light / dark theme">☀️</button><button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button><span class="xp-badge" data-xp-badge title="Total XP — +20 per completed lesson, +5 per self-check you mark “I knew it”">⚡ 0 XP</span></div></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html">Home</a> &nbsp;›&nbsp; <a href="../modules/s6.html">Sem 6 — College Pre-Study</a> &nbsp;›&nbsp; Lesson S6.13</p>
+<article class="reader lesson-page">
+<div class="reader-top"><span class="reader-crumb">Lesson S6.13 • Sem 6 — College Pre-Study • 40 min</span><button class="review-star" id="reviewStar" type="button" aria-pressed="false">☆ Mark for review</button></div>
+<div class="reader-body">
+<h2>Knowledge Representation &amp; Logic</h2>
+<p class="goal">Teaching machines to reason in symbols</p>
+<h3 class="lesson-sec" id="watch" data-acc="watch">1 · Watch <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="watch-box">
+<a class="yt-btn" href="https://www.youtube.com/watch?v=4LBJMEOpHAo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch on YouTube</a>
+<p class="watch-meta"><b>B.Tech CSE 7th Semester AI Unit 3 | Knowledge Representation &amp; Reasoning | AKTU 2026 #hilight</b><span>Tripathi Technical Gyan</span></p>
+</div></div>
+<h3 class="lesson-sec" id="read" data-acc="read">2 · Read <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<ol class="sub-index">
+<li><a href="#sub-1">1. Propositional logic: syntax and truth tables</a></li>
+<li><a href="#sub-2">2. First-order logic: objects, relations and quantifiers</a></li>
+<li><a href="#sub-3">3. Inference: rules, chaining and resolution</a></li>
+<li><a href="#sub-4">4. Knowledge bases and knowledge-based agents</a></li>
+</ol>
+<div class="callout why"><b>Goal — by the end of this lesson</b>By the end you can write propositional and first-order logic formulas, build truth tables, apply inference rules, and explain forward chaining, backward chaining and resolution.</div>
+<h4 id="sub-1">1. Propositional logic: syntax and truth tables</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=4LBJMEOpHAo" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p><code>Propositional logic</code> reasons about statements that are simply true or false. Its symbols are <code>propositions</code> like P and Q, combined with connectives: NOT (negation), AND (conjunction), OR (disjunction), IMPLIES (implication) and IFF (biconditional). A <code>sentence</code> is built by grammar rules — P is a sentence, and if A and B are sentences then (A AND B) is too. <code>Semantics</code> assigns each proposition a truth value in a <code>model</code>, and the connectives then fix the truth of every compound sentence. Syntax is the shape; semantics is the meaning.</p><p>A <code>truth table</code> lists every assignment of truth values and the resulting truth of a formula — with n propositions there are 2 to the power n rows. From it you can read off the key properties: a sentence is <code>valid</code> (a tautology) if true in every row, <code>satisfiable</code> if true in at least one row, and unsatisfiable if true in none. Implication P IMPLIES Q is false only when P is true and Q is false — the row students most often get wrong. Truth tables are complete but explode exponentially, which is exactly why smarter inference exists.</p><h4 id="sub-2">2. First-order logic: objects, relations and quantifiers</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=4LBJMEOpHAo" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>Propositional logic cannot say all humans are mortal without one proposition per human. <code>First-order logic</code> (predicate logic) adds <code>objects</code>, <code>predicates</code> (relations and properties), <code>functions</code> and <code>variables</code>. Human(x) is a predicate applied to a variable; Loves(x, y) is a binary relation; FatherOf(x) is a function returning an object. Terms name objects, atomic sentences apply predicates to terms, and connectives combine them as before.</p><p>Two <code>quantifiers</code> complete the language. The <code>universal quantifier</code> (for all x) asserts something about every object, and almost always pairs with implication: for all x, Human(x) IMPLIES Mortal(x). The <code>existential quantifier</code> (there exists x) asserts at least one object has a property, and pairs with AND: there exists x, Human(x) AND Mortal(x). Swapping those pairings is the classic error — universal with AND would claim everything is human. Quantifiers are what let one sentence replace infinitely many propositional ones.</p><h4 id="sub-3">3. Inference: rules, chaining and resolution</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=4LBJMEOpHAo" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p><code>Inference</code> derives new true sentences from known ones. The workhorse rule is <code>Modus Ponens</code>: from P and (P IMPLIES Q), conclude Q. Others include And-Elimination (from P AND Q get P), Or-Introduction, and <code>Modus Tollens</code> (from NOT Q and P IMPLIES Q, get NOT P). An inference procedure is <code>sound</code> if it derives only true conclusions and <code>complete</code> if it can derive every true conclusion. Entailment — KB entails a sentence if it is true in every model of the KB — is the semantic standard these rules must respect.</p><p>Two chaining strategies organise inference. <code>Forward chaining</code> is data-driven: start from known facts, fire every rule whose premises hold, add conclusions, repeat until the query is derived or nothing new appears. <code>Backward chaining</code> is goal-driven: start from the query, find rules that could prove it, and recursively prove their premises — this is how Prolog works. <code>Resolution</code> is a single complete rule for refutation: convert everything to clause form, negate the goal, and derive the empty clause by repeatedly resolving complementary literals. One rule, mechanically applied, proves everything provable.</p><h4 id="sub-4">4. Knowledge bases and knowledge-based agents</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=4LBJMEOpHAo" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>A <code>knowledge base</code> (KB) is a set of sentences in a formal language, and a <code>knowledge-based agent</code> works in a loop: TELL the KB what it perceives, ASK the KB what action to take, act, and TELL the KB the action taken. The separation is the point: knowledge is declared, not buried in code, so the same inference engine works for any domain by swapping the KB. A <code>Horn clause</code> — a disjunction with at most one positive literal, like (NOT A OR NOT B OR C) — is the restricted form that makes forward chaining efficient, and it is the basis of logic programming.</p><p>Choosing a representation is an engineering trade-off. Propositional logic is simple and decidable but inexpressive; first-order logic is expressive but only semi-decidable (proof search may never end); restricted forms like Horn clauses sacrifice expressiveness for guaranteed, fast inference. In M5 you met knowledge as retrieved text chunks for an LLM; classical AI stores knowledge as logic instead, which buys exact, auditable reasoning at the cost of hand-writing every fact. Knowing both styles is the point of this module.</p><p class="code-ref">▸ Code example — see the <a href="#code">Code section</a> below.</p>
+</div>
+<h3 class="lesson-sec" id="flashcards-sec" data-acc="flashcards">3 · Flashcards <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Tap a card to flip it. Shuffle when you want a fresh order — say the answer before you flip.</p><div id="flashcards"></div></div>
+<h3 class="lesson-sec" id="code" data-acc="code">4 · Code <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<p class="muted-note">▶ Run works for JavaScript snippets below — it runs in a sandboxed worker with a 2-second timeout. Python, HTML and CSS snippets are read-only here.</p>
+<div class="code-block"><button class="copy-btn" data-copy>Copy</button><pre>import itertools
+
+def evaluate(formula, env):
+    # formula uses Python operators over names P, Q, R
+    return eval(formula, {}, env)
+
+def truth_table(formula, names):
+    print(names, "->", formula)
+    for values in itertools.product([False, True], repeat=len(names)):
+        env = dict(zip(names, values))
+        print(values, "->", evaluate(formula, env))
+
+# Implication P -> Q written as (not P) or Q
+truth_table("(not P) or Q", ["P", "Q"])
+
+# Modus Ponens check: (P and (P -> Q)) -> Q is a tautology
+truth_table("not (P and ((not P) or Q)) or Q", ["P", "Q"])</pre></div>
+</div>
+<h3 class="lesson-sec" id="practice" data-acc="practice">5 · Practice <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="callout build"><b>Your task</b>By hand, build the full truth table for the formula (P AND Q) IMPLIES (P OR R) over all three propositions, and state whether it is valid, satisfiable or unsatisfiable with a one-line reason. Then translate three English sentences into first-order logic: every student who studies passes; some student studies; therefore some student passes. Finally, given facts A and B and rules A AND B IMPLIES C and C IMPLIES D, run forward chaining on paper showing each new fact derived, and run backward chaining for the query D showing the subgoal tree.</div>
+</div>
+<h3 class="lesson-sec" id="check" data-acc="check">6 · Check <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Say your answer out loud first, then reveal. Mark “I knew it” for +5 XP each — or “Didn’t know it” to count it as a miss. Your score shows below.</p>
+<div class="quiz-q"><p class="qq">When is P IMPLIES Q false?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="0">Didn't know it</button>
+<p class="quiz-answer">Only when P is true and Q is false. In every other row of the truth table the implication is true, including when P is false.</p></div>
+<div class="quiz-q"><p class="qq">Why does the universal quantifier pair with implication and the existential with AND?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="1">Didn't know it</button>
+<p class="quiz-answer">For-all claims usually say every object with property A also has property B, which is an implication. There-exists claims at least one object has both properties, which is a conjunction. Swapping them changes the meaning entirely.</p></div>
+<div class="quiz-q"><p class="qq">What do sound and complete mean for an inference procedure?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="2">Didn't know it</button>
+<p class="quiz-answer">Sound means it derives only sentences that are truly entailed. Complete means it can derive every sentence that is entailed. A procedure can be sound but incomplete if it misses some valid conclusions.</p></div>
+<div class="quiz-q"><p class="qq">How do forward and backward chaining differ in direction?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="3">Didn't know it</button>
+<p class="quiz-answer">Forward chaining starts from facts and fires rules to derive new facts until the goal appears. Backward chaining starts from the goal and recursively proves the premises of rules that could conclude it.</p></div>
+<h4 class="bonus-head">Bonus round — flashcards (+5 XP each)</h4>
+<p class="muted-note">Define each term out loud before revealing. These count toward your score below.</p>
+<div class="quiz-q"><p class="qq">What is “Propositional logic”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f0">Didn't know it</button>
+<p class="quiz-answer">Logic over statements that are true or false, combined with NOT, AND, OR, IMPLIES and IFF.</p></div>
+<div class="quiz-q"><p class="qq">What is “Truth table”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f1">Didn't know it</button>
+<p class="quiz-answer">A listing of every truth assignment and the resulting value of a formula; 2 to the power n rows for n propositions.</p></div>
+<div class="quiz-q"><p class="qq">What is “First-order logic”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f2">Didn't know it</button>
+<p class="quiz-answer">Logic with objects, predicates, functions, variables and quantifiers, able to express relations over many objects in one sentence.</p></div>
+<div class="quiz-q"><p class="qq">What is “Modus Ponens”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f3">Didn't know it</button>
+<p class="quiz-answer">The inference rule: from P and (P IMPLIES Q), conclude Q.</p></div>
+<div class="quiz-q"><p class="qq">What is “Forward chaining”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f4">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f4">Didn't know it</button>
+<p class="quiz-answer">Data-driven inference that fires rules whose premises hold, deriving new facts until the goal is reached.</p></div>
+<div class="quiz-q"><p class="qq">What is “Resolution”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f5">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f5">Didn't know it</button>
+<p class="quiz-answer">A single complete refutation rule: negate the goal, convert to clauses, and derive the empty clause by resolving complementary literals.</p></div>
+<p class="quiz-score" id="quizScore"></p>
+<button class="qbtn quiz-retry" id="quizRetry" type="button" style="display:none">↻ Retry quiz</button></div>
+<h3 class="lesson-sec" id="interview" data-acc="interview">7 · Interview <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<div class="interview-q"><p class="iq">Explain entailment to a beginner in one minute.</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">A knowledge base entails a sentence if that sentence is true in every possible world where everything in the KB is true. Inference rules are just mechanical shortcuts that must respect that definition — sound rules never conclude anything that is not entailed.</p></div>
+<div class="interview-q"><p class="iq">Why not use full first-order logic for everything?</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">It is expressive but proof search is only semi-decidable — a prover may run forever on unprovable queries. Restricted forms like Horn clauses give up some expressiveness in exchange for guaranteed, efficient inference, which is why logic programming uses them.</p></div>
+</div>
+<h3 class="lesson-sec" id="notes" data-acc="notes">8 · Notes <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<textarea class="notes-area" id="lessonNotes" placeholder="Your own words: what did this lesson teach you? What will you try next?"></textarea>
+<p><span class="saved-note" id="notesSaved"></span></p></div>
+</div>
+<div class="reader-foot">
+<button class="mark-btn" id="completeBtn">Mark lesson complete (+20 XP)</button>
+<a class="nav-btn prev" href="s6-12.html">← Lesson S6.12</a>
+<a class="nav-btn next" href="s6-14.html">Lesson S6.14 →</a>
+</div>
+</article>
+</main>
+<footer><div class="wrap">Study lessons for Vikas Patil • Skillzify v2 stack verified against the codebase (Nov 2026) • 150 lessons • 14 modules • Starts Tue 1 Dec 2026 • 31-week plan to 30 Jun 2027 • Full-stack + DSA together — daily DSA block, Sunday LeetCode contest, mistake log with 3- and 7-day re-solves.</div></footer>
+<script src="../assets/js/data.js?v=5"></script>
+<script src="../assets/js/app.js?v=5"></script>
+</body>
+</html>

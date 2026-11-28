@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark light"/>
+<link rel="icon" href="data:,"/>
+<script>try{if(localStorage.getItem("fsai_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+<title>Lesson S6.8 — IoT Communication Protocols — Full Stack + AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=5"/>
+</head>
+<body data-page="lesson" data-lesson="S6.8">
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="../index.html"><span class="brand-dot">&lt;/&gt;</span><span class="brand-text">Full Stack + AI — Study Lessons</span><span class="brand-text-short">Full Stack + AI</span></a>
+<nav class="nav" id="siteNav" aria-label="Site sections">
+<a href="../index.html#dashboard">Dashboard</a><a href="../index.html#lessons">Lessons</a><a href="../practice.html">Practice</a><div class="nav-drop"><button class="nav-drop-btn" id="modDropBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="modDropMenu">Modules ▾</button><div class="nav-drop-menu" id="modDropMenu" role="menu"><a href="../modules/b.html" role="menuitem">Basics — Start From Zero</a><a href="../modules/d.html" role="menuitem">DSA — Data Structures &amp; Algorithms</a><a href="../modules/m0.html" role="menuitem">M0 — Foundations</a><a href="../modules/m1.html" role="menuitem">M1 — JavaScript Deep</a><a href="../modules/m2.html" role="menuitem">M2 — Python Fluency</a><a href="../modules/m3.html" role="menuitem">M3 — Node &amp; Express</a><a href="../modules/m4.html" role="menuitem">M4 — Firebase + SQL</a><a href="../modules/m5.html" role="menuitem">M5 — AI Engineering ★</a><a href="../modules/m6.html" role="menuitem">M6 — Editor &amp; Runtime</a><a href="../modules/m7.html" role="menuitem">M7 — Android</a><a href="../modules/m8.html" role="menuitem">M8 — DevOps &amp; Shipping</a><a href="../modules/m9.html" role="menuitem">M9 — Industry Add-Ons</a><a href="../modules/s6.html" role="menuitem">Sem 6 — College Pre-Study</a><a href="../modules/p.html" role="menuitem">Bio-Rad Project — Patent Landscape</a></div></div>
+</nav><div class="topbar-right"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle light / dark theme">☀️</button><button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button><span class="xp-badge" data-xp-badge title="Total XP — +20 per completed lesson, +5 per self-check you mark “I knew it”">⚡ 0 XP</span></div></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html">Home</a> &nbsp;›&nbsp; <a href="../modules/s6.html">Sem 6 — College Pre-Study</a> &nbsp;›&nbsp; Lesson S6.8</p>
+<article class="reader lesson-page">
+<div class="reader-top"><span class="reader-crumb">Lesson S6.8 • Sem 6 — College Pre-Study • 42 min</span><button class="review-star" id="reviewStar" type="button" aria-pressed="false">☆ Mark for review</button></div>
+<div class="reader-body">
+<h2>IoT Communication Protocols</h2>
+<p class="goal">MQTT, CoAP, LoRaWAN, Zigbee, BLE</p>
+<h3 class="lesson-sec" id="watch" data-acc="watch">1 · Watch <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="watch-box">
+<a class="yt-btn" href="https://www.youtube.com/watch?v=-zgEaB1QA6Y" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch on YouTube</a>
+<p class="watch-meta"><b>8 IoT Communication Protocols Explained | MQTT, HTTP, CoAP, OPC UA &amp; More</b><span>Technifyi</span></p>
+</div></div>
+<h3 class="lesson-sec" id="read" data-acc="read">2 · Read <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<ol class="sub-index">
+<li><a href="#sub-1">1. MQTT publish-subscribe</a></li>
+<li><a href="#sub-2">2. CoAP for constrained devices</a></li>
+<li><a href="#sub-3">3. Long-range low-power: LoRaWAN</a></li>
+<li><a href="#sub-4">4. Short-range: Zigbee and BLE, choosing the right protocol</a></li>
+</ol>
+<div class="callout why"><b>Goal — by the end of this lesson</b>By the end you can explain MQTT publish-subscribe with QoS levels, describe CoAP, and choose between LoRaWAN, Zigbee and BLE by range, power and bandwidth.</div>
+<h4 id="sub-1">1. MQTT publish-subscribe</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=-zgEaB1QA6Y" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p><code>MQTT</code> is a lightweight messaging protocol built for constrained devices and unreliable networks. It uses <code>publish-subscribe</code>: publishers send messages to named <code>topics</code> on a central <code>broker</code>, and subscribers receive messages on topics they subscribed to. Publishers and subscribers never know each other, and the broker handles routing and buffering.</p><p>MQTT offers three <code>Quality of Service</code> levels. <code>QoS 0</code> is at most once, fire and forget. <code>QoS 1</code> is at least once, with acknowledgement and possible duplicates. <code>QoS 2</code> is exactly once, using a four-step handshake. Features like <code>retained messages</code> and <code>last will</code> help late joiners and detect dead clients. Default port 1883, secure port 8883 with TLS.</p><h4 id="sub-2">2. CoAP for constrained devices</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=-zgEaB1QA6Y" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p><code>CoAP</code> or Constrained Application Protocol brings REST-style request-response to tiny devices. It runs over <code>UDP</code> instead of TCP, uses a compact binary header, and supports GET, POST, PUT and DELETE on resources identified by URIs. Confirmable messages get acknowledgements; non-confirmable messages are fire and forget, mirroring MQTT QoS ideas.</p><p>CoAP suits devices that are both clients and servers, like a smart bulb exposing a brightness resource. It includes resource discovery and observe subscriptions for change notifications. Contrast for exams: MQTT is broker-based publish-subscribe over TCP; CoAP is direct REST over UDP. Choose MQTT for many-to-many messaging, CoAP for direct device resource access.</p><h4 id="sub-3">3. Long-range low-power: LoRaWAN</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=-zgEaB1QA6Y" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p><code>LoRaWAN</code> is a Low Power Wide Area Network protocol using LoRa radio modulation. It reaches kilometres in rural areas with very low power, letting battery sensors run for years, but bandwidth is tiny — small packets of tens of bytes, sent infrequently. A <code>gateway</code> forwards packets to a network server, which deduplicates and routes them to applications.</p><p>LoRaWAN devices use classes: Class A is lowest power, listening only briefly after sending; Class C listens almost always for lowest latency at highest power cost. Typical uses: smart metering, agriculture sensors, asset tracking across a city. It is the wrong choice for streaming or frequent large data — that trade-off is the exam point.</p><h4 id="sub-4">4. Short-range: Zigbee and BLE, choosing the right protocol</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=-zgEaB1QA6Y" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p><code>Zigbee</code> is a low-power mesh protocol for short range: devices relay for each other, extending coverage and self-healing around failures. It suits smart homes and lighting with many mains-powered routers. <code>BLE</code> or Bluetooth Low Energy is short range, very low power, and star-topology around a phone or hub — ideal for wearables, beacons and health devices.</p><p>Choose by three axes. <code>Range</code>: BLE and Zigbee cover rooms and buildings, Wi-Fi covers a building with high bandwidth, LoRaWAN covers kilometres. <code>Power</code>: BLE and LoRaWAN sip battery; Wi-Fi is hungry. <code>Bandwidth</code>: Wi-Fi carries video, BLE and Zigbee carry small data, LoRaWAN carries tiny infrequent packets. State the application first, then match the axes.</p><p class="code-ref">▸ Code example — see the <a href="#code">Code section</a> below.</p>
+</div>
+<h3 class="lesson-sec" id="flashcards-sec" data-acc="flashcards">3 · Flashcards <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Tap a card to flip it. Shuffle when you want a fresh order — say the answer before you flip.</p><div id="flashcards"></div></div>
+<h3 class="lesson-sec" id="code" data-acc="code">4 · Code <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<p class="muted-note">▶ Run works for JavaScript snippets below — it runs in a sandboxed worker with a 2-second timeout. Python, HTML and CSS snippets are read-only here.</p>
+<div class="code-block"><button class="copy-btn" data-copy>Copy</button><pre>import paho.mqtt.client as mqtt
+
+BROKER = "broker.example.com"
+TOPIC = "home/room1/temperature"
+
+def on_message(client, userdata, msg):
+    print("Received:", msg.topic, msg.payload.decode())
+
+client = mqtt.Client()
+client.on_message = on_message
+client.connect(BROKER, 1883, 60)
+client.subscribe(TOPIC, qos=1)          # subscribe QoS 1
+client.publish(TOPIC, "28.5", qos=1)    # publish a reading
+client.loop_start()</pre></div>
+</div>
+<h3 class="lesson-sec" id="practice" data-acc="practice">5 · Practice <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="callout build"><b>Your task</b>Write a comparison table of MQTT, CoAP, LoRaWAN, Zigbee and BLE with columns for model, range, power use, bandwidth and one application each. Then write pseudocode for an MQTT temperature publisher and subscriber including broker address, topic name and QoS choice with a reason.</div>
+</div>
+<h3 class="lesson-sec" id="check" data-acc="check">6 · Check <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Say your answer out loud first, then reveal. Mark “I knew it” for +5 XP each — or “Didn’t know it” to count it as a miss. Your score shows below.</p>
+<div class="quiz-q"><p class="qq">How does MQTT publish-subscribe decouple devices?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="0">Didn't know it</button>
+<p class="quiz-answer">Publishers send to topics on a broker and subscribers receive from topics; neither side knows the other, and the broker routes and buffers messages.</p></div>
+<div class="quiz-q"><p class="qq">What do MQTT QoS 0, 1 and 2 guarantee?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="1">Didn't know it</button>
+<p class="quiz-answer">QoS 0 at most once with no acknowledgement, QoS 1 at least once with acknowledgement and possible duplicates, QoS 2 exactly once via a four-step handshake.</p></div>
+<div class="quiz-q"><p class="qq">Why does CoAP run over UDP instead of TCP?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="2">Didn't know it</button>
+<p class="quiz-answer">UDP has far less overhead, suiting tiny devices and lossy networks; CoAP adds its own optional confirmable messages when reliability is needed.</p></div>
+<div class="quiz-q"><p class="qq">When is LoRaWAN the right choice and when is it wrong?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="3">Didn't know it</button>
+<p class="quiz-answer">Right for tiny, infrequent packets over kilometres on battery power, like metering. Wrong for streaming, large data or low-latency control.</p></div>
+<h4 class="bonus-head">Bonus round — flashcards (+5 XP each)</h4>
+<p class="muted-note">Define each term out loud before revealing. These count toward your score below.</p>
+<div class="quiz-q"><p class="qq">What is “MQTT”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f0">Didn't know it</button>
+<p class="quiz-answer">A lightweight publish-subscribe messaging protocol over TCP using a broker and topics, with QoS 0, 1 and 2.</p></div>
+<div class="quiz-q"><p class="qq">What is “Broker”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f1">Didn't know it</button>
+<p class="quiz-answer">The central MQTT server that receives published messages and routes them to subscribers.</p></div>
+<div class="quiz-q"><p class="qq">What is “QoS”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f2">Didn't know it</button>
+<p class="quiz-answer">Quality of Service: MQTT delivery guarantees of at most once, at least once, or exactly once.</p></div>
+<div class="quiz-q"><p class="qq">What is “CoAP”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f3">Didn't know it</button>
+<p class="quiz-answer">Constrained Application Protocol: REST-style request-response over UDP for tiny devices.</p></div>
+<div class="quiz-q"><p class="qq">What is “LoRaWAN”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f4">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f4">Didn't know it</button>
+<p class="quiz-answer">A low-power wide-area network protocol with kilometre range and tiny bandwidth for battery sensors.</p></div>
+<div class="quiz-q"><p class="qq">What is “Zigbee”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f5">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f5">Didn't know it</button>
+<p class="quiz-answer">A low-power short-range mesh protocol where devices relay for each other, common in smart homes.</p></div>
+<p class="quiz-score" id="quizScore"></p>
+<button class="qbtn quiz-retry" id="quizRetry" type="button" style="display:none">↻ Retry quiz</button></div>
+<h3 class="lesson-sec" id="interview" data-acc="interview">7 · Interview <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<div class="interview-q"><p class="iq">A farm needs soil sensors across 5 kilometres on battery for two years. Which protocol and why?</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">LoRaWAN: kilometre range, years of battery life, and soil readings are small and infrequent, matching its tiny bandwidth. A gateway at the farmhouse forwards to the cloud.</p></div>
+<div class="interview-q"><p class="iq">Contrast Zigbee mesh with BLE star for a smart home.</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">Zigbee mesh lets mains-powered devices relay, covering a whole house self-healingly for lights and switches. BLE star centres on a phone or hub, better for wearables and personal devices than house-wide control.</p></div>
+</div>
+<h3 class="lesson-sec" id="notes" data-acc="notes">8 · Notes <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<textarea class="notes-area" id="lessonNotes" placeholder="Your own words: what did this lesson teach you? What will you try next?"></textarea>
+<p><span class="saved-note" id="notesSaved"></span></p></div>
+</div>
+<div class="reader-foot">
+<button class="mark-btn" id="completeBtn">Mark lesson complete (+20 XP)</button>
+<a class="nav-btn prev" href="s6-7.html">← Lesson S6.7</a>
+<a class="nav-btn next" href="s6-9.html">Lesson S6.9 →</a>
+</div>
+</article>
+</main>
+<footer><div class="wrap">Study lessons for Vikas Patil • Skillzify v2 stack verified against the codebase (Nov 2026) • 150 lessons • 14 modules • Starts Tue 1 Dec 2026 • 31-week plan to 30 Jun 2027 • Full-stack + DSA together — daily DSA block, Sunday LeetCode contest, mistake log with 3- and 7-day re-solves.</div></footer>
+<script src="../assets/js/data.js?v=5"></script>
+<script src="../assets/js/app.js?v=5"></script>
+</body>
+</html>

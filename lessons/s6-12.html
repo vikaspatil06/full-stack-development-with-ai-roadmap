@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark light"/>
+<link rel="icon" href="data:,"/>
+<script>try{if(localStorage.getItem("fsai_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+<title>Lesson S6.12 — Search Algorithms — BFS to A* — Full Stack + AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=5"/>
+</head>
+<body data-page="lesson" data-lesson="S6.12">
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="../index.html"><span class="brand-dot">&lt;/&gt;</span><span class="brand-text">Full Stack + AI — Study Lessons</span><span class="brand-text-short">Full Stack + AI</span></a>
+<nav class="nav" id="siteNav" aria-label="Site sections">
+<a href="../index.html#dashboard">Dashboard</a><a href="../index.html#lessons">Lessons</a><a href="../practice.html">Practice</a><div class="nav-drop"><button class="nav-drop-btn" id="modDropBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="modDropMenu">Modules ▾</button><div class="nav-drop-menu" id="modDropMenu" role="menu"><a href="../modules/b.html" role="menuitem">Basics — Start From Zero</a><a href="../modules/d.html" role="menuitem">DSA — Data Structures &amp; Algorithms</a><a href="../modules/m0.html" role="menuitem">M0 — Foundations</a><a href="../modules/m1.html" role="menuitem">M1 — JavaScript Deep</a><a href="../modules/m2.html" role="menuitem">M2 — Python Fluency</a><a href="../modules/m3.html" role="menuitem">M3 — Node &amp; Express</a><a href="../modules/m4.html" role="menuitem">M4 — Firebase + SQL</a><a href="../modules/m5.html" role="menuitem">M5 — AI Engineering ★</a><a href="../modules/m6.html" role="menuitem">M6 — Editor &amp; Runtime</a><a href="../modules/m7.html" role="menuitem">M7 — Android</a><a href="../modules/m8.html" role="menuitem">M8 — DevOps &amp; Shipping</a><a href="../modules/m9.html" role="menuitem">M9 — Industry Add-Ons</a><a href="../modules/s6.html" role="menuitem">Sem 6 — College Pre-Study</a><a href="../modules/p.html" role="menuitem">Bio-Rad Project — Patent Landscape</a></div></div>
+</nav><div class="topbar-right"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle light / dark theme">☀️</button><button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button><span class="xp-badge" data-xp-badge title="Total XP — +20 per completed lesson, +5 per self-check you mark “I knew it”">⚡ 0 XP</span></div></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html">Home</a> &nbsp;›&nbsp; <a href="../modules/s6.html">Sem 6 — College Pre-Study</a> &nbsp;›&nbsp; Lesson S6.12</p>
+<article class="reader lesson-page">
+<div class="reader-top"><span class="reader-crumb">Lesson S6.12 • Sem 6 — College Pre-Study • 45 min</span><button class="review-star" id="reviewStar" type="button" aria-pressed="false">☆ Mark for review</button></div>
+<div class="reader-body">
+<h2>Search Algorithms — BFS to A*</h2>
+<p class="goal">Finding paths, with and without a map</p>
+<h3 class="lesson-sec" id="watch" data-acc="watch">1 · Watch <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="watch-box">
+<a class="yt-btn" href="https://www.youtube.com/watch?v=04sDgstdQUg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch on YouTube</a>
+<p class="watch-meta"><b>Lec-3 :Why Informed Search is Better? | Uninformed vs Informed Searching | Artificial Intelligence</b><span>BILAL OFFICIAL</span></p>
+</div></div>
+<h3 class="lesson-sec" id="read" data-acc="read">2 · Read <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<ol class="sub-index">
+<li><a href="#sub-1">1. Formulating a problem as search</a></li>
+<li><a href="#sub-2">2. Uninformed search: BFS, DFS and UCS</a></li>
+<li><a href="#sub-3">3. Informed search: greedy best-first and A*</a></li>
+<li><a href="#sub-4">4. Adversarial search: minimax and alpha-beta</a></li>
+</ol>
+<div class="callout why"><b>Goal — by the end of this lesson</b>By the end you can formulate a problem as a search problem, trace BFS, DFS, UCS, greedy and A* by hand, state when A* is optimal, and explain minimax with alpha-beta pruning.</div>
+<h4 id="sub-1">1. Formulating a problem as search</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=04sDgstdQUg" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>Search solves problems where you know where you start, where you want to be, and what moves are legal — but not the route. A <code>search problem</code> needs five parts: the <code>initial state</code>, the <code>actions</code> available in each state, a <code>transition model</code> saying what each action does, a <code>goal test</code>, and a <code>path cost</code> for each step. The set of reachable states is the <code>state space</code>, and the tree of paths through it is the <code>search tree</code>. Formulating well is half the marks: a sloppy state description makes every algorithm look broken.</p><p>Every search algorithm is the same loop with a different rule for picking the next node from the <code>frontier</code> (the set of generated but unexpanded nodes): expand a node, add its children, repeat until a goal is expanded. Judge any algorithm on four criteria: <code>completeness</code> (does it always find a solution if one exists?), <code>optimality</code> (is the solution the cheapest?), <code>time complexity</code> and <code>space complexity</code>, usually expressed with branching factor b and depth d. That four-way comparison table is a guaranteed exam question.</p><h4 id="sub-2">2. Uninformed search: BFS, DFS and UCS</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=04sDgstdQUg" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>Uninformed (blind) search uses no knowledge about where the goal is. <code>Breadth-first search</code> expands the shallowest node first using a FIFO queue: complete, and optimal when every step costs the same, but its memory grows as b to the power d. <code>Depth-first search</code> expands the deepest node first using a stack: tiny memory (linear in depth) but incomplete on infinite spaces and never optimal. <code>Uniform-cost search</code> expands the node with the lowest path cost g(n) using a priority queue: complete and optimal for any positive step costs, at the price of exploring in all directions equally.</p><p>The exam trap is optimality conditions. BFS is optimal only if all step costs are equal — if a direct edge costs 10 and a two-step detour costs 2, BFS returns the expensive direct path because it counts steps, not cost. UCS fixes exactly that by ordering on g(n). And DFS with a depth limit becomes <code>depth-limited search</code>, while repeating it with growing limits gives <code>iterative deepening</code>, which keeps DFS memory but gains BFS completeness and optimality (for unit costs).</p><h4 id="sub-3">3. Informed search: greedy best-first and A*</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=04sDgstdQUg" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>Informed search adds a <code>heuristic</code> h(n): an estimate of the remaining cost from node n to the goal. <code>Greedy best-first search</code> expands the node with the smallest h(n) — fast when the heuristic is good, but neither complete nor optimal, because it ignores cost already spent and can be lured into dead ends. <code>A* search</code> expands by f(n) = g(n) + h(n): cost so far plus estimated cost to go. That single addition — remembering what you already paid — is what makes A* the workhorse of pathfinding.</p><p>A* is optimal when the heuristic is <code>admissible</code>: h(n) never overestimates the true remaining cost. Straight-line distance is the classic admissible heuristic for road maps, since no road is shorter than the crow flies. If h overestimates, A* may settle for a suboptimal path; if h is zero everywhere, A* degenerates into UCS. The better (larger but still admissible) the heuristic, the fewer nodes A* expands — that is the whole game of heuristic design. You met the same idea in M5 as retrieval scoring; here it is stated exactly.</p><h4 id="sub-4">4. Adversarial search: minimax and alpha-beta</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=04sDgstdQUg" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>Games add an opponent who actively works against you, so the search tree alternates between <code>MAX</code> nodes (your move, pick the highest value) and <code>MIN</code> nodes (opponent move, pick the lowest). <code>Minimax</code> assumes optimal play from both sides: evaluate terminal states with a utility, then back values up — MAX takes the maximum of its children, MIN takes the minimum. The value at the root is the outcome under perfect play, and the best move is the child achieving it. The full tree is far too big for chess, so in practice we cut off at a depth limit and use a heuristic <code>evaluation function</code> instead of true utility.</p><p><code>Alpha-beta pruning</code> computes the exact same minimax answer while skipping branches that cannot affect it. Alpha is the best value MAX can already guarantee, beta the best MIN can guarantee; when a node value crosses the bound, the remaining siblings are pruned. With good move ordering it roughly halves the effective branching factor, letting you search about twice as deep in the same time. Remember the key sentence for the exam: pruning changes the effort, never the result.</p><p class="code-ref">▸ Code example — see the <a href="#code">Code section</a> below.</p>
+</div>
+<h3 class="lesson-sec" id="flashcards-sec" data-acc="flashcards">3 · Flashcards <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Tap a card to flip it. Shuffle when you want a fresh order — say the answer before you flip.</p><div id="flashcards"></div></div>
+<h3 class="lesson-sec" id="code" data-acc="code">4 · Code <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<p class="muted-note">▶ Run works for JavaScript snippets below — it runs in a sandboxed worker with a 2-second timeout. Python, HTML and CSS snippets are read-only here.</p>
+<div class="code-block"><button class="copy-btn" data-copy>Copy</button><pre>from collections import deque
+import heapq
+
+graph = {
+    "S": [("A", 1), ("B", 4)],
+    "A": [("C", 2), ("D", 5)],
+    "B": [("D", 1)],
+    "C": [("G", 3)],
+    "D": [("G", 2)],
+    "G": [],
+}
+h = {"S": 5, "A": 4, "B": 2, "C": 3, "D": 2, "G": 0}
+
+def bfs(start, goal):
+    q = deque([start])
+    seen = {start}
+    order = []
+    while q:
+        node = q.popleft()
+        order.append(node)
+        if node == goal:
+            return order
+        for nxt, _ in graph[node]:
+            if nxt not in seen:
+                seen.add(nxt)
+                q.append(nxt)
+    return order
+
+def astar(start, goal):
+    pq = [(h[start], 0, start)]
+    came = {start: None}
+    cost = {start: 0}
+    while pq:
+        f, g, node = heapq.heappop(pq)
+        if node == goal:
+            path = []
+            while node is not None:
+                path.append(node)
+                node = came[node]
+            return list(reversed(path)), cost[goal]
+        for nxt, w in graph[node]:
+            ng = g + w
+            if nxt not in cost or ng &lt; cost[nxt]:
+                cost[nxt] = ng
+                came[nxt] = node
+                heapq.heappush(pq, (ng + h[nxt], ng, nxt))
+    return None, None
+
+print(bfs("S", "G"))
+print(astar("S", "G"))</pre></div>
+</div>
+<h3 class="lesson-sec" id="practice" data-acc="practice">5 · Practice <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="callout build"><b>Your task</b>On paper, draw the graph from the code sample (S to A cost 1, S to B cost 4, A to C cost 2, A to D cost 5, B to D cost 1, C to G cost 3, D to G cost 2) and trace BFS, UCS and A-star step by step, writing the frontier after every expansion. State the path and total cost each returns and explain why BFS can return a costlier path here. Then draw a two-level minimax tree with three MIN children holding leaf values of your choice, compute the root value, and mark which leaves alpha-beta pruning can skip.</div>
+</div>
+<h3 class="lesson-sec" id="check" data-acc="check">6 · Check <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Say your answer out loud first, then reveal. Mark “I knew it” for +5 XP each — or “Didn’t know it” to count it as a miss. Your score shows below.</p>
+<div class="quiz-q"><p class="qq">When is BFS optimal, and when is it not?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="0">Didn't know it</button>
+<p class="quiz-answer">BFS is optimal only when every step has the same cost, because it minimises the number of steps. With unequal costs it can return a short but expensive path; UCS or A-star must be used instead.</p></div>
+<div class="quiz-q"><p class="qq">What makes a heuristic admissible, and why does it matter?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="1">Didn't know it</button>
+<p class="quiz-answer">An admissible heuristic never overestimates the true remaining cost to the goal. With one, A-star is guaranteed to return an optimal path; overestimating can make A-star settle for a suboptimal route.</p></div>
+<div class="quiz-q"><p class="qq">How do greedy best-first and A-star differ in one line?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="2">Didn't know it</button>
+<p class="quiz-answer">Greedy expands by h(n) alone, ignoring cost already spent, so it is fast but not optimal. A-star expands by f(n) = g(n) + h(n), which keeps it optimal with an admissible heuristic.</p></div>
+<div class="quiz-q"><p class="qq">Does alpha-beta pruning ever change the minimax answer?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="3">Didn't know it</button>
+<p class="quiz-answer">No. It only skips branches that provably cannot affect the root value, so the move chosen is identical — the saving is purely in nodes expanded.</p></div>
+<h4 class="bonus-head">Bonus round — flashcards (+5 XP each)</h4>
+<p class="muted-note">Define each term out loud before revealing. These count toward your score below.</p>
+<div class="quiz-q"><p class="qq">What is “Frontier”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f0">Didn't know it</button>
+<p class="quiz-answer">The set of generated but not yet expanded nodes; the rule for choosing from it defines the search algorithm.</p></div>
+<div class="quiz-q"><p class="qq">What is “Breadth-first search”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f1">Didn't know it</button>
+<p class="quiz-answer">Uninformed search expanding the shallowest node first (FIFO queue); complete, optimal for unit costs, memory-hungry.</p></div>
+<div class="quiz-q"><p class="qq">What is “Uniform-cost search”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f2">Didn't know it</button>
+<p class="quiz-answer">Search expanding the node with lowest path cost g(n); complete and optimal for positive step costs.</p></div>
+<div class="quiz-q"><p class="qq">What is “Heuristic h(n)”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f3">Didn't know it</button>
+<p class="quiz-answer">An estimate of the remaining cost from node n to the goal, used by informed search to guide expansion.</p></div>
+<div class="quiz-q"><p class="qq">What is “Admissible heuristic”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f4">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f4">Didn't know it</button>
+<p class="quiz-answer">A heuristic that never overestimates true remaining cost; it guarantees A-star optimality.</p></div>
+<div class="quiz-q"><p class="qq">What is “Minimax”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f5">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f5">Didn't know it</button>
+<p class="quiz-answer">Adversarial search alternating MAX and MIN levels, backing up terminal utilities assuming optimal play from both sides.</p></div>
+<p class="quiz-score" id="quizScore"></p>
+<button class="qbtn quiz-retry" id="quizRetry" type="button" style="display:none">↻ Retry quiz</button></div>
+<h3 class="lesson-sec" id="interview" data-acc="interview">7 · Interview <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<div class="interview-q"><p class="iq">Compare BFS, DFS and UCS for a viva in one minute.</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">BFS expands shallowest first: complete and optimal for unit costs, but memory grows exponentially. DFS expands deepest first: linear memory, but incomplete on infinite spaces and never optimal. UCS expands cheapest path first: complete and optimal for positive costs, still memory-hungry. The choice depends on cost structure and memory limits.</p></div>
+<div class="interview-q"><p class="iq">Your A-star returns a wrong path on a map. What do you check first?</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">Whether the heuristic overestimates — for example using road distance from a lookup that exceeds true remaining cost, or an inconsistent heuristic with a closed list. Admissibility is the usual culprit; second, check that g values are updated when a cheaper path to a node is found.</p></div>
+</div>
+<h3 class="lesson-sec" id="notes" data-acc="notes">8 · Notes <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<textarea class="notes-area" id="lessonNotes" placeholder="Your own words: what did this lesson teach you? What will you try next?"></textarea>
+<p><span class="saved-note" id="notesSaved"></span></p></div>
+</div>
+<div class="reader-foot">
+<button class="mark-btn" id="completeBtn">Mark lesson complete (+20 XP)</button>
+<a class="nav-btn prev" href="s6-11.html">← Lesson S6.11</a>
+<a class="nav-btn next" href="s6-13.html">Lesson S6.13 →</a>
+</div>
+</article>
+</main>
+<footer><div class="wrap">Study lessons for Vikas Patil • Skillzify v2 stack verified against the codebase (Nov 2026) • 150 lessons • 14 modules • Starts Tue 1 Dec 2026 • 31-week plan to 30 Jun 2027 • Full-stack + DSA together — daily DSA block, Sunday LeetCode contest, mistake log with 3- and 7-day re-solves.</div></footer>
+<script src="../assets/js/data.js?v=5"></script>
+<script src="../assets/js/app.js?v=5"></script>
+</body>
+</html>

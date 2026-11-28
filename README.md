@@ -1,6 +1,6 @@
 # Full Stack Development with AI — Study Lessons
 
-A multi-page study-lessons website: **127 lessons across 12 modules**, from true-beginner basics (HTML, CSS, JS, Python, Git, VS Code) through Node.js, Firebase, Gemini AI and Android — plus a full **DSA module** (Striver A2Z + LeetCode) and an **Industry Add-Ons module** (React hooks, TypeScript, SQL deep, testing, system design, AWS, Next.js) — built from the real Skillzify v2 stack.
+A multi-page study-lessons website: **150 lessons across 14 modules**, from true-beginner basics (HTML, CSS, JS, Python, Git, VS Code) through Node.js, Firebase, Gemini AI and Android — plus a full **DSA module** (Striver A2Z + LeetCode), an **Industry Add-Ons module** (React hooks, TypeScript, SQL deep, testing, system design, AWS, Next.js), a **Sem 6 Pre-Study module** (Distributed Systems, IoT, academic AI) and a **Bio-Rad Project module** (patent landscape & white-space finder) — built from the real Skillzify v2 stack.
 
 - **Basics** Start From Zero — HTML, CSS, JavaScript, Python, Git & VS Code (10 lessons)
 - **Module D** DSA — Data Structures & Algorithms (17 lessons): complexity, arrays, strings, recursion, linked lists, stacks/queues, sorting & binary search, trees, heaps, graphs, DP, interview simulation, sliding window, two pointers deep, greedy, bit manipulation, tries
@@ -14,12 +14,14 @@ A multi-page study-lessons website: **127 lessons across 12 modules**, from true
 - **Module 7** Android — Kotlin & Jetpack Compose (10 lessons)
 - **Module 8** DevOps, Cloud & Shipping Like a Professional (9 lessons)
 - **Module 9** Industry Add-Ons — React hooks, TypeScript, SQL deep, Vitest/Jest, system design, AWS, Docker Compose, Next.js, WebSockets, web performance (10 lessons)
+- **Module S6** Sem 6 — College Pre-Study (15 lessons): Distributed Systems and Resource Management (5), Internet of Things (5), Artificial Intelligence (5) — standard topic coverage, no exact syllabus yet; studied Dec 2026 before Sem 6 starts 4 Jan 2027
+- **Module P** Bio-Rad Project — Patent Landscape (8 lessons): patent basics, data sources/APIs, Python collection, pandas cleaning, TF-IDF, clustering, white-space scoring, Streamlit dashboard — the learning track for project SRJ-202610-6218
 
 Every lesson has its own page: Watch (YouTube), Read (collapsible), Flashcards (click to flip, shuffle), Code (syntax-highlighted, with a "Try it" runner for JavaScript snippets — Python/HTML/CSS are read-only), Practice (DSA lessons include an in-browser coding challenge with expected-output checking), Check (scored quiz with instant feedback + retry, plus a bonus flashcard round), Interview, Notes — plus a ☆ Mark for review star that adds the lesson to the dashboard Review list. The dashboard also has a **Daily challenge** card (rotates by date, +5 XP), and a dedicated **Practice page** runs mixed per-module quizzes drawn from every lesson's checks and flashcards, with a results breakdown. A light/dark theme toggle sits in the top bar (dark is the default). Progress, XP (+20/lesson, +5/quiz, +5/challenge, +5/daily), notes and mastery checks save in the browser on the device you study on (localStorage only — no account, no backend).
 
 ## Timeline
 
-**31 weeks, 27 Nov 2026 – 30 Jun 2027** — full-stack + DSA together: full-stack lessons plus a daily 45–60 min DSA block, LeetCode Weekly Contest every Sunday, Saturday for re-solving the week's mistakes from the mistake log (re-solve after 3 and 7 days), one rest day a week. Wk 1–2 Basics + DSA Phase 1 (light — December events), Wk 3–4 M0 + DSA (Hacktopia 18–20 Dec), Wk 5–6 M1 + DSA Phase 2, Wk 7–8 M2, Wk 9–11 M3 + DSA Phase 3, Wk 12–13 M4 + DSA Phase 4 (interview simulation), Wk 14–17 M5 (the core AI month) + DSA patterns (D.13–D.17), Wk 18 M6, Wk 19–21 M7, Wk 22–25 M8, Wk 26–28 M9 Industry Add-Ons, Wk 29–31 capstone (Skillzify Mini rebuild) + applications. React, SQL and AWS are honestly flagged as industry add-ons — they are not in Skillzify itself.
+**31 weeks, 1 Dec 2026 – 30 Jun 2027** — full-stack + DSA + Sem 6 + Bio-Rad together: full-stack lessons plus a daily 45–60 min DSA block, LeetCode Weekly Contest every Sunday, Saturday for re-solving the week's mistakes from the mistake log (re-solve after 3 and 7 days), one rest day a week. December is deliberately light (placement training 2–8 Dec 9 AM–4 PM, CodeCrafters evenings 3–14 Dec, DevFest 13 Dec) and front-loads the Sem 6 pre-study + Bio-Rad track: Wk 1 kickoff (Basics start + D.1), Wk 2 Basics finish + S6.1–S6.2, Wk 3 S6.3–S6.7, Wk 4 S6.8–S6.13 + P.1–P.2, Wk 5 S6.14–S6.15 + P.3–P.4 (Skillzify launches 1 Jan; Sem 6 college starts 4 Jan — course load lightens around college after), Wk 6–7 M0 + P.5–P.8 (Bio-Rad MVP), Wk 8–10 M1 (QUASAR 5.0 finale 23–24 Jan), Wk 11–12 M2, Wk 13–15 M3, Wk 16–17 M4 (DSA interview simulation), Wk 18–20 M5 (the core AI month) + DSA patterns (D.13–D.17), Wk 21 M6, Wk 22–24 M7, Wk 25–27 M8, Wk 28–30 M9 + capstone (Skillzify Mini rebuild), Wk 31 final pass + applications. React, SQL and AWS are honestly flagged as industry add-ons — they are not in Skillzify itself.
 
 ## Structure
 
@@ -28,14 +30,14 @@ index.html                  Dashboard home (progress ring, XP + level bar, DSA p
                             Daily challenge card, Review list, search, track filters + mobile filter dropdown,
                             collapsible module cards, timeline)
 practice.html               Mixed per-module practice quizzes with results breakdown
-modules/b.html … m9.html    Module overviews (12) with lesson lists, progress + 3-point mastery self-check, Jump-to-lesson dropdown
+modules/b.html … p.html     Module overviews (14) with lesson lists, progress + 3-point mastery self-check, Jump-to-lesson dropdown
 modules/d.html              DSA module overview
-lessons/b-1.html … 9-10.html One page per lesson (127 total), prev/next flows Basics → DSA → M0 → … → M9
+lessons/b-1.html … p-8.html One page per lesson (150 total), prev/next flows Basics → DSA → M0 → … → M9 → S6 → P
 assets/css/style.css        Dark Skillzify-style theme + light theme (original palette + YouTube buttons, quiz, toast,
                             compact layout, accordions, flashcards, dropdowns, runner, syntax highlighting)
-assets/js/data.js           Generated: window.FSAI — all 127 lessons (title, subtopics, track, video, checks, flashcards)
+assets/js/data.js           Generated: window.FSAI — all 150 lessons (title, subtopics, track, video, checks, flashcards)
 assets/js/app.js            Shared progress engine (localStorage keys fsai_progress_v2 / fsai_notes_v2 / fsai_theme)
-data/                       Source data: original MODULES+EXTRA, new-lesson batches (A/B/C), DSA lessons, YouTube link JSONs
+data/                       Source data: original MODULES+EXTRA, new-lesson batches (A/B/C/D/E/F), DSA lessons, YouTube link JSONs
 build.js                    Generator — reads data/, writes every page
 verify.js                   Verification — HTTP 200 sweep, YouTube button check, prev/next chain, stale counts,
                             accordions/flashcards/quiz/review-star/theme/practice/challenge checks
@@ -48,7 +50,7 @@ All links are relative, so the site works under `/full-stack-development-with-ai
 
 ```bash
 node build.js    # regenerates index.html, practice.html, modules/*.html, lessons/*.html, assets/js/data.js, assets/css/style.css
-node verify.js   # checks all pages return 200, all 127 Watch buttons carry the right YouTube URL,
+node verify.js   # checks all pages return 200, all 150 Watch buttons carry the right YouTube URL,
                  # the prev/next chain, data.js contents, and that no stale counts remain
 ```
 

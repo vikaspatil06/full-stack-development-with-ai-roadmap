@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark light"/>
+<link rel="icon" href="data:,"/>
+<script>try{if(localStorage.getItem("fsai_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+<title>Lesson S6.11 — AI Foundations &amp; Intelligent Agents — Full Stack + AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=5"/>
+</head>
+<body data-page="lesson" data-lesson="S6.11">
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="../index.html"><span class="brand-dot">&lt;/&gt;</span><span class="brand-text">Full Stack + AI — Study Lessons</span><span class="brand-text-short">Full Stack + AI</span></a>
+<nav class="nav" id="siteNav" aria-label="Site sections">
+<a href="../index.html#dashboard">Dashboard</a><a href="../index.html#lessons">Lessons</a><a href="../practice.html">Practice</a><div class="nav-drop"><button class="nav-drop-btn" id="modDropBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="modDropMenu">Modules ▾</button><div class="nav-drop-menu" id="modDropMenu" role="menu"><a href="../modules/b.html" role="menuitem">Basics — Start From Zero</a><a href="../modules/d.html" role="menuitem">DSA — Data Structures &amp; Algorithms</a><a href="../modules/m0.html" role="menuitem">M0 — Foundations</a><a href="../modules/m1.html" role="menuitem">M1 — JavaScript Deep</a><a href="../modules/m2.html" role="menuitem">M2 — Python Fluency</a><a href="../modules/m3.html" role="menuitem">M3 — Node &amp; Express</a><a href="../modules/m4.html" role="menuitem">M4 — Firebase + SQL</a><a href="../modules/m5.html" role="menuitem">M5 — AI Engineering ★</a><a href="../modules/m6.html" role="menuitem">M6 — Editor &amp; Runtime</a><a href="../modules/m7.html" role="menuitem">M7 — Android</a><a href="../modules/m8.html" role="menuitem">M8 — DevOps &amp; Shipping</a><a href="../modules/m9.html" role="menuitem">M9 — Industry Add-Ons</a><a href="../modules/s6.html" role="menuitem">Sem 6 — College Pre-Study</a><a href="../modules/p.html" role="menuitem">Bio-Rad Project — Patent Landscape</a></div></div>
+</nav><div class="topbar-right"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle light / dark theme">☀️</button><button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button><span class="xp-badge" data-xp-badge title="Total XP — +20 per completed lesson, +5 per self-check you mark “I knew it”">⚡ 0 XP</span></div></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html">Home</a> &nbsp;›&nbsp; <a href="../modules/s6.html">Sem 6 — College Pre-Study</a> &nbsp;›&nbsp; Lesson S6.11</p>
+<article class="reader lesson-page">
+<div class="reader-top"><span class="reader-crumb">Lesson S6.11 • Sem 6 — College Pre-Study • 40 min</span><button class="review-star" id="reviewStar" type="button" aria-pressed="false">☆ Mark for review</button></div>
+<div class="reader-body">
+<h2>AI Foundations &amp; Intelligent Agents</h2>
+<p class="goal">What AI is, and what an agent does</p>
+<h3 class="lesson-sec" id="watch" data-acc="watch">1 · Watch <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="watch-box">
+<a class="yt-btn" href="https://www.youtube.com/watch?v=sGa0PHP6b6Y" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch on YouTube</a>
+<p class="watch-meta"><b>What Are AI Agents? | Types Of AI Agents | AI Agents Explained | AI Agents Tutorial | Simplilearn</b><span>Simplilearn</span></p>
+</div></div>
+<h3 class="lesson-sec" id="read" data-acc="read">2 · Read <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<ol class="sub-index">
+<li><a href="#sub-1">1. What AI is: four ways to define it</a></li>
+<li><a href="#sub-2">2. Rational agents: percepts, actions and performance</a></li>
+<li><a href="#sub-3">3. PEAS: describing the task environment</a></li>
+<li><a href="#sub-4">4. The five agent types, weakest to strongest</a></li>
+</ol>
+<div class="callout why"><b>Goal — by the end of this lesson</b>By the end you can define AI in exam terms, explain the Turing test, write a PEAS description for any system, and tell the five agent types apart with examples.</div>
+<h4 id="sub-1">1. What AI is: four ways to define it</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=sGa0PHP6b6Y" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>Artificial Intelligence is the study of building systems that act intelligently. Textbooks group definitions into four boxes: thinking humanly (modelling how minds reason), thinking rationally (following correct logic), acting humanly (behaving so a person cannot tell the difference), and acting rationally (doing the right thing to achieve a goal). The modern, exam-friendly definition is the last one: <code>AI</code> is about rational agents that perceive an environment and act to maximise a performance measure.</p><p>The <code>Turing test</code> belongs to the acting-humanly box: a judge chats by text with a human and a machine, and if the judge cannot reliably tell which is which, the machine passes. The test matters historically, but notice its weakness — it rewards imitation, not correctness. A system can sound clever and still give wrong answers. That is why the rational-agent view replaced it as the working definition: we judge an agent by whether its actions succeed, not by whether it sounds human.</p><h4 id="sub-2">2. Rational agents: percepts, actions and performance</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=sGa0PHP6b6Y" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>An <code>agent</code> is anything that perceives its environment through sensors and acts on it through actuators. The sequence of everything it has perceived so far is its <code>percept sequence</code>, and the rule mapping percept sequences to actions is its <code>agent function</code>. A <code>rational agent</code> chooses, for each percept sequence, the action expected to maximise its performance measure, given what it knows. Rationality is about expected success, not perfection — an agent cannot be blamed for outcomes it could not foresee.</p><p>Three ideas examiners love: <code>autonomy</code> means the agent relies on its own percepts rather than built-in prior knowledge; <code>omniscience</code> (knowing the actual outcome of every action) is impossible and is not required for rationality; and information gathering is itself a rational action, because acting blind is worse than looking first. Keep these distinctions crisp — confusing rationality with omniscience is a classic lost mark.</p><h4 id="sub-3">3. PEAS: describing the task environment</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=sGa0PHP6b6Y" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>Before designing an agent, describe its task with <code>PEAS</code>: <code>Performance measure</code> (how success is scored), <code>Environment</code> (where it operates), <code>Actuators</code> (how it acts) and <code>Sensors</code> (how it perceives). For a vacuum-cleaner robot: performance is dirt cleaned minus time and energy used; environment is the room; actuators are wheels and suction; sensors are dirt and bump detectors. Writing PEAS first forces you to say what good even means before arguing about algorithms.</p><p>Environments also differ along axes worth memorising: <code>fully vs partially observable</code> (can sensors see the whole state?), <code>deterministic vs stochastic</code> (does an action always have the same result?), <code>episodic vs sequential</code> (do actions affect future episodes?), <code>static vs dynamic</code> (does the world change while the agent thinks?), and <code>discrete vs continuous</code>. A chess program faces a fully observable, deterministic, sequential, static, discrete world — the easiest corner. A self-driving car faces the opposite on nearly every axis, which is why it is hard.</p><h4 id="sub-4">4. The five agent types, weakest to strongest</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=sGa0PHP6b6Y" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>A <code>simple reflex agent</code> acts on the current percept only, using condition-action rules: if dirt is here, suck. It has no memory, so it fails when the current percept is not enough to decide. A <code>model-based reflex agent</code> keeps an internal state — a model of how the world works and how its actions change it — so it can handle partial observability. A <code>goal-based agent</code> also knows what state it wants and plans actions to reach it, which adds search: it must consider the future, not just react.</p><p>A <code>utility-based agent</code> goes further: when several paths reach the goal, or goals conflict, it scores outcomes with a <code>utility function</code> and picks the best trade-off — faster but riskier, or slower but safer. A <code>learning agent</code> improves its own behaviour from experience: a performance element acts, a critic judges the result, a learning element updates the rules, and a problem generator suggests exploratory actions. In M5 you met learning systems as products; here is the theory underneath — every agent you will meet in this module is one of these five shapes.</p><p class="code-ref">▸ Code example — see the <a href="#code">Code section</a> below.</p>
+</div>
+<h3 class="lesson-sec" id="flashcards-sec" data-acc="flashcards">3 · Flashcards <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Tap a card to flip it. Shuffle when you want a fresh order — say the answer before you flip.</p><div id="flashcards"></div></div>
+<h3 class="lesson-sec" id="code" data-acc="code">4 · Code <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<p class="muted-note">▶ Run works for JavaScript snippets below — it runs in a sandboxed worker with a 2-second timeout. Python, HTML and CSS snippets are read-only here.</p>
+<div class="code-block"><button class="copy-btn" data-copy>Copy</button><pre>PEAS = {
+    "performance": "dirt cleaned, minus time and energy used",
+    "environment": "a two-room floor: A and B",
+    "actuators": ["suck", "move left", "move right"],
+    "sensors": ["location sensor", "dirt sensor"],
+}
+
+def reflex_agent(percept):
+    # percept is a tuple: (location, status) e.g. ("A", "Dirty")
+    location, status = percept
+    if status == "Dirty":
+        return "Suck"
+    if location == "A":
+        return "Right"
+    return "Left"
+
+print(reflex_agent(("A", "Dirty")))   # Suck
+print(reflex_agent(("A", "Clean")))   # Right
+print(reflex_agent(("B", "Clean")))   # Left</pre></div>
+</div>
+<h3 class="lesson-sec" id="practice" data-acc="practice">5 · Practice <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="callout build"><b>Your task</b>Write PEAS descriptions for two systems: a medical diagnosis assistant and a self-driving taxi. For each, classify the environment on all five axes (observable, deterministic, episodic, static, discrete) with one line of justification each. Then trace the reflex vacuum agent by hand on a two-room world starting at A dirty and B dirty, writing the percept, action and resulting state for each step until both rooms are clean, and state one situation where the reflex agent loops forever and how a model-based agent fixes it.</div>
+</div>
+<h3 class="lesson-sec" id="check" data-acc="check">6 · Check <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Say your answer out loud first, then reveal. Mark “I knew it” for +5 XP each — or “Didn’t know it” to count it as a miss. Your score shows below.</p>
+<div class="quiz-q"><p class="qq">What makes an agent rational rather than merely correct?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="0">Didn't know it</button>
+<p class="quiz-answer">A rational agent picks the action expected to maximise its performance measure given its percept sequence and knowledge. It is judged on expected success, not on knowing outcomes in advance — omniscience is not required.</p></div>
+<div class="quiz-q"><p class="qq">What does PEAS stand for, and why write it first?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="1">Didn't know it</button>
+<p class="quiz-answer">Performance measure, Environment, Actuators, Sensors. It forces you to define what success means and what the agent can see and do before choosing any algorithm.</p></div>
+<div class="quiz-q"><p class="qq">Why does a simple reflex agent fail in a partially observable world?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="2">Didn't know it</button>
+<p class="quiz-answer">It decides from the current percept alone and has no memory. If the current percept does not reveal the full state, it cannot choose correctly — it needs an internal model of past percepts.</p></div>
+<div class="quiz-q"><p class="qq">How does a utility-based agent differ from a goal-based agent?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="3">Didn't know it</button>
+<p class="quiz-answer">A goal-based agent only needs to reach a goal state. A utility-based agent scores outcomes with a utility function, so it can trade off competing goals and choose the best among several goal-reaching paths.</p></div>
+<h4 class="bonus-head">Bonus round — flashcards (+5 XP each)</h4>
+<p class="muted-note">Define each term out loud before revealing. These count toward your score below.</p>
+<div class="quiz-q"><p class="qq">What is “Agent”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f0">Didn't know it</button>
+<p class="quiz-answer">Anything that perceives its environment through sensors and acts on it through actuators.</p></div>
+<div class="quiz-q"><p class="qq">What is “Rational agent”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f1">Didn't know it</button>
+<p class="quiz-answer">An agent that, for each percept sequence, chooses the action expected to maximise its performance measure.</p></div>
+<div class="quiz-q"><p class="qq">What is “PEAS”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f2">Didn't know it</button>
+<p class="quiz-answer">A task description: Performance measure, Environment, Actuators, Sensors — written before designing the agent.</p></div>
+<div class="quiz-q"><p class="qq">What is “Simple reflex agent”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f3">Didn't know it</button>
+<p class="quiz-answer">An agent that maps the current percept directly to an action with condition-action rules and no memory.</p></div>
+<div class="quiz-q"><p class="qq">What is “Utility function”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f4">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f4">Didn't know it</button>
+<p class="quiz-answer">A scoring of outcomes that lets an agent compare desirability and trade off conflicting goals.</p></div>
+<div class="quiz-q"><p class="qq">What is “Learning agent”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f5">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f5">Didn't know it</button>
+<p class="quiz-answer">An agent that improves its own behaviour from experience, using a critic, a learning element and a problem generator.</p></div>
+<p class="quiz-score" id="quizScore"></p>
+<button class="qbtn quiz-retry" id="quizRetry" type="button" style="display:none">↻ Retry quiz</button></div>
+<h3 class="lesson-sec" id="interview" data-acc="interview">7 · Interview <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<div class="interview-q"><p class="iq">Explain the Turing test and one weakness of it.</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">A judge converses by text with a human and a machine and tries to tell them apart; if the judge cannot, the machine passes. Its weakness is that it tests imitation, not competence — a system can sound human while being wrong, which is why rational-agent definitions are preferred.</p></div>
+<div class="interview-q"><p class="iq">You must design an agent for a warehouse robot. Where do you start?</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">With PEAS: define the performance measure (orders picked per hour, damage, energy), the environment (warehouse layout, other robots), actuators (wheels, gripper) and sensors (cameras, lidar, barcode reader). Then classify the environment — partially observable, stochastic, sequential, dynamic — which points to at least a model-based, goal-based design.</p></div>
+</div>
+<h3 class="lesson-sec" id="notes" data-acc="notes">8 · Notes <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<textarea class="notes-area" id="lessonNotes" placeholder="Your own words: what did this lesson teach you? What will you try next?"></textarea>
+<p><span class="saved-note" id="notesSaved"></span></p></div>
+</div>
+<div class="reader-foot">
+<button class="mark-btn" id="completeBtn">Mark lesson complete (+20 XP)</button>
+<a class="nav-btn prev" href="s6-10.html">← Lesson S6.10</a>
+<a class="nav-btn next" href="s6-12.html">Lesson S6.12 →</a>
+</div>
+</article>
+</main>
+<footer><div class="wrap">Study lessons for Vikas Patil • Skillzify v2 stack verified against the codebase (Nov 2026) • 150 lessons • 14 modules • Starts Tue 1 Dec 2026 • 31-week plan to 30 Jun 2027 • Full-stack + DSA together — daily DSA block, Sunday LeetCode contest, mistake log with 3- and 7-day re-solves.</div></footer>
+<script src="../assets/js/data.js?v=5"></script>
+<script src="../assets/js/app.js?v=5"></script>
+</body>
+</html>

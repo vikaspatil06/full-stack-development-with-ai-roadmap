@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark light"/>
+<link rel="icon" href="data:,"/>
+<script>try{if(localStorage.getItem("fsai_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+<title>Lesson S6.7 — Sensors, Actuators &amp; Embedded Basics — Full Stack + AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=5"/>
+</head>
+<body data-page="lesson" data-lesson="S6.7">
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="../index.html"><span class="brand-dot">&lt;/&gt;</span><span class="brand-text">Full Stack + AI — Study Lessons</span><span class="brand-text-short">Full Stack + AI</span></a>
+<nav class="nav" id="siteNav" aria-label="Site sections">
+<a href="../index.html#dashboard">Dashboard</a><a href="../index.html#lessons">Lessons</a><a href="../practice.html">Practice</a><div class="nav-drop"><button class="nav-drop-btn" id="modDropBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="modDropMenu">Modules ▾</button><div class="nav-drop-menu" id="modDropMenu" role="menu"><a href="../modules/b.html" role="menuitem">Basics — Start From Zero</a><a href="../modules/d.html" role="menuitem">DSA — Data Structures &amp; Algorithms</a><a href="../modules/m0.html" role="menuitem">M0 — Foundations</a><a href="../modules/m1.html" role="menuitem">M1 — JavaScript Deep</a><a href="../modules/m2.html" role="menuitem">M2 — Python Fluency</a><a href="../modules/m3.html" role="menuitem">M3 — Node &amp; Express</a><a href="../modules/m4.html" role="menuitem">M4 — Firebase + SQL</a><a href="../modules/m5.html" role="menuitem">M5 — AI Engineering ★</a><a href="../modules/m6.html" role="menuitem">M6 — Editor &amp; Runtime</a><a href="../modules/m7.html" role="menuitem">M7 — Android</a><a href="../modules/m8.html" role="menuitem">M8 — DevOps &amp; Shipping</a><a href="../modules/m9.html" role="menuitem">M9 — Industry Add-Ons</a><a href="../modules/s6.html" role="menuitem">Sem 6 — College Pre-Study</a><a href="../modules/p.html" role="menuitem">Bio-Rad Project — Patent Landscape</a></div></div>
+</nav><div class="topbar-right"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle light / dark theme">☀️</button><button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button><span class="xp-badge" data-xp-badge title="Total XP — +20 per completed lesson, +5 per self-check you mark “I knew it”">⚡ 0 XP</span></div></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html">Home</a> &nbsp;›&nbsp; <a href="../modules/s6.html">Sem 6 — College Pre-Study</a> &nbsp;›&nbsp; Lesson S6.7</p>
+<article class="reader lesson-page">
+<div class="reader-top"><span class="reader-crumb">Lesson S6.7 • Sem 6 — College Pre-Study • 38 min</span><button class="review-star" id="reviewStar" type="button" aria-pressed="false">☆ Mark for review</button></div>
+<div class="reader-body">
+<h2>Sensors, Actuators &amp; Embedded Basics</h2>
+<p class="goal">The hands and senses of a thing</p>
+<h3 class="lesson-sec" id="watch" data-acc="watch">1 · Watch <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="watch-box">
+<a class="yt-btn" href="https://www.youtube.com/watch?v=DPqiIzK97K0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch on YouTube</a>
+<p class="watch-meta"><b>Arduino Course for Everybody</b><span>freeCodeCamp.org</span></p>
+</div></div>
+<h3 class="lesson-sec" id="read" data-acc="read">2 · Read <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<ol class="sub-index">
+<li><a href="#sub-1">1. Sensors: how devices sense</a></li>
+<li><a href="#sub-2">2. Actuators: how devices act</a></li>
+<li><a href="#sub-3">3. Arduino vs Raspberry Pi and GPIO</a></li>
+<li><a href="#sub-4">4. Analog vs digital signals</a></li>
+</ol>
+<div class="callout why"><b>Goal — by the end of this lesson</b>By the end you can classify common sensors and actuators, compare Arduino and Raspberry Pi, explain GPIO, and distinguish analog from digital signals.</div>
+<h4 id="sub-1">1. Sensors: how devices sense</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=DPqiIzK97K0" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>A <code>sensor</code> converts a physical quantity into an electrical signal. Common types by quantity: <code>temperature</code> sensors like DHT11 and DS18B20, <code>humidity</code>, <code>light</code> sensors like LDRs, <code>motion</code> sensors like PIR, <code>distance</code> sensors like ultrasonic HC-SR04, and <code>gas</code> sensors like MQ series. Sensors are also classified as active needing external power for sensing, or passive generating their own signal.</p><p>Key sensor specifications in exams: <code>range</code> of measurable values, <code>accuracy</code> versus the true value, <code>resolution</code> smallest detectable change, <code>response time</code>, and <code>sensitivity</code>. A sensor node typically combines the sensing element, signal conditioning, a microcontroller, a radio and a battery. Choosing a sensor is matching these specifications to the application and power budget.</p><h4 id="sub-2">2. Actuators: how devices act</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=DPqiIzK97K0" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>An <code>actuator</code> converts an electrical signal into physical action. Examples: <code>motors</code> including DC, servo and stepper motors for movement, <code>relays</code> for switching high-power loads, <code>solenoids</code> for linear motion, <code>buzzers</code> and speakers for sound, and <code>LEDs</code> and displays for light. A smart lock, an irrigation valve and a drone propeller are all actuator-driven.</p><p>Actuators are classified by energy source: electric, hydraulic and pneumatic. In IoT most are electric because they interface directly with microcontrollers, often through driver circuits since GPIO pins cannot supply motor current directly. The sense-decide-act loop — sensor input, controller logic, actuator output — is the basic pattern of every embedded IoT device.</p><h4 id="sub-3">3. Arduino vs Raspberry Pi and GPIO</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=DPqiIzK97K0" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p><code>Arduino</code> is a microcontroller board: it runs one program directly on the chip, boots instantly, uses very little power, and excels at real-time sensing and control. <code>Raspberry Pi</code> is a single-board computer running Linux: it multitasks, runs full languages and networking, and suits gateways, cameras and data processing. Rule of thumb: Arduino at the edge sensing, Pi as the local brain or gateway.</p><p>Both expose <code>GPIO</code> or General Purpose Input Output pins that software can configure as digital inputs or outputs. Arduino adds dedicated analog input pins with an <code>ADC</code> that converts voltage to a number, typically 10-bit giving values 0 to 1023. The Pi has no built-in ADC, so analog sensors need an external converter chip. Never exceed pin voltage and current limits; use transistors and relays for loads.</p><h4 id="sub-4">4. Analog vs digital signals</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=DPqiIzK97K0" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>An <code>analog signal</code> varies continuously, like the voltage from a temperature sensor or an LDR. A <code>digital signal</code> takes discrete values, usually 0 or 1, like a push button or a PIR motion output. Microcontrollers process digital values internally, so analog inputs pass through an <code>Analog-to-Digital Converter</code> that samples the voltage and quantises it into a binary number.</p><p>Some sensors are digital by design, speaking protocols like <code>I2C</code>, <code>SPI</code> or <code>1-Wire</code>, which reduces wiring noise and calibration burden. <code>PWM</code> or Pulse Width Modulation lets a digital pin simulate analog output by switching rapidly, controlling LED brightness and motor speed. Exam contrast: analog is continuous and noise-prone; digital is discrete, robust and directly processable.</p><p class="code-ref">▸ Code example — see the <a href="#code">Code section</a> below.</p>
+</div>
+<h3 class="lesson-sec" id="flashcards-sec" data-acc="flashcards">3 · Flashcards <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Tap a card to flip it. Shuffle when you want a fresh order — say the answer before you flip.</p><div id="flashcards"></div></div>
+<h3 class="lesson-sec" id="code" data-acc="code">4 · Code <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<p class="muted-note">▶ Run works for JavaScript snippets below — it runs in a sandboxed worker with a 2-second timeout. Python, HTML and CSS snippets are read-only here.</p>
+<div class="code-block"><button class="copy-btn" data-copy>Copy</button><pre>// Arduino sketch: blink LED and read temperature sensor
+const int ledPin = 13;
+const int tempPin = A0;  // analog temperature sensor
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int raw = analogRead(tempPin);        // 0..1023
+  float voltage = raw * (5.0 / 1023.0);
+  float tempC = voltage * 100.0;        // LM35 style sensor
+  Serial.print("Temp C: ");
+  Serial.println(tempC);
+  digitalWrite(ledPin, HIGH);
+  delay(500);
+  digitalWrite(ledPin, LOW);
+  delay(500);
+}</pre></div>
+</div>
+<h3 class="lesson-sec" id="practice" data-acc="practice">5 · Practice <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="callout build"><b>Your task</b>Write a table of six sensor types with quantity measured, one example device, and analog or digital output. Then write Arduino pseudocode that reads a light sensor every second and turns an LED on when it is dark, and state two differences between Arduino and Raspberry Pi with a use case for each.</div>
+</div>
+<h3 class="lesson-sec" id="check" data-acc="check">6 · Check <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Say your answer out loud first, then reveal. Mark “I knew it” for +5 XP each — or “Didn’t know it” to count it as a miss. Your score shows below.</p>
+<div class="quiz-q"><p class="qq">What is the difference between a sensor and an actuator?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="0">Didn't know it</button>
+<p class="quiz-answer">A sensor converts a physical quantity into an electrical signal for measurement. An actuator converts an electrical signal into physical action such as motion, light or switching.</p></div>
+<div class="quiz-q"><p class="qq">Why is Arduino preferred over Raspberry Pi for a battery sensor node?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="1">Didn't know it</button>
+<p class="quiz-answer">It runs one program on a microcontroller with very low power, instant boot and direct analog inputs, while the Pi runs a full Linux system consuming far more power.</p></div>
+<div class="quiz-q"><p class="qq">What does GPIO stand for and what can pins do?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="2">Didn't know it</button>
+<p class="quiz-answer">General Purpose Input Output: pins configurable by software as digital inputs to read signals or digital outputs to drive devices, within voltage and current limits.</p></div>
+<div class="quiz-q"><p class="qq">How does an ADC let a microcontroller read an analog sensor?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="3">Didn't know it</button>
+<p class="quiz-answer">It samples the continuous voltage and quantises it into a binary number, for example 0 to 1023 on a 10-bit converter, which the program can process.</p></div>
+<h4 class="bonus-head">Bonus round — flashcards (+5 XP each)</h4>
+<p class="muted-note">Define each term out loud before revealing. These count toward your score below.</p>
+<div class="quiz-q"><p class="qq">What is “Sensor”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f0">Didn't know it</button>
+<p class="quiz-answer">A device converting a physical quantity such as temperature or light into an electrical signal.</p></div>
+<div class="quiz-q"><p class="qq">What is “Actuator”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f1">Didn't know it</button>
+<p class="quiz-answer">A device converting an electrical signal into physical action such as motion, light, sound or switching.</p></div>
+<div class="quiz-q"><p class="qq">What is “GPIO”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f2">Didn't know it</button>
+<p class="quiz-answer">General Purpose Input Output pins configurable as digital inputs or outputs under software control.</p></div>
+<div class="quiz-q"><p class="qq">What is “ADC”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f3">Didn't know it</button>
+<p class="quiz-answer">Analog-to-Digital Converter: samples a continuous voltage and quantises it into a binary number.</p></div>
+<div class="quiz-q"><p class="qq">What is “PWM”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f4">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f4">Didn't know it</button>
+<p class="quiz-answer">Pulse Width Modulation: rapid digital switching whose duty cycle simulates an analog output level.</p></div>
+<div class="quiz-q"><p class="qq">What is “Microcontroller”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f5">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f5">Didn't know it</button>
+<p class="quiz-answer">A single chip with CPU, memory and I/O running one embedded program, as in Arduino boards.</p></div>
+<p class="quiz-score" id="quizScore"></p>
+<button class="qbtn quiz-retry" id="quizRetry" type="button" style="display:none">↻ Retry quiz</button></div>
+<h3 class="lesson-sec" id="interview" data-acc="interview">7 · Interview <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<div class="interview-q"><p class="iq">Design the sense-decide-act loop for an automatic irrigation system.</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">Soil moisture sensor senses dryness, the microcontroller decides against a threshold, and a relay actuator opens the water valve. Add a float sensor and timeout as safety so a faulty reading cannot flood the field.</p></div>
+<div class="interview-q"><p class="iq">Why can you not drive a DC motor directly from a GPIO pin?</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">GPIO pins supply only small current at logic voltage; a motor needs far more current and generates back-EMF. A driver transistor or H-bridge with its own supply is required.</p></div>
+</div>
+<h3 class="lesson-sec" id="notes" data-acc="notes">8 · Notes <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<textarea class="notes-area" id="lessonNotes" placeholder="Your own words: what did this lesson teach you? What will you try next?"></textarea>
+<p><span class="saved-note" id="notesSaved"></span></p></div>
+</div>
+<div class="reader-foot">
+<button class="mark-btn" id="completeBtn">Mark lesson complete (+20 XP)</button>
+<a class="nav-btn prev" href="s6-6.html">← Lesson S6.6</a>
+<a class="nav-btn next" href="s6-8.html">Lesson S6.8 →</a>
+</div>
+</article>
+</main>
+<footer><div class="wrap">Study lessons for Vikas Patil • Skillzify v2 stack verified against the codebase (Nov 2026) • 150 lessons • 14 modules • Starts Tue 1 Dec 2026 • 31-week plan to 30 Jun 2027 • Full-stack + DSA together — daily DSA block, Sunday LeetCode contest, mistake log with 3- and 7-day re-solves.</div></footer>
+<script src="../assets/js/data.js?v=5"></script>
+<script src="../assets/js/app.js?v=5"></script>
+</body>
+</html>

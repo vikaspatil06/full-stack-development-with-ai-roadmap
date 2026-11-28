@@ -1,7 +1,7 @@
 /* Verify the built site. Run: node verify.js [port]
    Checks: all pages exist + HTTP 200, every lesson page's red Watch button
-   carries exactly its resolved YouTube URL, prev/next chain covers all 127
-   in order with no dead links/dups, data.js has 127 lessons with
+   carries exactly its resolved YouTube URL, prev/next chain covers all 150
+   in order with no dead links/dups, data.js has 150 lessons with
    titles/subtopics, no stale counts, required element IDs present. */
 'use strict';
 const fs = require('fs');
@@ -22,6 +22,8 @@ const batchA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'new-lessons-b
 const batchB = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'new-lessons-batch-b.json'), 'utf8'));
 const batchC = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'new-lessons-batch-c.json'), 'utf8'));
 const ytBatchC = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'youtube-links-batch-c.json'), 'utf8'));
+const ytBatchD = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'youtube-links-batch-d.json'), 'utf8'));
+const ytBatchE = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'youtube-links-batch-e.json'), 'utf8'));
 const ytFixes = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'youtube-links-fixes.json'), 'utf8'));
 
 /* expected resolved URLs: re-derive from build inputs independently */
@@ -63,18 +65,27 @@ for (const L of batchA.lessons.concat(batchB.lessons)) {
     expected[L.id] = resolveShared(L.id, target);
   }
 }
-/* batch C videos + fixes overrides (applied last, mirroring build.js) */
+/* batch C/D/E videos + fixes overrides (applied last, mirroring build.js) */
 for (const v of ytBatchC) expected[v.id] = v.youtube_url;
+for (const v of ytBatchD) expected[v.id] = v.youtube_url;
+for (const v of ytBatchE) expected[v.id] = v.youtube_url;
 for (const f of ytFixes) { if (f.youtube_url) expected[f.id] = f.youtube_url; }
 
-const ORDER = ['B', 'D', 'M0', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9'];
+const ORDER = ['B', 'D', 'M0', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'S6', 'P'];
+function keyOf(id) {
+  if (id.indexOf('B.') === 0) return 'B';
+  if (id.indexOf('D.') === 0) return 'D';
+  if (id.indexOf('P.') === 0) return 'P';
+  if (id.indexOf('S6.') === 0) return 'S6';
+  return 'M' + id.split('.')[0];
+}
 const lessonIds = Object.keys(expected).sort(function (a, b) {
-  const ka = ORDER.indexOf(a.indexOf('B.') === 0 ? 'B' : a.indexOf('D.') === 0 ? 'D' : 'M' + a.split('.')[0]);
-  const kb = ORDER.indexOf(b.indexOf('B.') === 0 ? 'B' : b.indexOf('D.') === 0 ? 'D' : 'M' + b.split('.')[0]);
+  const ka = ORDER.indexOf(keyOf(a));
+  const kb = ORDER.indexOf(keyOf(b));
   if (ka !== kb) return ka - kb;
   return parseInt(a.split('.')[1], 10) - parseInt(b.split('.')[1], 10);
 });
-check(lessonIds.length === 127, 'expected URL map has 127 lessons (got ' + lessonIds.length + ')');
+check(lessonIds.length === 150, 'expected URL map has 150 lessons (got ' + lessonIds.length + ')');
 function fileFor(id) { return id.replace('.', '-').toLowerCase() + '.html'; }
 
 /* ---- file-level checks (no server needed) ---- */
@@ -96,7 +107,7 @@ for (const id of lessonIds) {
   if (m[1] === expected[id]) ytOk++;
   else ytBad.push(id + ': button=' + m[1] + ' expected=' + expected[id]);
 }
-check(ytOk === 127, 'red Watch button URL matches resolved URL for ' + ytOk + '/127' + (ytBad.length ? ' — ' + ytBad.slice(0, 5).join(' | ') : ''));
+check(ytOk === 150, 'red Watch button URL matches resolved URL for ' + ytOk + '/150' + (ytBad.length ? ' — ' + ytBad.slice(0, 5).join(' | ') : ''));
 
 /* prev/next chain */
 let chainOk = true, chainIssues = [];
@@ -114,17 +125,17 @@ for (let i = 0; i < lessonIds.length; i++) {
   if (!nextId && nextM) { chainOk = false; chainIssues.push(id + ' should have no next link'); }
   chainFiles.push(fileFor(id));
 }
-check(chainOk, 'prev/next chain covers all 127 in order, no dead links, no duplicates' + (chainIssues.length ? ' — ' + chainIssues.slice(0, 5).join(' | ') : ''));
-check(new Set(chainFiles).size === 127, '127 unique lesson files in chain');
+check(chainOk, 'prev/next chain covers all 150 in order, no dead links, no duplicates' + (chainIssues.length ? ' — ' + chainIssues.slice(0, 5).join(' | ') : ''));
+check(new Set(chainFiles).size === 150, '150 unique lesson files in chain');
 
 /* data.js validation */
 const sandbox = { window: {} };
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets', 'js', 'data.js'), 'utf8'), sandbox);
 const FSAI = sandbox.window.FSAI;
-check(FSAI && FSAI.total === 127, 'data.js total is 127');
-check(FSAI.lessons.length === 127, 'data.js has 127 lessons');
-check(FSAI.modules.length === 12, 'data.js has 12 modules');
+check(FSAI && FSAI.total === 150, 'data.js total is 150');
+check(FSAI.lessons.length === 150, 'data.js has 150 lessons');
+check(FSAI.modules.length === 14, 'data.js has 14 modules');
 let dataBad = [];
 for (const L of FSAI.lessons) {
   if (!L.title || !L.sub || !L.url || !L.yt || !L.yt.url) dataBad.push(L.id + ': missing fields');
@@ -135,17 +146,17 @@ for (const L of FSAI.lessons) {
 }
 check(dataBad.length === 0, 'data.js lessons all have title/sub/url/yt/subtopics(>=3)' + (dataBad.length ? ' — ' + dataBad.slice(0, 5).join(' | ') : ''));
 const dataOrder = FSAI.lessons.map(function (l) { return l.id; });
-check(JSON.stringify(dataOrder) === JSON.stringify(lessonIds), 'data.js lesson order matches B -> D -> M8 chain');
+check(JSON.stringify(dataOrder) === JSON.stringify(lessonIds), 'data.js lesson order matches B -> D -> M9 -> S6 -> P chain');
 
 /* stale counts */
-const stalePats = ['37 lessons', '47 lessons', '93 lessons', '105 lessons', '9 modules', '10 modules', '11 modules', '~20 weeks', '20 weeks', '25 weeks', '28 weeks', 'mid-Apr 2027', '20 May 2027', '9 Jun 2027'];
+const stalePats = ['37 lessons', '47 lessons', '93 lessons', '105 lessons', '127 lessons', '9 modules', '10 modules', '11 modules', '12 modules', '~20 weeks', '20 weeks', '25 weeks', '28 weeks', 'mid-Apr 2027', '20 May 2027', '9 Jun 2027', '27 Nov 2026', 'Hacktopia'];
 let staleHits = [];
 for (const f of files) {
   if (f === 'README.md') continue;
   const txt = fs.readFileSync(path.join(ROOT, f), 'utf8');
   for (const p of stalePats) if (txt.indexOf(p) !== -1) staleHits.push(f + ': "' + p + '"');
 }
-check(staleHits.length === 0, 'no stale counts (37/47/93/105 lessons, 9/10/11 modules, 20/25/28 weeks) in built pages' + (staleHits.length ? ' — ' + staleHits.join(' | ') : ''));
+check(staleHits.length === 0, 'no stale counts (37/47/93/105/127 lessons, 9/10/11/12 modules, 20/25/28 weeks, 27 Nov start, Hacktopia) in built pages' + (staleHits.length ? ' — ' + staleHits.join(' | ') : ''));
 
 /* required IDs per app.js */
 const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -153,8 +164,12 @@ for (const id of ['ringFg', 'ringPct', 'statLessons', 'statXp', 'statStreak', 's
   check(home.indexOf('id="' + id + '"') !== -1, 'home has #' + id);
 }
 check(home.indexOf('data-page="home"') !== -1, 'home body[data-page=home]');
-check((home.match(/data-module-progress/g) || []).length === 12, 'home has 12 module progress blocks');
+check((home.match(/data-module-progress/g) || []).length === 14, 'home has 14 module progress blocks');
 check(home.indexOf('data-filter="dsa"') !== -1, 'home has DSA filter');
+check(home.indexOf('data-filter="project"') !== -1 && home.indexOf('data-filter="sem6"') !== -1, 'home has Bio-Rad + Sem 6 filters');
+check(home.indexOf('150 lessons') !== -1 && home.indexOf('14 modules') !== -1, 'home shows 150 lessons / 14 modules');
+check(home.indexOf('1 Dec 2026') !== -1 && home.indexOf('4 Jan 2027') !== -1 && home.indexOf('30 Jun 2027') !== -1, 'home shows new plan dates (1 Dec 2026 start, Sem 6 4 Jan 2027, ends 30 Jun 2027)');
+check(home.indexOf('modules/p.html') !== -1 && home.indexOf('modules/s6.html') !== -1, 'home links to Bio-Rad + Sem 6 module pages');
 check(home.indexOf('id="modDropBtn"') !== -1, 'home has Modules dropdown button');
 let modOk = true;
 for (const k of ORDER) {
@@ -165,7 +180,7 @@ for (const k of ORDER) {
   if (t.indexOf('data-module="' + k + '"') === -1) { modOk = false; console.log('FAIL module ' + k + ' missing data-module'); }
   if ((t.match(/class="mastery-check"/g) || []).length !== 3) { modOk = false; console.log('FAIL module ' + k + ' mastery-check count != 3'); }
 }
-check(modOk, 'all 12 module pages have modProgFill/modProgText/startNextBtn/masteryCount/jumpSelect + 3 mastery checks');
+check(modOk, 'all 14 module pages have modProgFill/modProgText/startNextBtn/masteryCount/jumpSelect + 3 mastery checks');
 let lesOk = true, lesIssues = [];
 for (const id of lessonIds) {
   const t = fs.readFileSync(path.join(ROOT, 'lessons', fileFor(id)), 'utf8');
@@ -183,7 +198,7 @@ for (const id of lessonIds) {
   if (id.indexOf('D.') === 0 && t.indexOf('dsa-practice') === -1) { lesOk = false; lesIssues.push(id + ' missing DSA practice box'); }
   if (id.indexOf('D.') === 0 && t.indexOf('class="challenge"') === -1) { lesOk = false; lesIssues.push(id + ' missing coding challenge block'); }
 }
-check(lesOk, 'all 127 lesson pages have required IDs + quiz (knew+missed, 2+) + 2 interview + flashcards + review star + 8 accordions + DSA challenges' + (lesIssues.length ? ' — ' + lesIssues.slice(0, 5).join(' | ') : ''));
+check(lesOk, 'all 150 lesson pages have required IDs + quiz (knew+missed, 2+) + 2 interview + flashcards + review star + 8 accordions + DSA challenges' + (lesIssues.length ? ' — ' + lesIssues.slice(0, 5).join(' | ') : ''));
 
 /* original content preservation: every original goal/task/check text appears in its new page */
 let presOk = true, presIssues = [];
@@ -258,12 +273,12 @@ for (const rule of ['.xp-badge{', '.nav-toggle{display:none', '.nav-drop-menu{di
 check(cssOk, 'style.css parses: balanced comments/braces, navbar/XP/dropdown/filter rules present' + (cssIssues.length ? ' — ' + cssIssues.join(' | ') : ''));
 const appTxt = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
 let navOk = true, navIssues = [];
-const samplePages = ['index.html', 'modules/d.html', 'lessons/d-1.html', 'lessons/8-4.html'];
+const samplePages = ['index.html', 'modules/d.html', 'modules/p.html', 'modules/s6.html', 'lessons/d-1.html', 'lessons/p-1.html', 'lessons/s6-1.html', 'lessons/8-4.html'];
 for (const f of samplePages) {
   const t = fs.readFileSync(path.join(ROOT, f), 'utf8');
-  if (t.indexOf('assets/css/style.css?v=4') === -1 && t.indexOf('../assets/css/style.css?v=4') === -1) { navOk = false; navIssues.push(f + ' missing ?v=4 on style.css'); }
-  if (t.indexOf('assets/js/data.js?v=4') === -1 && t.indexOf('../assets/js/data.js?v=4') === -1) { navOk = false; navIssues.push(f + ' missing ?v=4 on data.js'); }
-  if (t.indexOf('assets/js/app.js?v=4') === -1 && t.indexOf('../assets/js/app.js?v=4') === -1) { navOk = false; navIssues.push(f + ' missing ?v=4 on app.js'); }
+  if (t.indexOf('assets/css/style.css?v=5') === -1 && t.indexOf('../assets/css/style.css?v=5') === -1) { navOk = false; navIssues.push(f + ' missing ?v=5 on style.css'); }
+  if (t.indexOf('assets/js/data.js?v=5') === -1 && t.indexOf('../assets/js/data.js?v=5') === -1) { navOk = false; navIssues.push(f + ' missing ?v=5 on data.js'); }
+  if (t.indexOf('assets/js/app.js?v=5') === -1 && t.indexOf('../assets/js/app.js?v=5') === -1) { navOk = false; navIssues.push(f + ' missing ?v=5 on app.js'); }
   if (t.indexOf('>How to study</a>') !== -1 || t.indexOf('>Schedule</a>') !== -1 || t.indexOf('>Mastery check</a>') !== -1) { navOk = false; navIssues.push(f + ' still has a removed nav link'); }
   if (t.indexOf('aria-expanded="false">Show lessons') === -1 && f === 'index.html') { navOk = false; navIssues.push('index module cards not collapsed by default'); }
 }
@@ -272,7 +287,7 @@ if (cssTxt.indexOf('max-width:1100px') === -1) { navOk = false; navIssues.push('
 if (cssTxt.indexOf('.nav{flex-wrap:nowrap}') === -1 || cssTxt.indexOf('.brand{white-space:nowrap') === -1) { navOk = false; navIssues.push('style.css missing no-wrap navbar hardening'); }
 if (appTxt.indexOf('isModCollapsed(mod, true)') === -1) { navOk = false; navIssues.push('app.js module cards do not default collapsed'); }
 if (appTxt.indexOf('innerWidth > 1100') === -1) { navOk = false; navIssues.push('app.js resize handler still uses 860'); }
-check(navOk, 'navbar fix: ?v=4 on all assets, slim nav, 1100px breakpoint, cards collapsed by default' + (navIssues.length ? ' — ' + navIssues.join(' | ') : ''));
+check(navOk, 'navbar fix: ?v=5 on all assets, slim nav, 1100px breakpoint, cards collapsed by default' + (navIssues.length ? ' — ' + navIssues.join(' | ') : ''));
 
 /* ---- Nov 2026 round: theme, highlighter, practice, daily, challenges ---- */
 let featOk = true, featIssues = [];
@@ -317,7 +332,7 @@ server.listen(PORT, function () {
       res.resume();
       res.on('end', function () {
         if (++done === urls.length) {
-          check(bad.length === 0, 'HTTP 200 for ' + urls.length + ' URLs (index + practice + 12 modules + 127 lessons + 3 assets)' + (bad.length ? ' — ' + bad.join(', ') : ''));
+          check(bad.length === 0, 'HTTP 200 for ' + urls.length + ' URLs (index + practice + 14 modules + 150 lessons + 3 assets)' + (bad.length ? ' — ' + bad.join(', ') : ''));
           server.close();
           console.log(failures === 0 ? '\nALL CHECKS PASSED' : '\n' + failures + ' CHECK(S) FAILED');
           process.exit(failures === 0 ? 0 : 1);

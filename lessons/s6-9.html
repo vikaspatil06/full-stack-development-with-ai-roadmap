@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark light"/>
+<link rel="icon" href="data:,"/>
+<script>try{if(localStorage.getItem("fsai_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+<title>Lesson S6.9 — IoT Data &amp; Cloud Platforms — Full Stack + AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=5"/>
+</head>
+<body data-page="lesson" data-lesson="S6.9">
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="../index.html"><span class="brand-dot">&lt;/&gt;</span><span class="brand-text">Full Stack + AI — Study Lessons</span><span class="brand-text-short">Full Stack + AI</span></a>
+<nav class="nav" id="siteNav" aria-label="Site sections">
+<a href="../index.html#dashboard">Dashboard</a><a href="../index.html#lessons">Lessons</a><a href="../practice.html">Practice</a><div class="nav-drop"><button class="nav-drop-btn" id="modDropBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="modDropMenu">Modules ▾</button><div class="nav-drop-menu" id="modDropMenu" role="menu"><a href="../modules/b.html" role="menuitem">Basics — Start From Zero</a><a href="../modules/d.html" role="menuitem">DSA — Data Structures &amp; Algorithms</a><a href="../modules/m0.html" role="menuitem">M0 — Foundations</a><a href="../modules/m1.html" role="menuitem">M1 — JavaScript Deep</a><a href="../modules/m2.html" role="menuitem">M2 — Python Fluency</a><a href="../modules/m3.html" role="menuitem">M3 — Node &amp; Express</a><a href="../modules/m4.html" role="menuitem">M4 — Firebase + SQL</a><a href="../modules/m5.html" role="menuitem">M5 — AI Engineering ★</a><a href="../modules/m6.html" role="menuitem">M6 — Editor &amp; Runtime</a><a href="../modules/m7.html" role="menuitem">M7 — Android</a><a href="../modules/m8.html" role="menuitem">M8 — DevOps &amp; Shipping</a><a href="../modules/m9.html" role="menuitem">M9 — Industry Add-Ons</a><a href="../modules/s6.html" role="menuitem">Sem 6 — College Pre-Study</a><a href="../modules/p.html" role="menuitem">Bio-Rad Project — Patent Landscape</a></div></div>
+</nav><div class="topbar-right"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle light / dark theme">☀️</button><button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button><span class="xp-badge" data-xp-badge title="Total XP — +20 per completed lesson, +5 per self-check you mark “I knew it”">⚡ 0 XP</span></div></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html">Home</a> &nbsp;›&nbsp; <a href="../modules/s6.html">Sem 6 — College Pre-Study</a> &nbsp;›&nbsp; Lesson S6.9</p>
+<article class="reader lesson-page">
+<div class="reader-top"><span class="reader-crumb">Lesson S6.9 • Sem 6 — College Pre-Study • 40 min</span><button class="review-star" id="reviewStar" type="button" aria-pressed="false">☆ Mark for review</button></div>
+<div class="reader-body">
+<h2>IoT Data &amp; Cloud Platforms</h2>
+<p class="goal">Edge, fog and cloud working together</p>
+<h3 class="lesson-sec" id="watch" data-acc="watch">1 · Watch <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="watch-box">
+<a class="yt-btn" href="https://www.youtube.com/watch?v=QrkT91wz8Vo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch on YouTube</a>
+<p class="watch-meta"><b>Edge Computing vs Cloud: Why You’re Probably Using the Wrong One!</b><span>projectcubicle</span></p>
+</div></div>
+<h3 class="lesson-sec" id="read" data-acc="read">2 · Read <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<ol class="sub-index">
+<li><a href="#sub-1">1. Edge, fog and cloud computing</a></li>
+<li><a href="#sub-2">2. Cloud IoT platforms: AWS IoT Core and ThingSpeak</a></li>
+<li><a href="#sub-3">3. Data pipelines from sensor to dashboard</a></li>
+<li><a href="#sub-4">4. When to process where</a></li>
+</ol>
+<div class="callout why"><b>Goal — by the end of this lesson</b>By the end you can distinguish edge, fog and cloud computing, describe AWS IoT Core and ThingSpeak, and sketch a sensor-to-dashboard data pipeline.</div>
+<h4 id="sub-1">1. Edge, fog and cloud computing</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=QrkT91wz8Vo" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p><code>Cloud computing</code> processes and stores data in remote data centres: vast scale and analytics, but every reading crosses the network, adding latency and bandwidth cost. <code>Edge computing</code> processes data on or beside the device itself — a microcontroller filtering readings, or a camera detecting motion locally — giving instant response and sending only useful results onward.</p><p><code>Fog computing</code> sits between: local gateways or servers near the devices aggregate, filter and act for a whole site, then forward summaries to the cloud. The three form a continuum, not rivals. Exam rule: latency-critical and bandwidth-heavy work moves toward the edge; heavy analytics and long-term storage stay in the cloud.</p><h4 id="sub-2">2. Cloud IoT platforms: AWS IoT Core and ThingSpeak</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=QrkT91wz8Vo" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p><code>AWS IoT Core</code> is a managed cloud platform where devices connect securely, usually over MQTT with certificates, and publish to topics. A <code>thing registry</code> tracks devices, <code>device shadows</code> store desired and reported state so apps can interact with offline devices, and a <code>rules engine</code> routes messages to storage, analytics and other AWS services.</p><p><code>ThingSpeak</code> is a simpler platform popular in education: devices post readings to channels with fields using a write API key over HTTP or MQTT, and the platform stores, visualises and analyses the data with built-in charts and MATLAB analytics. Contrast: AWS IoT Core is enterprise-scale with full device management; ThingSpeak is quick to start for prototypes and coursework.</p><h4 id="sub-3">3. Data pipelines from sensor to dashboard</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=QrkT91wz8Vo" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>A typical <code>data pipeline</code> has five stages. <code>Ingestion</code> receives device messages at a broker or endpoint. <code>Validation and cleaning</code> rejects impossible values and fills gaps. <code>Storage</code> keeps raw data in a time-series or object store. <code>Processing</code> computes aggregates, detects anomalies and triggers alerts. <code>Visualisation</code> presents dashboards and reports to users.</p><p>Design concerns at each stage: buffering so bursts do not lose data, time synchronisation so readings order correctly, and retention policies so storage cost stays bounded. <code>Stream processing</code> handles data as it arrives for alerts; <code>batch processing</code> handles historical data for reports. Most real systems use both on the same stored data.</p><h4 id="sub-4">4. When to process where</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=QrkT91wz8Vo" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>Decide placement by four questions. How fast must the response be? Safety shutoffs belong at the edge. How much data is generated? Video belongs at edge or fog with only events uploaded. How heavy is the analysis? Model training belongs in the cloud. What happens if the internet link fails? Sites needing autonomy need fog-level control.</p><p>A smart factory example ties it together: vibration sensors stream to a fog gateway that detects anomalies in milliseconds and stops a machine locally, while hourly summaries go to the cloud for predictive maintenance models across all factories. This split — act locally, learn globally — is the sentence to remember for exams and interviews.</p><p class="code-ref">▸ Code example — see the <a href="#code">Code section</a> below.</p>
+</div>
+<h3 class="lesson-sec" id="flashcards-sec" data-acc="flashcards">3 · Flashcards <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Tap a card to flip it. Shuffle when you want a fresh order — say the answer before you flip.</p><div id="flashcards"></div></div>
+<h3 class="lesson-sec" id="code" data-acc="code">4 · Code <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<p class="muted-note">▶ Run works for JavaScript snippets below — it runs in a sandboxed worker with a 2-second timeout. Python, HTML and CSS snippets are read-only here.</p>
+<div class="code-block"><button class="copy-btn" data-copy>Copy</button><pre>import requests
+
+API_KEY = "YOUR_WRITE_KEY"
+URL = "https://api.thingspeak.com/update"
+
+def post_reading(temp_c, humidity):
+    payload = {"api_key": API_KEY, "field1": temp_c, "field2": humidity}
+    # Sketch only: no live call is made in this lesson
+    response = requests.post(URL, data=payload, timeout=10)
+    return response.status_code
+
+# Example usage
+# print(post_reading(28.5, 61))  # expects HTTP 200</pre></div>
+</div>
+<h3 class="lesson-sec" id="practice" data-acc="practice">5 · Practice <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="callout build"><b>Your task</b>Draw a five-stage data pipeline from a temperature sensor to a phone dashboard, labelling ingestion, cleaning, storage, processing and visualisation with one tool or action per stage. Then write a table comparing edge, fog and cloud on latency, bandwidth use, compute power and one example each.</div>
+</div>
+<h3 class="lesson-sec" id="check" data-acc="check">6 · Check <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Say your answer out loud first, then reveal. Mark “I knew it” for +5 XP each — or “Didn’t know it” to count it as a miss. Your score shows below.</p>
+<div class="quiz-q"><p class="qq">How do edge, fog and cloud differ by location of processing?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="0">Didn't know it</button>
+<p class="quiz-answer">Edge processes on or beside the device, fog processes on local gateways near a site, and cloud processes in remote data centres.</p></div>
+<div class="quiz-q"><p class="qq">What is a device shadow in AWS IoT Core?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="1">Didn't know it</button>
+<p class="quiz-answer">A stored document of desired and reported device state that lets applications read and set state even while the device is offline; it syncs on reconnect.</p></div>
+<div class="quiz-q"><p class="qq">Why clean and validate sensor data in the pipeline?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="2">Didn't know it</button>
+<p class="quiz-answer">Sensors produce impossible values, gaps and duplicates; cleaning prevents false alerts and bad analytics downstream.</p></div>
+<div class="quiz-q"><p class="qq">What decides whether processing belongs at the edge or in the cloud?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="3">Didn't know it</button>
+<p class="quiz-answer">Latency needs, data volume, compute weight and behaviour during link failure: fast, local and autonomous work at the edge; heavy analytics and storage in the cloud.</p></div>
+<h4 class="bonus-head">Bonus round — flashcards (+5 XP each)</h4>
+<p class="muted-note">Define each term out loud before revealing. These count toward your score below.</p>
+<div class="quiz-q"><p class="qq">What is “Edge computing”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f0">Didn't know it</button>
+<p class="quiz-answer">Processing data on or beside the device for instant response and reduced network traffic.</p></div>
+<div class="quiz-q"><p class="qq">What is “Fog computing”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f1">Didn't know it</button>
+<p class="quiz-answer">Processing on local gateways between edge devices and the cloud, aggregating for a site.</p></div>
+<div class="quiz-q"><p class="qq">What is “AWS IoT Core”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f2">Didn't know it</button>
+<p class="quiz-answer">A managed cloud IoT platform with secure MQTT connectivity, thing registry, device shadows and rules engine.</p></div>
+<div class="quiz-q"><p class="qq">What is “ThingSpeak”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f3">Didn't know it</button>
+<p class="quiz-answer">A simple IoT platform where devices post readings to channels for storage, charts and analysis.</p></div>
+<div class="quiz-q"><p class="qq">What is “Data pipeline”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f4">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f4">Didn't know it</button>
+<p class="quiz-answer">The staged flow of ingestion, cleaning, storage, processing and visualisation for sensor data.</p></div>
+<div class="quiz-q"><p class="qq">What is “Stream processing”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f5">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f5">Didn't know it</button>
+<p class="quiz-answer">Processing data continuously as it arrives, used for real-time alerts and dashboards.</p></div>
+<p class="quiz-score" id="quizScore"></p>
+<button class="qbtn quiz-retry" id="quizRetry" type="button" style="display:none">↻ Retry quiz</button></div>
+<h3 class="lesson-sec" id="interview" data-acc="interview">7 · Interview <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<div class="interview-q"><p class="iq">Explain act locally, learn globally with an example.</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">A factory gateway stops a vibrating machine within milliseconds locally, while summaries go to the cloud where models learn failure patterns across all factories and improve thresholds sent back down.</p></div>
+<div class="interview-q"><p class="iq">Why not send all raw sensor data straight to the cloud?</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">Bandwidth cost, latency and link dependence: high-rate data overwhelms uplinks and cloud processing cannot meet millisecond deadlines. Edge filtering sends only events and summaries.</p></div>
+</div>
+<h3 class="lesson-sec" id="notes" data-acc="notes">8 · Notes <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<textarea class="notes-area" id="lessonNotes" placeholder="Your own words: what did this lesson teach you? What will you try next?"></textarea>
+<p><span class="saved-note" id="notesSaved"></span></p></div>
+</div>
+<div class="reader-foot">
+<button class="mark-btn" id="completeBtn">Mark lesson complete (+20 XP)</button>
+<a class="nav-btn prev" href="s6-8.html">← Lesson S6.8</a>
+<a class="nav-btn next" href="s6-10.html">Lesson S6.10 →</a>
+</div>
+</article>
+</main>
+<footer><div class="wrap">Study lessons for Vikas Patil • Skillzify v2 stack verified against the codebase (Nov 2026) • 150 lessons • 14 modules • Starts Tue 1 Dec 2026 • 31-week plan to 30 Jun 2027 • Full-stack + DSA together — daily DSA block, Sunday LeetCode contest, mistake log with 3- and 7-day re-solves.</div></footer>
+<script src="../assets/js/data.js?v=5"></script>
+<script src="../assets/js/app.js?v=5"></script>
+</body>
+</html>

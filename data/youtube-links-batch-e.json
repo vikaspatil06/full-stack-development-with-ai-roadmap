@@ -1,0 +1,92 @@
+[
+ {
+  "channel": "SysSketch",
+  "id": "S6.1",
+  "video_title": "The CAP Theorem Explained: The Choice Every Distributed Database Makes",
+  "youtube_url": "https://www.youtube.com/watch?v=V81b1fo-Cmg"
+ },
+ {
+  "channel": "The Modern SDE",
+  "id": "S6.2",
+  "video_title": "Lamport Timestamps and Logical Clocks Explained | DDIA Explained L84",
+  "youtube_url": "https://www.youtube.com/watch?v=6REzFWBA6YQ"
+ },
+ {
+  "channel": "Uplatz",
+  "id": "S6.3",
+  "video_title": "SD 6 | Consistency Models: Strong vs Eventual | System Design Course | Uplatz",
+  "youtube_url": "https://www.youtube.com/watch?v=2qkVSJ9QbQA"
+ },
+ {
+  "channel": "SysSketch",
+  "id": "S6.4",
+  "video_title": "Raft Consensus Explained: How Machines Agree Without a Boss",
+  "youtube_url": "https://www.youtube.com/watch?v=53IMeWh-p0U"
+ },
+ {
+  "channel": "edureka!",
+  "id": "S6.5",
+  "video_title": "Introduction to Advanced MapReduce | Advanced MapReduce Programming Tutorial | Edureka",
+  "youtube_url": "https://www.youtube.com/watch?v=hJaH_vtZlIc"
+ },
+ {
+  "channel": "Simplilearn",
+  "id": "S6.6",
+  "video_title": "IoT Architecture | Internet Of Things Architecture For Beginners | IoT Tutorial | Simplilearn",
+  "youtube_url": "https://www.youtube.com/watch?v=KeaeuUcw02Q"
+ },
+ {
+  "channel": "freeCodeCamp.org",
+  "id": "S6.7",
+  "video_title": "Arduino Course for Everybody",
+  "youtube_url": "https://www.youtube.com/watch?v=DPqiIzK97K0"
+ },
+ {
+  "channel": "Technifyi",
+  "id": "S6.8",
+  "video_title": "8 IoT Communication Protocols Explained | MQTT, HTTP, CoAP, OPC UA & More",
+  "youtube_url": "https://www.youtube.com/watch?v=-zgEaB1QA6Y"
+ },
+ {
+  "channel": "projectcubicle",
+  "id": "S6.9",
+  "video_title": "Edge Computing vs Cloud: Why You’re Probably Using the Wrong One!",
+  "youtube_url": "https://www.youtube.com/watch?v=QrkT91wz8Vo"
+ },
+ {
+  "channel": "Simplilearn",
+  "id": "S6.10",
+  "video_title": "What Is IoT | What Is IoT Technology And How It Works | Internet Of Things Explained | Simplilearn",
+  "youtube_url": "https://www.youtube.com/watch?v=7DZR5UaAM0E"
+ },
+ {
+  "channel": "Simplilearn",
+  "id": "S6.11",
+  "video_title": "What Are AI Agents? | Types Of AI Agents | AI Agents Explained | AI Agents Tutorial | Simplilearn",
+  "youtube_url": "https://www.youtube.com/watch?v=sGa0PHP6b6Y"
+ },
+ {
+  "channel": "BILAL OFFICIAL",
+  "id": "S6.12",
+  "video_title": "Lec-3 :Why Informed Search is Better? | Uninformed vs Informed Searching | Artificial Intelligence",
+  "youtube_url": "https://www.youtube.com/watch?v=04sDgstdQUg"
+ },
+ {
+  "channel": "Tripathi Technical Gyan",
+  "id": "S6.13",
+  "video_title": "B.Tech CSE 7th Semester AI Unit 3 | Knowledge Representation & Reasoning | AKTU 2026 #hilight",
+  "youtube_url": "https://www.youtube.com/watch?v=4LBJMEOpHAo"
+ },
+ {
+  "channel": "First Principles AI",
+  "id": "S6.14",
+  "video_title": "7. Bayes Nets Explained: Compressing Probabilities | Machine Learning",
+  "youtube_url": "https://www.youtube.com/watch?v=Ioxvc_Iqr9E"
+ },
+ {
+  "channel": "Vizuara",
+  "id": "S6.15",
+  "video_title": "Machine Learning Algorithms Overview - What all exist out there?",
+  "youtube_url": "https://www.youtube.com/watch?v=G7IS82tTj0c"
+ }
+]

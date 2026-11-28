@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark light"/>
+<link rel="icon" href="data:,"/>
+<script>try{if(localStorage.getItem("fsai_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+<title>Lesson P.2 — Patent Data Sources &amp; APIs — Full Stack + AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=5"/>
+</head>
+<body data-page="lesson" data-lesson="P.2">
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="../index.html"><span class="brand-dot">&lt;/&gt;</span><span class="brand-text">Full Stack + AI — Study Lessons</span><span class="brand-text-short">Full Stack + AI</span></a>
+<nav class="nav" id="siteNav" aria-label="Site sections">
+<a href="../index.html#dashboard">Dashboard</a><a href="../index.html#lessons">Lessons</a><a href="../practice.html">Practice</a><div class="nav-drop"><button class="nav-drop-btn" id="modDropBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="modDropMenu">Modules ▾</button><div class="nav-drop-menu" id="modDropMenu" role="menu"><a href="../modules/b.html" role="menuitem">Basics — Start From Zero</a><a href="../modules/d.html" role="menuitem">DSA — Data Structures &amp; Algorithms</a><a href="../modules/m0.html" role="menuitem">M0 — Foundations</a><a href="../modules/m1.html" role="menuitem">M1 — JavaScript Deep</a><a href="../modules/m2.html" role="menuitem">M2 — Python Fluency</a><a href="../modules/m3.html" role="menuitem">M3 — Node &amp; Express</a><a href="../modules/m4.html" role="menuitem">M4 — Firebase + SQL</a><a href="../modules/m5.html" role="menuitem">M5 — AI Engineering ★</a><a href="../modules/m6.html" role="menuitem">M6 — Editor &amp; Runtime</a><a href="../modules/m7.html" role="menuitem">M7 — Android</a><a href="../modules/m8.html" role="menuitem">M8 — DevOps &amp; Shipping</a><a href="../modules/m9.html" role="menuitem">M9 — Industry Add-Ons</a><a href="../modules/s6.html" role="menuitem">Sem 6 — College Pre-Study</a><a href="../modules/p.html" role="menuitem">Bio-Rad Project — Patent Landscape</a></div></div>
+</nav><div class="topbar-right"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle light / dark theme">☀️</button><button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button><span class="xp-badge" data-xp-badge title="Total XP — +20 per completed lesson, +5 per self-check you mark “I knew it”">⚡ 0 XP</span></div></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html">Home</a> &nbsp;›&nbsp; <a href="../modules/p.html">Bio-Rad Project — Patent Landscape</a> &nbsp;›&nbsp; Lesson P.2</p>
+<article class="reader lesson-page">
+<div class="reader-top"><span class="reader-crumb">Lesson P.2 • Bio-Rad Project — Patent Landscape • 40 min</span><button class="review-star" id="reviewStar" type="button" aria-pressed="false">☆ Mark for review</button></div>
+<div class="reader-body">
+<h2>Patent Data Sources &amp; APIs</h2>
+<p class="goal">Pick the right source for each job</p>
+<h3 class="lesson-sec" id="watch" data-acc="watch">1 · Watch <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="watch-box">
+<a class="yt-btn" href="https://www.youtube.com/watch?v=UnjsKwGW9QI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch on YouTube</a>
+<p class="watch-meta"><b>How to Do a Patent Search? (Before You File Anything)</b><span>J.D. Houvener / Bold Patents Law Firm</span></p>
+</div></div>
+<h3 class="lesson-sec" id="read" data-acc="read">2 · Read <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<ol class="sub-index">
+<li><a href="#sub-1">1. What you need from a source</a></li>
+<li><a href="#sub-2">2. The five sources at a glance</a></li>
+<li><a href="#sub-3">3. Rate limits, keys and bulk options</a></li>
+<li><a href="#sub-4">4. Choosing and documenting your sources</a></li>
+</ol>
+<div class="callout why"><b>Goal — by the end of this lesson</b>By the end you can compare Google Patents, Lens.org, USPTO PatentsView, EPO OPS and WIPO Patentscope, state what each gives you, and choose sources that fit the Bio-Rad tool's fields, terms and rate limits.</div>
+<h4 id="sub-1">1. What you need from a source</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=UnjsKwGW9QI" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>Your tool needs, for every patent: title, abstract, assignees, inventors, filing and publication dates, CPC or IPC codes, and a family identifier. No single free source gives all of that perfectly, so the real skill is matching sources to jobs — one for discovery, one for clean bulk fields, one for family data. Write the field list down first; every source decision after that is just checking boxes against it.</p><p>Access terms matter as much as fields. Some sources offer a proper API with a key and documented limits, some offer bulk downloads, and some are search websites whose terms do not permit automated scraping. For a mentored Bio-Rad project, staying inside each source's terms is not optional — it is part of the deliverable, and your decision log should record which source supplied which field and under what terms.</p><h4 id="sub-2">2. The five sources at a glance</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=UnjsKwGW9QI" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p><code>Google Patents</code> is the friendliest search interface and great for sanity-checking counts by eye, but it has no official public API for bulk collection. <code>Lens.org</code> offers a scholarly and patent search with an API for registered users and strong family and assignee data. <code>USPTO PatentsView</code> is the US office's own API: clean, well-documented, US-focused, and generous for research use.</p><p><code>EPO OPS</code> (Open Patent Services) is the European office's API, covering worldwide bibliographic data and families, with a free tier that requires registration and enforces quotas. <code>WIPO Patentscope</code> covers international PCT filings and many national collections, useful for spotting filings that have not yet entered national phases. A sensible MVP pairing is PatentsView or EPO OPS for structured collection, with Google Patents used only for manual verification.</p><h4 id="sub-3">3. Rate limits, keys and bulk options</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=UnjsKwGW9QI" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>APIs protect themselves with <code>rate limits</code>: a maximum number of requests per minute, hour or week, often tied to your API key. Exceeding them returns errors (commonly HTTP 429) and can get a key throttled or suspended. PatentsView and EPO OPS both document their quotas, so design collection around them — page politely, cache everything, and never re-fetch what you already saved.</p><p>Where an API is too slow for a large area, look for <code>bulk data</code>: downloadable datasets the office publishes for exactly this purpose. Bulk files avoid per-request limits but need more local storage and parsing work. For one technology area like insulin pumps, a paginated API collection is usually enough; bulk becomes attractive only when the area grows to tens of thousands of families.</p><h4 id="sub-4">4. Choosing and documenting your sources</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=UnjsKwGW9QI" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>Score each candidate source on four things: field coverage against your list, family data quality, access terms you can comply with, and limits your collection plan can respect. The winner for structured fields is rarely the winner for discovery, so a two-source design is normal — collect from one, verify counts in another, and record the choice.</p><p>For the Bio-Rad tool, document the decision in the README and decision log: source names, access dates, query strategy (keywords plus CPC), and known gaps such as US-only coverage. Mentors and the Bio-Rad Tech Team will ask where the data came from before they ask what it shows, and a clear answer is what makes the landscape trustworthy.</p><p class="code-ref">▸ Code example — see the <a href="#code">Code section</a> below.</p>
+</div>
+<h3 class="lesson-sec" id="flashcards-sec" data-acc="flashcards">3 · Flashcards <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Tap a card to flip it. Shuffle when you want a fresh order — say the answer before you flip.</p><div id="flashcards"></div></div>
+<h3 class="lesson-sec" id="code" data-acc="code">4 · Code <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<p class="muted-note">▶ Run works for JavaScript snippets below — it runs in a sandboxed worker with a 2-second timeout. Python, HTML and CSS snippets are read-only here.</p>
+<div class="code-block"><button class="copy-btn" data-copy>Copy</button><pre>sources = [
+    {"name": "USPTO PatentsView", "api": True, "family": True,
+     "coverage": "US", "fields": ["title", "abstract", "assignee", "dates", "cpc"]},
+    {"name": "EPO OPS", "api": True, "family": True,
+     "coverage": "Worldwide", "fields": ["title", "abstract", "assignee", "dates", "cpc"]},
+    {"name": "Google Patents", "api": False, "family": True,
+     "coverage": "Worldwide", "fields": ["title", "abstract", "assignee", "dates", "cpc"]},
+    {"name": "Lens.org", "api": True, "family": True,
+     "coverage": "Worldwide", "fields": ["title", "abstract", "assignee", "dates"]},
+    {"name": "WIPO Patentscope", "api": False, "family": True,
+     "coverage": "PCT + national", "fields": ["title", "abstract", "dates"]},
+]
+
+WANTED = ["title", "abstract", "assignee", "dates", "cpc"]
+
+def pick_sources(min_fields=4):
+    chosen = []
+    for s in sources:
+        have = len([f for f in WANTED if f in s["fields"]])
+        if s["api"] and have &gt;= min_fields:
+            chosen.append(s["name"])
+    return chosen
+
+print("Collect from:", pick_sources())
+print("Verify counts manually in Google Patents.")</pre></div>
+</div>
+<h3 class="lesson-sec" id="practice" data-acc="practice">5 · Practice <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="callout build"><b>Your task</b>Make a comparison table for the five sources in this lesson: API or website only, coverage, family data yes or no, and which of the wanted fields each provides. Then pick one primary collection source and one verification source for the insulin pump area, and write two sentences justifying each pick, including how you will respect its rate limits.</div>
+</div>
+<h3 class="lesson-sec" id="check" data-acc="check">6 · Check <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Say your answer out loud first, then reveal. Mark “I knew it” for +5 XP each — or “Didn’t know it” to count it as a miss. Your score shows below.</p>
+<div class="quiz-q"><p class="qq">Why is Google Patents a verification tool rather than the main collection source?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="0">Didn't know it</button>
+<p class="quiz-answer">It has no official public API for bulk collection and its terms do not support automated scraping, but its search interface is excellent for manually checking that your collected counts look right.</p></div>
+<div class="quiz-q"><p class="qq">What does an HTTP 429 response usually mean?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="1">Didn't know it</button>
+<p class="quiz-answer">Too many requests: you have hit the source's rate limit. The correct response is to slow down, back off, and cache results instead of retrying immediately.</p></div>
+<div class="quiz-q"><p class="qq">Why does family data quality decide between sources?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="2">Didn't know it</button>
+<p class="quiz-answer">Without a reliable family identifier you cannot deduplicate one invention filed in many countries, so every count, ranking and trend downstream is inflated.</p></div>
+<div class="quiz-q"><p class="qq">When do bulk downloads beat a paginated API?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="3">Didn't know it</button>
+<p class="quiz-answer">When the technology area is so large that per-request limits make collection impractical. Bulk files remove the request ceiling at the cost of more local storage and parsing.</p></div>
+<h4 class="bonus-head">Bonus round — flashcards (+5 XP each)</h4>
+<p class="muted-note">Define each term out loud before revealing. These count toward your score below.</p>
+<div class="quiz-q"><p class="qq">What is “PatentsView”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f0">Didn't know it</button>
+<p class="quiz-answer">The USPTO's API for clean US patent data with documented endpoints and research-friendly limits.</p></div>
+<div class="quiz-q"><p class="qq">What is “EPO OPS”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f1">Didn't know it</button>
+<p class="quiz-answer">The European Patent Office's Open Patent Services API, covering worldwide bibliographic and family data under a registered quota.</p></div>
+<div class="quiz-q"><p class="qq">What is “Rate limit”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f2">Didn't know it</button>
+<p class="quiz-answer">A cap on requests per time window tied to your API key; exceeding it returns errors such as HTTP 429.</p></div>
+<div class="quiz-q"><p class="qq">What is “Bulk data”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f3">Didn't know it</button>
+<p class="quiz-answer">Downloadable patent datasets published by an office, avoiding per-request limits for large collections.</p></div>
+<div class="quiz-q"><p class="qq">What is “Field coverage”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f4">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f4">Didn't know it</button>
+<p class="quiz-answer">Which of your required fields a source actually provides — the first check when choosing a source.</p></div>
+<div class="quiz-q"><p class="qq">What is “Decision log”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f5">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f5">Didn't know it</button>
+<p class="quiz-answer">A running record of source, query and scope choices and why they were made, so mentors can audit the method.</p></div>
+<p class="quiz-score" id="quizScore"></p>
+<button class="qbtn quiz-retry" id="quizRetry" type="button" style="display:none">↻ Retry quiz</button></div>
+<h3 class="lesson-sec" id="interview" data-acc="interview">7 · Interview <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<div class="interview-q"><p class="iq">How did you choose your patent data sources?</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">I listed the fields the tool needs first, then scored each source on field coverage, family data, access terms and rate limits. I collect from a documented API source and verify counts manually in a second source, and the choice is recorded in the decision log.</p></div>
+<div class="interview-q"><p class="iq">What is the risk of scraping a patent website without checking terms?</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">It can violate the source's terms, get your access blocked mid-project, and undermine trust in the deliverable. For a mentored industry project, using documented APIs and bulk data keeps the method defensible.</p></div>
+</div>
+<h3 class="lesson-sec" id="notes" data-acc="notes">8 · Notes <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<textarea class="notes-area" id="lessonNotes" placeholder="Your own words: what did this lesson teach you? What will you try next?"></textarea>
+<p><span class="saved-note" id="notesSaved"></span></p></div>
+</div>
+<div class="reader-foot">
+<button class="mark-btn" id="completeBtn">Mark lesson complete (+20 XP)</button>
+<a class="nav-btn prev" href="p-1.html">← Lesson P.1</a>
+<a class="nav-btn next" href="p-3.html">Lesson P.3 →</a>
+</div>
+</article>
+</main>
+<footer><div class="wrap">Study lessons for Vikas Patil • Skillzify v2 stack verified against the codebase (Nov 2026) • 150 lessons • 14 modules • Starts Tue 1 Dec 2026 • 31-week plan to 30 Jun 2027 • Full-stack + DSA together — daily DSA block, Sunday LeetCode contest, mistake log with 3- and 7-day re-solves.</div></footer>
+<script src="../assets/js/data.js?v=5"></script>
+<script src="../assets/js/app.js?v=5"></script>
+</body>
+</html>

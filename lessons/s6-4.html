@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark light"/>
+<link rel="icon" href="data:,"/>
+<script>try{if(localStorage.getItem("fsai_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+<title>Lesson S6.4 — Fault Tolerance &amp; Consensus — Full Stack + AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=5"/>
+</head>
+<body data-page="lesson" data-lesson="S6.4">
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="../index.html"><span class="brand-dot">&lt;/&gt;</span><span class="brand-text">Full Stack + AI — Study Lessons</span><span class="brand-text-short">Full Stack + AI</span></a>
+<nav class="nav" id="siteNav" aria-label="Site sections">
+<a href="../index.html#dashboard">Dashboard</a><a href="../index.html#lessons">Lessons</a><a href="../practice.html">Practice</a><div class="nav-drop"><button class="nav-drop-btn" id="modDropBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="modDropMenu">Modules ▾</button><div class="nav-drop-menu" id="modDropMenu" role="menu"><a href="../modules/b.html" role="menuitem">Basics — Start From Zero</a><a href="../modules/d.html" role="menuitem">DSA — Data Structures &amp; Algorithms</a><a href="../modules/m0.html" role="menuitem">M0 — Foundations</a><a href="../modules/m1.html" role="menuitem">M1 — JavaScript Deep</a><a href="../modules/m2.html" role="menuitem">M2 — Python Fluency</a><a href="../modules/m3.html" role="menuitem">M3 — Node &amp; Express</a><a href="../modules/m4.html" role="menuitem">M4 — Firebase + SQL</a><a href="../modules/m5.html" role="menuitem">M5 — AI Engineering ★</a><a href="../modules/m6.html" role="menuitem">M6 — Editor &amp; Runtime</a><a href="../modules/m7.html" role="menuitem">M7 — Android</a><a href="../modules/m8.html" role="menuitem">M8 — DevOps &amp; Shipping</a><a href="../modules/m9.html" role="menuitem">M9 — Industry Add-Ons</a><a href="../modules/s6.html" role="menuitem">Sem 6 — College Pre-Study</a><a href="../modules/p.html" role="menuitem">Bio-Rad Project — Patent Landscape</a></div></div>
+</nav><div class="topbar-right"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle light / dark theme">☀️</button><button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button><span class="xp-badge" data-xp-badge title="Total XP — +20 per completed lesson, +5 per self-check you mark “I knew it”">⚡ 0 XP</span></div></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html">Home</a> &nbsp;›&nbsp; <a href="../modules/s6.html">Sem 6 — College Pre-Study</a> &nbsp;›&nbsp; Lesson S6.4</p>
+<article class="reader lesson-page">
+<div class="reader-top"><span class="reader-crumb">Lesson S6.4 • Sem 6 — College Pre-Study • 42 min</span><button class="review-star" id="reviewStar" type="button" aria-pressed="false">☆ Mark for review</button></div>
+<div class="reader-body">
+<h2>Fault Tolerance &amp; Consensus</h2>
+<p class="goal">Agreeing on truth when machines fail</p>
+<h3 class="lesson-sec" id="watch" data-acc="watch">1 · Watch <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="watch-box">
+<a class="yt-btn" href="https://www.youtube.com/watch?v=53IMeWh-p0U" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch on YouTube</a>
+<p class="watch-meta"><b>Raft Consensus Explained: How Machines Agree Without a Boss</b><span>SysSketch</span></p>
+</div></div>
+<h3 class="lesson-sec" id="read" data-acc="read">2 · Read <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<ol class="sub-index">
+<li><a href="#sub-1">1. Failure models</a></li>
+<li><a href="#sub-2">2. Redundancy and fault tolerance</a></li>
+<li><a href="#sub-3">3. The Paxos idea</a></li>
+<li><a href="#sub-4">4. Raft: leader election and log replication</a></li>
+</ol>
+<div class="callout why"><b>Goal — by the end of this lesson</b>By the end you can classify crash, omission and Byzantine failures, explain redundancy, outline the Paxos idea, and describe Raft leader election and log replication.</div>
+<h4 id="sub-1">1. Failure models</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=53IMeWh-p0U" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p>A <code>failure model</code> states what can go wrong, because tolerance can only be designed against stated assumptions. In a <code>crash failure</code> a process halts and stays halted. In an <code>omission failure</code> a process or channel fails to send or receive some messages. Crash and omission together are often called <code>fail-stop</code> behaviour when the failure is detectable.</p><p>The hardest model is <code>Byzantine failure</code>, where a faulty process can behave arbitrarily: sending wrong values, different values to different peers, or acting maliciously. Byzantine tolerance needs many more replicas and cryptographic checks, which is why most data-centre systems assume crash failures only. Exam rule: the stronger the failure model, the more replicas and complexity required.</p><h4 id="sub-2">2. Redundancy and fault tolerance</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=53IMeWh-p0U" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p><code>Fault tolerance</code> means the system keeps providing correct service despite failures. The main technique is <code>redundancy</code>: <code>information redundancy</code> such as checksums and error-correcting codes, <code>time redundancy</code> such as retries, and <code>physical redundancy</code> such as extra machines and disks. RAID, replicated databases and redundant power supplies are physical redundancy in practice.</p><p>Redundancy only helps with a way to decide which copy is right. Simple <code>majority voting</code> uses the value agreed by more than half the replicas, so with 2f+1 replicas the system tolerates f crash failures. This quorum idea — read and write majorities that overlap — is the foundation under Paxos and Raft.</p><h4 id="sub-3">3. The Paxos idea</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=53IMeWh-p0U" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p><code>Paxos</code> is the classic <code>consensus</code> algorithm: getting a set of unreliable processes to agree on one value. It runs in phases. A proposer picks a ballot number and asks acceptors to promise not to accept lower ballots; if a majority promise, the proposer asks them to accept its value; if a majority accept, the value is chosen and learners are informed.</p><p>Paxos is famously correct but hard to understand and implement, and its liveness needs a stable leader to avoid duelling proposers. Its lasting contribution is the quorum insight: any two majorities overlap, so a chosen value can never be lost because at least one member of every later majority holds it. Exams usually ask for the phases and the majority argument, not a full proof.</p><h4 id="sub-4">4. Raft: leader election and log replication</h4><p class="sub-yt"><a href="https://www.youtube.com/watch?v=53IMeWh-p0U" target="_blank" rel="noopener">▶ YouTube reference — the video for this lesson</a></p><p><code>Raft</code> was designed to be understandable. Servers are <code>followers</code>, <code>candidates</code> or the <code>leader</code>, and time is divided into <code>terms</code>. If a follower hears no heartbeat within an election timeout, it becomes a candidate, increments the term, votes for itself, and requests votes; a candidate with a majority becomes leader for that term.</p><p>The leader accepts client commands, appends them to its <code>log</code>, replicates entries to followers, and commits an entry once a majority store it. Committed entries are applied to the state machine in order on every server, so all replicas execute the same commands. Raft safety rests on election restriction: a candidate whose log is behind cannot win, so committed entries are never overwritten.</p><p class="code-ref">▸ Code example — see the <a href="#code">Code section</a> below.</p>
+</div>
+<h3 class="lesson-sec" id="flashcards-sec" data-acc="flashcards">3 · Flashcards <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Tap a card to flip it. Shuffle when you want a fresh order — say the answer before you flip.</p><div id="flashcards"></div></div>
+<h3 class="lesson-sec" id="code" data-acc="code">4 · Code <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<p class="muted-note">▶ Run works for JavaScript snippets below — it runs in a sandboxed worker with a 2-second timeout. Python, HTML and CSS snippets are read-only here.</p>
+<div class="code-block"><button class="copy-btn" data-copy>Copy</button><pre>def majority(n):
+    return n // 2 + 1
+
+def can_elect(votes, n):
+    return votes &gt;= majority(n)
+
+def can_commit(acks, n):
+    return acks &gt;= majority(n)
+
+# 5-node Raft cluster tolerates 2 failures
+print("majority of 5:", majority(5))        # 3
+print("elected with 3 votes:", can_elect(3, 5))
+print("commit with 2 acks:", can_commit(2, 5))  # False</pre></div>
+</div>
+<h3 class="lesson-sec" id="practice" data-acc="practice">5 · Practice <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><div class="callout build"><b>Your task</b>Write a table of crash, omission and Byzantine failures with definition, example and difficulty of tolerance. Then write Raft leader election as numbered pseudocode steps from timeout to leader, and state how many failures a 5-node and a 7-node cluster can tolerate with reasoning.</div>
+</div>
+<h3 class="lesson-sec" id="check" data-acc="check">6 · Check <span class="acc-chev">▾</span></h3>
+<div class="acc-body"><p class="muted-note">Say your answer out loud first, then reveal. Mark “I knew it” for +5 XP each — or “Didn’t know it” to count it as a miss. Your score shows below.</p>
+<div class="quiz-q"><p class="qq">What distinguishes Byzantine failure from crash failure?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="0">Didn't know it</button>
+<p class="quiz-answer">A crashed process simply stops. A Byzantine process can behave arbitrarily, sending wrong or conflicting values, so tolerance needs more replicas and verification.</p></div>
+<div class="quiz-q"><p class="qq">Name the three kinds of redundancy with one example each.</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="1">Didn't know it</button>
+<p class="quiz-answer">Information redundancy such as checksums, time redundancy such as retries, and physical redundancy such as replicated servers or RAID disks.</p></div>
+<div class="quiz-q"><p class="qq">Why do majorities guarantee safety in Paxos and Raft?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="2">Didn't know it</button>
+<p class="quiz-answer">Any two majorities of the same set overlap in at least one member, so a value accepted by one majority is visible to every later majority and cannot be lost.</p></div>
+<div class="quiz-q"><p class="qq">How does Raft prevent a stale candidate from becoming leader?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="3">Didn't know it</button>
+<p class="quiz-answer">Voters reject candidates whose log is less up-to-date than their own, so only a candidate containing all committed entries can collect a majority.</p></div>
+<h4 class="bonus-head">Bonus round — flashcards (+5 XP each)</h4>
+<p class="muted-note">Define each term out loud before revealing. These count toward your score below.</p>
+<div class="quiz-q"><p class="qq">What is “Crash failure”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f0">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f0">Didn't know it</button>
+<p class="quiz-answer">A process halts and remains halted, sending nothing further.</p></div>
+<div class="quiz-q"><p class="qq">What is “Omission failure”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f1">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f1">Didn't know it</button>
+<p class="quiz-answer">A process or channel fails to send or receive some messages while otherwise continuing.</p></div>
+<div class="quiz-q"><p class="qq">What is “Byzantine failure”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f2">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f2">Didn't know it</button>
+<p class="quiz-answer">A faulty process behaves arbitrarily, including sending wrong or conflicting values to different peers.</p></div>
+<div class="quiz-q"><p class="qq">What is “Consensus”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f3">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f3">Didn't know it</button>
+<p class="quiz-answer">Agreement among unreliable processes on a single value or log order, safe despite failures.</p></div>
+<div class="quiz-q"><p class="qq">What is “Paxos”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f4">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f4">Didn't know it</button>
+<p class="quiz-answer">The classic consensus algorithm using proposer ballots and majority promises and accepts to choose one value.</p></div>
+<div class="quiz-q"><p class="qq">What is “Raft”?</p>
+<button class="quiz-reveal qbtn">Reveal answer</button><button class="quiz-knew qbtn" data-qi="f5">I knew it (+5 XP)</button><button class="quiz-missed qbtn" data-qi="f5">Didn't know it</button>
+<p class="quiz-answer">An understandable consensus algorithm with leader election by term and majority-based log replication.</p></div>
+<p class="quiz-score" id="quizScore"></p>
+<button class="qbtn quiz-retry" id="quizRetry" type="button" style="display:none">↻ Retry quiz</button></div>
+<h3 class="lesson-sec" id="interview" data-acc="interview">7 · Interview <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<div class="interview-q"><p class="iq">Explain consensus in one minute to a non-specialist.</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">Consensus is getting several machines that can crash or lose messages to agree on the same decision, such as the next log entry, and never disagree afterwards. Paxos and Raft achieve it with majorities: a decision counts only when more than half the machines hold it.</p></div>
+<div class="interview-q"><p class="iq">Why do most data-centre systems not handle Byzantine failures?</p>
+<button class="interview-reveal qbtn">Reveal model answer</button>
+<p class="interview-answer">Because Byzantine tolerance is expensive in replicas and complexity, and inside one administrative domain malicious arbitrary behaviour is rare. Crash-failure protocols like Raft are sufficient and far simpler.</p></div>
+</div>
+<h3 class="lesson-sec" id="notes" data-acc="notes">8 · Notes <span class="acc-chev">▾</span></h3>
+<div class="acc-body">
+<textarea class="notes-area" id="lessonNotes" placeholder="Your own words: what did this lesson teach you? What will you try next?"></textarea>
+<p><span class="saved-note" id="notesSaved"></span></p></div>
+</div>
+<div class="reader-foot">
+<button class="mark-btn" id="completeBtn">Mark lesson complete (+20 XP)</button>
+<a class="nav-btn prev" href="s6-3.html">← Lesson S6.3</a>
+<a class="nav-btn next" href="s6-5.html">Lesson S6.5 →</a>
+</div>
+</article>
+</main>
+<footer><div class="wrap">Study lessons for Vikas Patil • Skillzify v2 stack verified against the codebase (Nov 2026) • 150 lessons • 14 modules • Starts Tue 1 Dec 2026 • 31-week plan to 30 Jun 2027 • Full-stack + DSA together — daily DSA block, Sunday LeetCode contest, mistake log with 3- and 7-day re-solves.</div></footer>
+<script src="../assets/js/data.js?v=5"></script>
+<script src="../assets/js/app.js?v=5"></script>
+</body>
+</html>

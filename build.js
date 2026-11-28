@@ -1,6 +1,6 @@
 /* Build script for the multi-page Full Stack + AI study site.
    Reads data/ (original MODULES+EXTRA, new lesson batches, YouTube link JSONs),
-   merges + renumbers to 127 lessons across 12 modules, and writes:
+   merges + renumbers to 150 lessons across 14 modules, and writes:
    index.html, modules/*.html, lessons/*.html, assets/js/data.js, assets/css/style.css.
    Run: node build.js   (from ~/workspace/full-stack-ai-roadmap/)
    Node only: exec file writes are blocked for python/bash in this sandbox, Node fs works. */
@@ -31,6 +31,11 @@ const ytDsa = load('youtube-links-dsa.json');
 const batchC = load('new-lessons-batch-c.json');
 const ytBatchC = load('youtube-links-batch-c.json');
 const ytFixes = load('youtube-links-fixes.json');
+const batchD = load('new-lessons-batch-d.json'); /* Module P — Bio-Rad patent landscape (8) */
+const batchE = load('new-lessons-batch-e.json'); /* Module S6 — Distributed Systems + IoT (10) */
+const batchF = load('new-lessons-batch-f.json'); /* Module S6 — academic AI (5) */
+const ytBatchD = load('youtube-links-batch-d.json');
+const ytBatchE = load('youtube-links-batch-e.json');
 
 /* ---------------- renumbering (original id -> new id, verified by title) ---------------- */
 const RENUMBER = {
@@ -68,15 +73,17 @@ const EXPECTED_TITLE = {
 
 /* ---------------- module definitions ---------------- */
 const WEEKS = {
-  B: 'Weeks 1–2 • 27 Nov – 10 Dec', D: 'Weeks 1–12 • 27 Nov – 18 Feb',
-  M0: 'Weeks 3–4 • 11 – 24 Dec',
-  M1: 'Weeks 5–6 • 25 Dec – 7 Jan', M2: 'Weeks 7–8 • 8 – 21 Jan',
-  M3: 'Weeks 9–11 • 22 Jan – 11 Feb', M4: 'Weeks 12–13 • 12 – 25 Feb',
-  M5: 'Weeks 14–17 • 26 Feb – 25 Mar', M6: 'Week 18 • 26 Mar – 1 Apr',
-  M7: 'Weeks 19–21 • 2 – 22 Apr', M8: 'Weeks 22–25 • 23 Apr – 20 May',
-  M9: 'Weeks 26–28 • 21 May – 9 Jun'
+  B: 'Weeks 1–2 • 1 – 14 Dec', D: 'Weeks 1–20 • 1 Dec – 19 Apr',
+  S6: 'Weeks 2–5 • 8 Dec – 4 Jan',
+  P: 'Weeks 4–7 • 22 Dec – 18 Jan',
+  M0: 'Weeks 6–7 • 5 – 18 Jan',
+  M1: 'Weeks 8–10 • 19 Jan – 8 Feb', M2: 'Weeks 11–12 • 9 – 22 Feb',
+  M3: 'Weeks 13–15 • 23 Feb – 15 Mar', M4: 'Weeks 16–17 • 16 – 29 Mar',
+  M5: 'Weeks 18–20 • 30 Mar – 19 Apr', M6: 'Week 21 • 20 – 26 Apr',
+  M7: 'Weeks 22–24 • 27 Apr – 17 May', M8: 'Weeks 25–27 • 18 May – 7 Jun',
+  M9: 'Weeks 28–30 • 8 – 28 Jun'
 };
-const MODULE_ORDER = ['B', 'D', 'M0', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9'];
+const MODULE_ORDER = ['B', 'D', 'M0', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'S6', 'P'];
 const MODULES = [];
 MODULES.push({
   key: 'B', id: 'B', badge: 'B', cat: 'basics', track: 'basics',
@@ -105,12 +112,26 @@ MODULES.push({
   desc: 'The industry layer on top of the Skillzify stack: React hooks, TypeScript, SQL deep, Vitest/Jest testing, system design for interviews, AWS basics, Docker Compose, Next.js, WebSockets and web performance. The tools job descriptions ask for, sequenced after the core stack.',
   meta: [WEEKS.M9, 'Skills: React • TypeScript • SQL • AWS • Next.js • Testing']
 });
+MODULES.push({
+  key: 'S6', id: 'S6', badge: 'S6', cat: 'sem6', track: 'sem6',
+  title: 'Sem 6 — College Pre-Study',
+  desc: 'Pre-study for Semester 6 (college starts Mon 4 Jan 2027), front-loaded into December: Distributed Systems and Resource Management (transparency, logical clocks, consistency, Raft/Paxos, MapReduce), Internet of Things (architecture, sensors, MQTT/CoAP/LoRaWAN, edge vs cloud, security), and academic Artificial Intelligence (agents & PEAS, search incl. A*, logic, Bayesian networks, ML/NLP basics — the theory under Module 5). No exact syllabus yet, so standard topic coverage.',
+  meta: [WEEKS.S6, 'Subjects: Distributed Systems • IoT • AI']
+});
+MODULES.push({
+  key: 'P', id: 'P', badge: 'P', cat: 'project', track: 'project',
+  title: 'Bio-Rad Project — Patent Landscape',
+  desc: 'The learning track for the Bio-Rad mentored project (SRJ-202610-6218): build a patent landscape and white-space finder for a medical-device area. Patent basics and data sources, collecting with Python, cleaning with pandas, TF-IDF text mining, clustering with scikit-learn, trend and white-space scoring, and a Streamlit dashboard. Studied Dec–Jan, alongside the project itself.',
+  meta: [WEEKS.P, 'Skills: patents • pandas • TF-IDF • Streamlit']
+});
 const MODULE_BY_KEY = {};
 for (const m of MODULES) MODULE_BY_KEY[m.key] = m;
 
 /* track per lesson id prefix (task spec) */
 function trackFor(id) {
   if (id.indexOf('D.') === 0) return 'dsa';
+  if (id.indexOf('P.') === 0) return 'project';
+  if (id.indexOf('S6.') === 0) return 'sem6';
   if (id.indexOf('B.') === 0) {
     const n = parseInt(id.slice(2), 10);
     if (n <= 6) return 'frontend';
@@ -129,6 +150,8 @@ function trackFor(id) {
 function moduleKeyFor(id) {
   if (id.indexOf('D.') === 0) return 'D';
   if (id.indexOf('B.') === 0) return 'B';
+  if (id.indexOf('P.') === 0) return 'P';
+  if (id.indexOf('S6.') === 0) return 'S6';
   return 'M' + id.split('.')[0];
 }
 function fileFor(id) { return id.replace('.', '-').toLowerCase() + '.html'; }
@@ -213,17 +236,29 @@ for (const L of batchC.lessons) {
   if (!v || !v.url) fail('no batch-C video for ' + L.id);
   ytByNew[L.id] = { url: v.url, title: v.title, channel: v.channel, sharedWith: null };
 }
+/* batch D/E videos (research) — keyed by lesson id, never invented */
+const ytBatchDById = {};
+for (const v of ytBatchD) ytBatchDById[v.id] = { url: v.youtube_url, title: v.video_title, channel: v.channel };
+if (Object.keys(ytBatchDById).length !== 8) fail('expected 8 batch-D videos, got ' + Object.keys(ytBatchDById).length);
+const ytBatchEById = {};
+for (const v of ytBatchE) ytBatchEById[v.id] = { url: v.youtube_url, title: v.video_title, channel: v.channel };
+if (Object.keys(ytBatchEById).length !== 15) fail('expected 15 batch-E videos, got ' + Object.keys(ytBatchEById).length);
+for (const L of batchD.lessons.concat(batchE.lessons, batchF.lessons)) {
+  const v = ytBatchDById[L.id] || ytBatchEById[L.id];
+  if (!v || !v.url) fail('no batch-D/E video for ' + L.id);
+  ytByNew[L.id] = { url: v.url, title: v.title, channel: v.channel, sharedWith: null };
+}
 
 /* ---------------- mastery ---------------- */
 const MASTERY = {};
-for (const src of [batchA.mastery, batchB.mastery, dsaData.mastery, batchC.mastery]) {
+for (const src of [batchA.mastery, batchB.mastery, dsaData.mastery, batchC.mastery, batchD.mastery, batchE.mastery, batchF.mastery]) {
   for (const k of Object.keys(src)) MASTERY[k] = src[k];
 }
 for (const key of MODULE_ORDER) {
   if (!MASTERY[key] || MASTERY[key].length !== 3) fail('mastery missing/not 3 points for ' + key);
 }
 
-/* ---------------- assemble the 127 lessons ---------------- */
+/* ---------------- assemble the 150 lessons ---------------- */
 function splitBody(body) {
   /* returns {readHtml, pres:[inner html of each <pre>...</pre>]} */
   const pres = [];
@@ -306,6 +341,20 @@ for (const L of batchC.lessons) {
     cards: L.cards, striver: L.striver || null, leetcode: L.leetcode || null
   });
 }
+/* batch D/E/F lessons (Nov 2026 round): Module P Bio-Rad + Module S6 pre-study */
+if (!batchD.lessons || batchD.lessons.length !== 8) fail('expected 8 batch-D lessons, got ' + (batchD.lessons ? batchD.lessons.length : 0));
+if (!batchE.lessons || batchE.lessons.length !== 10) fail('expected 10 batch-E lessons, got ' + (batchE.lessons ? batchE.lessons.length : 0));
+if (!batchF.lessons || batchF.lessons.length !== 5) fail('expected 5 batch-F lessons, got ' + (batchF.lessons ? batchF.lessons.length : 0));
+for (const L of batchD.lessons.concat(batchE.lessons, batchF.lessons)) {
+  if (moduleKeyFor(L.id) !== L.module) fail('batch-D/E/F lesson ' + L.id + ' module field is ' + L.module);
+  if (!L.cards || L.cards.length !== 6) fail('batch-D/E/F lesson ' + L.id + ' cards != 6');
+  LESSONS.push({
+    id: L.id, oldId: null, source: 'new',
+    title: L.t, sub: L.sub, mins: L.mins, goal: L.goal, body: L.body,
+    task: L.task, checks: L.checks, interview: L.interview || null, mistakes: null,
+    cards: L.cards, striver: null, leetcode: null
+  });
+}
 /* YouTube fixes (Nov 2026 round): researched replacements override weak/shared
    videos. Applied last, after every lesson's video is registered. Null entries
    keep the current video (and its Shared flag). */
@@ -324,7 +373,7 @@ LESSONS.sort(function (a, b) {
   if (ka !== kb) return ka - kb;
   return parseInt(a.id.split('.')[1], 10) - parseInt(b.id.split('.')[1], 10);
 });
-if (LESSONS.length !== 127) fail('expected 127 lessons, got ' + LESSONS.length);
+if (LESSONS.length !== 150) fail('expected 150 lessons, got ' + LESSONS.length);
 const seenIds = {};
 for (const L of LESSONS) {
   if (seenIds[L.id]) fail('duplicate lesson id ' + L.id);
@@ -348,14 +397,14 @@ for (const L of LESSONS) {
 const perModule = {};
 for (const L of LESSONS) perModule[L.module] = (perModule[L.module] || 0) + 1;
 console.log('per-module counts:', JSON.stringify(perModule));
-const EXPECTED_COUNTS = { B: 10, D: 17, M0: 11, M1: 10, M2: 11, M3: 10, M4: 9, M5: 11, M6: 9, M7: 10, M8: 9, M9: 10 };
+const EXPECTED_COUNTS = { B: 10, D: 17, M0: 11, M1: 10, M2: 11, M3: 10, M4: 9, M5: 11, M6: 9, M7: 10, M8: 9, M9: 10, S6: 15, P: 8 };
 for (const k of MODULE_ORDER) {
   if (perModule[k] !== EXPECTED_COUNTS[k]) fail('module ' + k + ' count ' + perModule[k] + ', expected ' + EXPECTED_COUNTS[k]);
 }
 
 /* ---------------- data.js ---------------- */
 const fsai = {
-  total: 127,
+  total: LESSONS.length,
   modules: MODULES.map(function (m) {
     return { id: m.key, badge: m.badge, title: m.title, desc: m.desc, meta: m.meta, track: m.track, count: perModule[m.key] };
   }),
@@ -389,7 +438,7 @@ function head(title, cssPath) {
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n' +
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
     '<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">\n' +
-    '<link rel="stylesheet" href="' + cssPath + '?v=4"/>\n</head>\n';
+    '<link rel="stylesheet" href="' + cssPath + '?v=5"/>\n</head>\n';
 }
 function topbar(homePrefix) {
   const h = homePrefix;
@@ -411,16 +460,18 @@ function topbar(homePrefix) {
     '<a href="' + h + 'modules/m7.html" role="menuitem">M7 — Android</a>' +
     '<a href="' + h + 'modules/m8.html" role="menuitem">M8 — DevOps &amp; Shipping</a>' +
     '<a href="' + h + 'modules/m9.html" role="menuitem">M9 — Industry Add-Ons</a>' +
+    '<a href="' + h + 'modules/s6.html" role="menuitem">Sem 6 — College Pre-Study</a>' +
+    '<a href="' + h + 'modules/p.html" role="menuitem">Bio-Rad Project — Patent Landscape</a>' +
     '</div></div>\n' +
     '</nav><div class="topbar-right"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle light / dark theme">☀️</button><button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button><span class="xp-badge" data-xp-badge title="Total XP — +20 per completed lesson, +5 per self-check you mark “I knew it”">⚡ 0 XP</span></div></div></header>\n';
 }
 function footer() {
   return '<footer><div class="wrap">Study lessons for Vikas Patil • Skillzify v2 stack verified against the codebase (Nov 2026) • ' +
-    '127 lessons • 12 modules • Starts 27 Nov 2026, after exams end 26 Nov • 31-week plan to 30 Jun 2027 • ' +
+    '150 lessons • 14 modules • Starts Tue 1 Dec 2026 • 31-week plan to 30 Jun 2027 • ' +
     'Full-stack + DSA together — daily DSA block, Sunday LeetCode contest, mistake log with 3- and 7-day re-solves.</div></footer>\n';
 }
 function scripts(prefix) {
-  return '<script src="' + prefix + 'assets/js/data.js?v=4"></script>\n<script src="' + prefix + 'assets/js/app.js?v=4"></script>\n</body>\n</html>\n';
+  return '<script src="' + prefix + 'assets/js/data.js?v=5"></script>\n<script src="' + prefix + 'assets/js/app.js?v=5"></script>\n</body>\n</html>\n';
 }
 function ytBtnSmall(yt) {
   return '<a class="yt-btn yt-btn-sm" href="' + esc(yt.url) + '" target="_blank" rel="noopener" title="' + esc(yt.title) + ' — ' + esc(yt.channel) + '">' + PLAY_SVG + 'Watch</a>';
@@ -455,18 +506,22 @@ function moduleCard(m, prefix) {
 
 /* ---------------- index.html (dashboard home) ---------------- */
 const TIMELINE = [
-  ['Wk 1–2', '27 Nov – 10 Dec', 'Basics (B.1–B.10) + DSA Phase 1 (D.1–D.2)', 'HTML, CSS, JS and Python from zero, plus Git and VS Code. DSA: complexity + arrays & two pointers, 45–60 min/day, light weeks — December events. Sunday: first LeetCode contest.', '10 + 2 lessons'],
-  ['Wk 3–4', '11 – 24 Dec', 'Module 0 — Foundations (0.1–0.11) + DSA (D.3–D.4)', 'How pages load, HTTP & DNS, rendering, semantic HTML, CSS, forms, animation, accessibility, Grid & Flexbox deep. DSA: strings & hashing, recursion. Hacktopia 18–20 Dec — short sessions only.', '11 + 2 lessons'],
-  ['Wk 5–6', '25 Dec – 7 Jan', 'Module 1 — JS Deep (1.1–1.10) + DSA Phase 2 (D.5–D.6)', 'Closures, this & prototypes, async & fetch, the event loop, DOM events, state, DOM deep, then React. DSA: linked lists, stacks & queues. 2–3 LeetCode problems a day.', '10 + 2 lessons'],
-  ['Wk 7–8', '8 – 21 Jan', 'Module 2 — Python (2.1–2.11) + DSA (D.7–D.8)', 'Core Python, data structures, OOP and OOP deep, files & JSON pipelines, NumPy/Pandas, pytest. DSA: sorting & binary search, trees & BST. Saturday: re-solve the week’s mistakes.', '11 + 2 lessons'],
-  ['Wk 9–11', '22 Jan – 11 Feb', 'Module 3 — Node & Express (3.1–3.10) + DSA Phase 3 (D.9–D.10)', 'Event loop, routing & middleware, REST design, auth & JWT, rate limits, testing deep, GraphQL. DSA: heaps, graphs BFS/DFS. Take the full 3 weeks.', '10 + 2 lessons'],
-  ['Wk 12–13', '12 – 25 Feb', 'Module 4 — Firebase + SQL (4.1–4.9) + DSA Phase 4 (D.11–D.12)', 'Auth, Firestore modelling & queries, merge rules, security rules, offline persistence, SQL contrast. DSA: DP, then interview simulation — re-solve the whole mistake log from memory.', '9 + 2 lessons'],
-  ['Wk 14–17', '26 Feb – 25 Mar', 'Module 5 — AI Engineering ★ (5.1–5.11) + DSA patterns (D.13–D.17)', 'LLM concepts → Gemini API → prompt patterns → structured output → embeddings & RAG → failover, guardrails and AI agents. DSA patterns: sliding window, two pointers deep, greedy, bit manipulation, tries — plus timed sets (2 problems, 60 min, 3×/week) and Sunday contests. The core month.', '11 + 5 lessons'],
-  ['Wk 18', '26 Mar – 1 Apr', 'Module 6 — Editor & Runtime (6.1–6.9) + mock interviews', 'WASM/Pyodide, CodeMirror, Monaco, Mermaid, DevTools debugging, performance profiling. DSA: mock interviews — explain your approach out loud, record yourself.', '9 lessons'],
-  ['Wk 19–21', '2 – 22 Apr', 'Module 7 — Android (7.1–7.10) + company-tagged problems', 'Kotlin → Compose → coroutines → navigation → Room and Room deep → Firebase Android → Play Store. DSA: company-tagged LeetCode for wherever you’re applying.', '10 lessons'],
-  ['Wk 22–25', '23 Apr – 20 May', 'Module 8 — DevOps & Shipping (8.1–8.9) + interview sprint', 'Git strategies, Actions CI/CD, Docker, Render, secrets & monitoring. DSA: mediums in ~25 minutes, explaining clearly. Timed for Summer 2027 internship applications.', '9 lessons'],
-  ['Wk 26–28', '21 May – 9 Jun', 'Module 9 — Industry Add-Ons (9.1–9.10) + interview sprint', 'React hooks, TypeScript, SQL deep, Vitest/Jest testing, system design, AWS basics, Docker Compose, Next.js, WebSockets, web performance. The job-description layer — one lesson every two days, DSA timed sets alongside.', '10 lessons'],
-  ['Wk 29–31', '10 – 30 Jun', 'Capstone & applications — Skillzify Mini + final DSA pass', 'Rebuild a Skillzify Mini end-to-end from a blank page, deploy it, and run a final full re-solve of the mistake log. Applications out before the summer window closes.', 'Capstone']
+  ['Wk 1', '1 – 7 Dec', 'Kickoff — Basics (B.1–B.3) + DSA Phase 1 (D.1)', 'Placement Readiness Training runs 9 AM–4 PM (2–8 Dec) and CodeCrafters evenings start 3 Dec — deliberately the lightest week. Just start: HTML base, Git and VS Code, plus the daily 45–60 min DSA block (complexity). Sunday: first LeetCode contest.', '3 + 1 lessons'],
+  ['Wk 2', '8 – 14 Dec', 'Basics finish (B.4–B.10) + Sem 6 pre-study starts (S6.1–S6.2)', 'Training ends 8 Dec, DevFest on 13 Dec, CodeCrafters wraps 14 Dec. Finish the basics (CSS, JS, Python), then open Distributed Systems: basics + communication & coordination. DSA: arrays & two pointers (D.2).', '7 + 2 + 1 lessons'],
+  ['Wk 3', '15 – 21 Dec', 'Sem 6 pre-study — Distributed Systems + IoT start (S6.3–S6.7)', 'The December study push. Consistency & replication, fault tolerance & consensus, resource management & scheduling; then IoT architecture and sensors/embedded basics. DSA: strings & hashing, recursion (D.3–D.4).', '5 + 2 lessons'],
+  ['Wk 4', '22 – 28 Dec', 'Sem 6 pre-study — IoT + AI (S6.8–S6.13) + Bio-Rad kickoff (P.1–P.2)', 'IoT protocols, data & cloud, security & applications; academic AI: foundations & agents, search algorithms, knowledge representation & logic. Bio-Rad: patent basics + data sources — prep for the mentor/Bio-Rad discussion. DSA: linked lists (D.5).', '6 + 2 + 1 lessons'],
+  ['Wk 5', '29 Dec – 4 Jan', 'Sem 6 pre-study finish (S6.14–S6.15) + Bio-Rad data pipeline (P.3–P.4)', 'Skillzify launches Fri 1 Jan; Sem 6 college starts Mon 4 Jan. Probabilistic reasoning + ML/NLP basics complete the pre-study. Bio-Rad: collect patent data with Python, clean it with pandas. DSA: stacks & queues (D.6).', '2 + 2 + 1 lessons'],
+  ['Wk 6–7', '5 – 18 Jan', 'Module 0 — Foundations (0.1–0.11) + Bio-Rad analysis (P.5–P.8)', 'College is on — the course load goes lighter, evenings only. Foundations: how pages load, HTTP & DNS, rendering, semantic HTML, CSS, forms, animation, accessibility, Grid & Flexbox deep. Bio-Rad: TF-IDF, clustering, white-space scoring, Streamlit dashboard — project MVP done. DSA: sorting & binary search, trees (D.7–D.8).', '11 + 4 + 2 lessons'],
+  ['Wk 8–10', '19 Jan – 8 Feb', 'Module 1 — JS Deep (1.1–1.10) + DSA (D.9)', 'QUASAR 5.0 finale 23–24 Jan — that weekend is off. Closures, this & prototypes, async & fetch, the event loop, DOM events, state, DOM deep, then React. DSA: heaps (D.9), 2–3 LeetCode problems a day.', '10 + 1 lessons'],
+  ['Wk 11–12', '9 – 22 Feb', 'Module 2 — Python (2.1–2.11) + DSA (D.10)', 'Core Python, data structures, OOP and OOP deep, files & JSON pipelines, NumPy/Pandas, pytest. DSA: graphs BFS/DFS (D.10). Saturday: re-solve the week’s mistakes.', '11 + 1 lessons'],
+  ['Wk 13–15', '23 Feb – 15 Mar', 'Module 3 — Node & Express (3.1–3.10) + DSA Phase 3 (D.11)', 'Event loop, routing & middleware, REST design, auth & JWT, rate limits, testing deep, GraphQL. DSA: DP (D.11). Take the full 3 weeks.', '10 + 1 lessons'],
+  ['Wk 16–17', '16 – 29 Mar', 'Module 4 — Firebase + SQL (4.1–4.9) + DSA (D.12)', 'Auth, Firestore modelling & queries, merge rules, security rules, offline persistence, SQL contrast. DSA: interview simulation (D.12) — re-solve the whole mistake log from memory.', '9 + 1 lessons'],
+  ['Wk 18–20', '30 Mar – 19 Apr', 'Module 5 — AI Engineering ★ (5.1–5.11) + DSA patterns (D.13–D.17)', 'LLM concepts → Gemini API → prompt patterns → structured output → embeddings & RAG → failover, guardrails and AI agents. DSA patterns: sliding window, two pointers deep, greedy, bit manipulation, tries — plus timed sets (2 problems, 60 min, 3×/week) and Sunday contests. The core month.', '11 + 5 lessons'],
+  ['Wk 21', '20 – 26 Apr', 'Module 6 — Editor & Runtime (6.1–6.9) + mock interviews', 'WASM/Pyodide, CodeMirror, Monaco, Mermaid, DevTools debugging, performance profiling. DSA: mock interviews — explain your approach out loud, record yourself.', '9 lessons'],
+  ['Wk 22–24', '27 Apr – 17 May', 'Module 7 — Android (7.1–7.10) + company-tagged problems', 'Kotlin → Compose → coroutines → navigation → Room and Room deep → Firebase Android → Play Store. DSA: company-tagged LeetCode for wherever you’re applying.', '10 lessons'],
+  ['Wk 25–27', '18 May – 7 Jun', 'Module 8 — DevOps & Shipping (8.1–8.9) + interview sprint', 'Git strategies, Actions CI/CD, Docker, Render, secrets & monitoring. DSA: mediums in ~25 minutes, explaining clearly. Timed for Summer 2027 internship applications.', '9 lessons'],
+  ['Wk 28–30', '8 – 28 Jun', 'Module 9 — Industry Add-Ons (9.1–9.10) + capstone', 'React hooks, TypeScript, SQL deep, Vitest/Jest testing, system design, AWS basics, Docker Compose, Next.js, WebSockets, web performance. Rebuild a Skillzify Mini end-to-end from a blank page and deploy it.', '10 lessons + capstone'],
+  ['Wk 31', '29 – 30 Jun', 'Final pass — applications out', 'Final full re-solve of the mistake log, capstone polish, applications out before the summer window closes.', '2 days']
 ];
 function buildHome() {
   let h = head('Full Stack Development with AI — Study Lessons', 'assets/css/style.css');
@@ -474,15 +529,15 @@ function buildHome() {
   h += '<main class="wrap">\n';
   /* hero */
   h += '<section class="hero"><div class="hero-grid"><div>\n' +
-    '<div class="eyebrow">For Vikas • Starts 27 Nov 2026 • After exams end 26 Nov</div>\n' +
+    '<div class="eyebrow">For Vikas • Starts Tue 1 Dec 2026 • Sem 6 from 4 Jan 2027</div>\n' +
     '<h1>Full study lessons for the whole Skillzify stack — with AI.</h1>\n' +
-    '<p class="lead">This is no longer just a roadmap. Every module is now a set of <b>complete written lessons</b>: watch the video, read the concept explained in plain language, see the real code, how that exact idea works inside Skillzify v2, a hands-on practice task, and self-check questions with answers. Read a lesson, do the task, check yourself — then move on.</p>\n' +
-    '<div class="chips"><span class="chip">12 modules • 127 lessons</span><span class="chip">31 weeks • 27 Nov 2026 – 30 Jun 2027</span><span class="chip">Video + reading + practice in every lesson</span><span class="chip">DSA daily, in the same plan</span></div>\n' +
+    '<p class="lead">This is no longer just a roadmap. Every module is now a set of <b>complete written lessons</b>: watch the video, read the concept explained in plain language, see the real code, how that exact idea works inside Skillzify v2, a hands-on practice task, and self-check questions with answers. Read a lesson, do the task, check yourself — then move on. December front-loads your Sem 6 pre-study and the Bio-Rad project track; the full-stack modules run through to June.</p>\n' +
+    '<div class="chips"><span class="chip">14 modules • 150 lessons</span><span class="chip">31 weeks • 1 Dec 2026 – 30 Jun 2027</span><span class="chip">Video + reading + practice in every lesson</span><span class="chip">DSA daily, in the same plan</span></div>\n' +
     '<div class="ctas"><a class="btn btn-primary" href="lessons/b-1.html">Open Lesson B.1 — HTML Base</a><a class="btn btn-secondary" href="practice.html">🎯 Practice quizzes</a><a class="btn btn-secondary" href="#timeline">See the week-by-week schedule ↓</a></div>\n' +
     '<p style="font-size:13.5px;color:var(--faint);margin-top:14px;max-width:560px">The rule for every lesson: <b style="color:var(--text)">Watch → read it → say it back in your own words → do the practice task → answer the self-checks.</b> If you can’t explain it, you haven’t learned it yet.</p>\n' +
     '</div>\n' +
     '<aside class="stack-card" aria-label="Course overview">\n' +
-    '<h3>What you’re studying</h3><p>127 lessons across the 7 layers of Skillzify, plus DSA as a full module of its own and the industry add-ons (React, TypeScript, SQL, AWS, Next.js, testing). Progress, XP, notes and quiz results save in this browser, on this device.</p>\n' +
+    '<h3>What you’re studying</h3><p>150 lessons across the 7 layers of Skillzify, plus DSA as a full module of its own, the industry add-ons (React, TypeScript, SQL, AWS, Next.js, testing), Sem 6 pre-study (Distributed Systems, IoT, academic AI) and the Bio-Rad patent-landscape project track. Progress, XP, notes and quiz results save in this browser, on this device.</p>\n' +
     '<div class="layer"><b>DSA</b><span>Striver A2Z • LeetCode • Mistake log</span></div>\n' +
     '<div class="layer"><b>Browser</b><span>HTML • CSS • Vanilla JS</span></div>\n' +
     '<div class="layer"><b>In-browser Python</b><span>Pyodide • CodeMirror • Mermaid</span></div>\n' +
@@ -491,7 +546,9 @@ function buildHome() {
     '<div class="layer"><b>AI</b><span>Gemini API • RAG • Evals</span></div>\n' +
     '<div class="layer"><b>Mobile</b><span>Kotlin • Jetpack Compose</span></div>\n' +
     '<div class="layer"><b>Shipping</b><span>GitHub Actions • Render • GA4</span></div>\n' +
-    '<div class="progress-box"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800"><span>Lessons completed</span><span id="progText">0 / 127</span></div><div class="progress-bar"><div class="progress-fill" id="progFill"></div></div></div>\n' +
+    '<div class="layer"><b>Sem 6</b><span>Distributed Systems • IoT • AI theory</span></div>\n' +
+    '<div class="layer"><b>Bio-Rad</b><span>Patents • pandas • TF-IDF • Streamlit</span></div>\n' +
+    '<div class="progress-box"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800"><span>Lessons completed</span><span id="progText">0 / 150</span></div><div class="progress-bar"><div class="progress-fill" id="progFill"></div></div></div>\n' +
     '</aside></div></section>\n';
   /* dashboard */
   h += '<section class="section" id="dashboard">\n<h2>Your study dashboard</h2><p class="sub">Progress, XP and quiz results are saved in this browser on this device, so you can close the tab and pick up where you left off.</p>\n' +
@@ -500,7 +557,7 @@ function buildHome() {
     '<svg width="170" height="170" viewBox="0 0 170 170"><circle class="ring-bg" cx="85" cy="85" r="74"></circle><circle class="ring-fg" id="ringFg" cx="85" cy="85" r="74" stroke-dasharray="464.96" stroke-dashoffset="464.96"></circle></svg>\n' +
     '<div class="ring-center"><div><b id="ringPct">0%</b><span>Complete</span></div></div></div>\n' +
     '<div style="width:100%">\n<div class="dash-stats">\n' +
-    '<div class="stat"><b id="statLessons">0 / 127</b><span>Lessons done</span></div>\n' +
+    '<div class="stat"><b id="statLessons">0 / 150</b><span>Lessons done</span></div>\n' +
     '<div class="stat stat-xp"><b id="statXp">0 XP</b><span>XP earned</span></div>\n' +
     '<div class="stat"><b id="statStreak">0 days</b><span>Study streak</span></div>\n' +
     '<div class="stat"><b id="statQuiz">0 passed</b><span>Self-checks passed</span></div>\n' +
@@ -508,7 +565,7 @@ function buildHome() {
     '<div class="dsa-box"><div class="dsa-box-head"><span><b>DSA progress</b> — Striver A2Z + LeetCode</span><span id="dsaProgText">0 / 17 DSA lessons done</span></div><div class="progress-bar"><div class="progress-fill" id="dsaProgFill"></div></div><div class="dsa-today" id="dsaToday"></div></div>\n' +
     '<div class="daily-box" id="dailyChallenge"></div>\n' +
     '<div class="next-up" id="nextUp"></div>\n</div>\n' +
-    '<p class="dash-note">How XP works: <b>+20 XP</b> per completed lesson, <b>+5 XP</b> per self-check you mark “I knew it”, <b>+5 XP</b> per passed coding challenge and daily challenge. Streak counts consecutive days with at least one completed lesson. Finishing all 12 module mastery checks is the real graduation — the XP is just the scoreboard. DSA lessons earn XP exactly like full-stack lessons.</p>\n' +
+    '<p class="dash-note">How XP works: <b>+20 XP</b> per completed lesson, <b>+5 XP</b> per self-check you mark “I knew it”, <b>+5 XP</b> per passed coding challenge and daily challenge. Streak counts consecutive days with at least one completed lesson. Finishing all 14 module mastery checks is the real graduation — the XP is just the scoreboard. DSA lessons earn XP exactly like full-stack lessons.</p>\n' +
     '</div></section>\n';
   /* how to study (verbatim from original) */
   h += '<section class="section" id="how">\n<h2>How to study each lesson</h2><p class="sub">You already shipped this stack once — with help. These lessons exist so every file in Skillzify becomes a file you could write from a blank page.</p>\n' +
@@ -518,14 +575,14 @@ function buildHome() {
     '<div class="card"><span class="num">03 — CHECK YOURSELF</span><h3>Self-checks with answers</h3><p>Tap a self-check question to reveal the answer only after you’ve said yours out loud. Then keep your daily 30–45 min of Striver DSA running in parallel — it’s a separate track.</p></div>\n' +
     '</div></section>\n';
   /* lessons */
-  h += '<section class="section" id="lessons">\n<h2>Lessons — 12 modules, 127 lessons</h2><p class="sub">Work through them in order; each module builds on the last. Tap any lesson to open its own page — video, explanation, code, Skillzify connection, practice task and self-checks. DSA sits right after Basics in the journey — one DSA lesson a week, daily LeetCode on top.</p>\n';
+  h += '<section class="section" id="lessons">\n<h2>Lessons — 14 modules, 150 lessons</h2><p class="sub">Work through them in order; each module builds on the last. Tap any lesson to open its own page — video, explanation, code, Skillzify connection, practice task and self-checks. DSA sits right after Basics in the journey — one DSA lesson a week, daily LeetCode on top. Sem 6 pre-study and the Bio-Rad project track sit at the end of the journey but are studied first, in December — the schedule below shows the real order.</p>\n';
   h += '<div class="journey" aria-label="Module journey path">\n';
-  const journeyLabels = { B: 'Basics', D: 'DSA', M0: 'Foundations', M1: 'JS Deep', M2: 'Python', M3: 'Node', M4: 'Firebase', M5: 'AI ★', M6: 'Tools', M7: 'Android', M8: 'DevOps', M9: 'Industry' };
+  const journeyLabels = { B: 'Basics', D: 'DSA', M0: 'Foundations', M1: 'JS Deep', M2: 'Python', M3: 'Node', M4: 'Firebase', M5: 'AI ★', M6: 'Tools', M7: 'Android', M8: 'DevOps', M9: 'Industry', S6: 'Sem 6', P: 'Bio-Rad' };
   for (const m of MODULES) {
     h += '<a class="jnode" href="modules/' + m.key.toLowerCase() + '.html"><span class="jdot">' + esc(m.badge) + '</span><small>' + esc(journeyLabels[m.key]) + '</small><span class="jbar"><i style="width:0%"></i></span></a>\n';
   }
   h += '</div>\n';
-  h += '<div class="search-row">\n<input class="search-input" id="searchInput" type="search" placeholder="Search all 127 lessons — try “merge rules”, “RAG”, “Pyodide”, “coroutines”…" aria-label="Search lessons">\n<span class="search-count">Search covers titles and subtopics</span>\n</div>\n<div id="searchResults"></div>\n';
+  h += '<div class="search-row">\n<input class="search-input" id="searchInput" type="search" placeholder="Search all 150 lessons — try “merge rules”, “RAG”, “TF-IDF”, “Lamport”, “MQTT”…" aria-label="Search lessons">\n<span class="search-count">Search covers titles and subtopics</span>\n</div>\n<div id="searchResults"></div>\n';
   h += '<div class="filters" role="group" aria-label="Filter modules">\n' +
     '<button class="filter-btn active" data-filter="all">All modules</button>\n' +
     '<button class="filter-btn" data-filter="basics">Basics</button>\n' +
@@ -536,15 +593,17 @@ function buildHome() {
     '<button class="filter-btn" data-filter="ai">AI</button>\n' +
     '<button class="filter-btn" data-filter="android">Android</button>\n' +
     '<button class="filter-btn" data-filter="devops">DevOps &amp; Cloud</button>\n' +
-    '<button class="filter-btn" data-filter="industry">Industry</button></div>\n' +
+    '<button class="filter-btn" data-filter="industry">Industry</button>\n' +
+    '<button class="filter-btn" data-filter="sem6">Sem 6</button>\n' +
+    '<button class="filter-btn" data-filter="project">Bio-Rad Project</button></div>\n' +
     '<label class="filter-select-wrap" for="filterSelect">Filter: <select id="filterSelect" aria-label="Filter modules">\n' +
-    '<option value="all">All modules</option><option value="basics">Basics</option><option value="dsa">DSA</option><option value="frontend">Frontend</option><option value="backend">Backend</option><option value="database">Database</option><option value="ai">AI</option><option value="android">Android</option><option value="devops">DevOps &amp; Cloud</option><option value="industry">Industry</option>\n</select></label>\n';
+    '<option value="all">All modules</option><option value="basics">Basics</option><option value="dsa">DSA</option><option value="frontend">Frontend</option><option value="backend">Backend</option><option value="database">Database</option><option value="ai">AI</option><option value="android">Android</option><option value="devops">DevOps &amp; Cloud</option><option value="industry">Industry</option><option value="sem6">Sem 6</option><option value="project">Bio-Rad Project</option>\n</select></label>\n';
   h += '<div id="moduleList">\n';
   for (const m of MODULES) h += moduleCard(m, '');
   h += '</div>\n<p id="noResults" class="hidden" style="color:var(--muted);font-size:14px">No modules in this filter.</p>\n</section>\n';
   h += '<section class="section" id="review">\n<h2>Marked for review</h2><p class="sub">Lessons you starred with ☆ — re-read them, re-solve their problems, then unstar. This list saves in this browser.</p>\n<div id="reviewList"></div>\n</section>\n';
   /* timeline */
-  h += '<section class="section" id="timeline">\n<h2>Week-by-week study schedule — full-stack + DSA together</h2><p class="sub">One combined plan from 27 Nov 2026: full-stack lessons in the morning, a 45–60 minute DSA block every day, LeetCode Weekly Contest every Sunday, Saturday for re-solving the week’s mistakes. Hacktopia (18–20 Dec) and the December events sit inside Weeks 3–4 — those weeks are deliberately lighter. One full rest day every week.</p>\n<div class="timeline">\n';
+  h += '<section class="section" id="timeline">\n<h2>Week-by-week study schedule — full-stack + DSA + Sem 6 + Bio-Rad together</h2><p class="sub">One combined plan from Tue 1 Dec 2026: full-stack lessons in the morning, a 45–60 minute DSA block every day, LeetCode Weekly Contest every Sunday, Saturday for re-solving the week’s mistakes. December is deliberately lighter — placement training (2–8 Dec, 9 AM–4 PM), CodeCrafters evenings (3–14 Dec), DevFest (13 Dec) — and front-loads the Sem 6 pre-study and the Bio-Rad project track before college starts Mon 4 Jan 2027. After that the course load lightens around college; Skillzify launches 1 Jan and QUASAR 5.0 lands 23–24 Jan. One full rest day every week.</p>\n<div class="timeline">\n';
   for (const w of TIMELINE) {
     h += '<div class="week"><b>' + esc(w[0]) + '<br>' + esc(w[1]) + '</b><div><strong>' + esc(w[2]) + '</strong><p>' + esc(w[3]) + '</p></div><span>' + esc(w[4]) + '</span></div>\n';
   }
@@ -554,7 +613,7 @@ function buildHome() {
   for (const m of MODULES) {
     h += '<li><span class="dot">✓</span><span><b>' + esc(m.badge) + ' — ' + esc(m.title) + ':</b> ' + esc(MASTERY[m.key][0]) + '</span></li>\n';
   }
-  h += '</ul>\n<div class="note" style="margin-top:16px"><p><b style="color:var(--text)">A note on courses:</b> these lessons cover the same ground as an all-in-one course (DSA + MERN + AI) but sequenced around <i>your</i> codebase, with Striver (free) carrying the parallel DSA track. If you later add a paid course, slot it into the matching module instead of restarting from zero — Alpha-style DSA into the daily block, Delta-style MERN into Modules 1, 3 and 4, SigmaX-style AI into Module 5.</p></div>\n</section>\n';
+  h += '</ul>\n<div class="note" style="margin-top:16px"><p><b style="color:var(--text)">A note on courses:</b> these lessons cover the same ground as an all-in-one course (DSA + MERN + AI) but sequenced around <i>your</i> codebase, with Striver (free) carrying the parallel DSA track. If you later add a paid course, slot it into the matching module instead of restarting from zero — Alpha-style DSA into the daily block, Delta-style MERN into Modules 1, 3 and 4, SigmaX-style AI into Module 5. The Sem 6 module is pre-study only (no exact syllabus yet) — when the real syllabus lands, map each unit to its lesson and fill the gaps; the Bio-Rad module is the learning track for the live project, so its practice tasks double as project milestones.</p></div>\n</section>\n';
   h += '</main>\n' + footer() + scripts('');
   return h;
 }
@@ -1127,8 +1186,23 @@ const WEAK = [
   ['8.2', 'replacement covers branching/PR workflows, not Git Flow vs trunk-based comparison'],
   ['D.12', 'replacement channel shown as handle @sans_aura'],
   ['5.8', 'replacement channel shown as handle @are_agi'],
-  ['7.4', 'replacement channel shown as handle @siddhubhaiya2881']
+  ['7.4', 'replacement channel shown as handle @siddhubhaiya2881'],
+  ['P.1', 'patent-attorney explainer (claims/prior art/term) — no dedicated CPC/IPC or patent-family tutorial could be verified on YouTube'],
+  ['P.2', 'patent-search strategy video (Google Patents + USPTO) — no verified single video tours Lens.org, EPO OPS and WIPO Patentscope APIs'],
+  ['P.7', 'patent-landscape methodology webinar demonstrated in Orbit Intelligence (commercial tool), not Python — method transfers, tool differs'],
+  ['S6.1', 'CAP-theorem deep-dive; transparency and scalability only lightly touched'],
+  ['S6.2', 'Lamport/vector clocks covered well; RPC and message queues not covered'],
+  ['S6.4', 'Raft-focused; Paxos and Byzantine faults not covered'],
+  ['S6.5', 'MapReduce-only (framed as advanced); load balancing, virtualization and cloud allocation not covered — weakest DS match'],
+  ['S6.7', 'full beginner Arduino course (~10.5 hrs); Raspberry Pi/GPIO terminology limited'],
+  ['S6.8', 'MQTT and CoAP in depth; LoRaWAN, Zigbee and BLE not among its 8 protocols'],
+  ['S6.9', 'edge-vs-cloud comparison; AWS IoT and ThingSpeak platforms not covered'],
+  ['S6.10', 'general IoT introduction; security coverage thin (snippet-claimed, not page-verified)'],
+  ['S6.11', 'agent types and environments; PEAS and Turing test not explicit'],
+  ['S6.12', 'BFS/DFS, heuristics and A* comparison; UCS worked detail and minimax not covered'],
+  ['S6.14', 'Bayesian networks and inference; Bayes theorem basics largely assumed'],
+  ['S6.15', 'ML algorithms overview; NLP pipeline only signposted, not taught in-video']
 ];
 console.log('\nWEAK / off-topic links (kept as-is, flagged only):');
 for (const w of WEAK) console.log('  ' + w[0] + ': ' + w[1]);
-console.log('\nBUILD DONE: 127 lessons, 12 modules.');
+console.log('\nBUILD DONE: 150 lessons, 14 modules.');
