@@ -73,15 +73,15 @@ const EXPECTED_TITLE = {
 
 /* ---------------- module definitions ---------------- */
 const WEEKS = {
-  B: 'Weeks 1–2 • 1 – 14 Dec', D: 'Weeks 1–20 • 1 Dec – 19 Apr',
-  S6: 'Weeks 2–5 • 8 Dec – 4 Jan',
-  P: 'Weeks 4–7 • 22 Dec – 18 Jan',
-  M0: 'Weeks 6–7 • 5 – 18 Jan',
-  M1: 'Weeks 8–10 • 19 Jan – 8 Feb', M2: 'Weeks 11–12 • 9 – 22 Feb',
-  M3: 'Weeks 13–15 • 23 Feb – 15 Mar', M4: 'Weeks 16–17 • 16 – 29 Mar',
-  M5: 'Weeks 18–20 • 30 Mar – 19 Apr', M6: 'Week 21 • 20 – 26 Apr',
-  M7: 'Weeks 22–24 • 27 Apr – 17 May', M8: 'Weeks 25–27 • 18 May – 7 Jun',
-  M9: 'Weeks 28–30 • 8 – 28 Jun'
+  B: 'Weeks 1–2 • 9 – 22 Dec', D: 'Weeks 1–20 • 9 Dec – 27 Apr',
+  S6: 'Weeks 2–4 • 16 Dec – 3 Jan',
+  P: 'Weeks 4–7 • 30 Dec – 26 Jan',
+  M0: 'Weeks 6–7 • 13 – 26 Jan',
+  M1: 'Weeks 8–10 • 27 Jan – 16 Feb', M2: 'Weeks 11–12 • 17 Feb – 2 Mar',
+  M3: 'Weeks 13–15 • 3 – 23 Mar', M4: 'Weeks 16–17 • 24 Mar – 6 Apr',
+  M5: 'Weeks 18–20 • 7 – 27 Apr', M6: 'Week 21 • 28 Apr – 4 May',
+  M7: 'Weeks 22–24 • 5 – 25 May', M8: 'Weeks 25–27 • 26 May – 15 Jun',
+  M9: 'Weeks 28–30 • 16 Jun – 6 Jul'
 };
 const MODULE_ORDER = ['B', 'D', 'M0', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'S6', 'P'];
 const MODULES = [];
@@ -438,7 +438,7 @@ function head(title, cssPath) {
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n' +
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
     '<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">\n' +
-    '<link rel="stylesheet" href="' + cssPath + '?v=5"/>\n</head>\n';
+    '<link rel="stylesheet" href="' + cssPath + '?v=6"/>\n</head>\n';
 }
 function topbar(homePrefix) {
   const h = homePrefix;
@@ -467,11 +467,11 @@ function topbar(homePrefix) {
 }
 function footer() {
   return '<footer><div class="wrap">Study lessons for Vikas Patil • Skillzify v2 stack verified against the codebase (Nov 2026) • ' +
-    '150 lessons • 14 modules • Starts Tue 1 Dec 2026 • 31-week plan to 30 Jun 2027 • ' +
+    '150 lessons • 14 modules • Starts Wed 9 Dec 2026 • 31-week plan to 8 Jul 2027 • ' +
     'Full-stack + DSA together — daily DSA block, Sunday LeetCode contest, mistake log with 3- and 7-day re-solves.</div></footer>\n';
 }
 function scripts(prefix) {
-  return '<script src="' + prefix + 'assets/js/data.js?v=5"></script>\n<script src="' + prefix + 'assets/js/app.js?v=5"></script>\n</body>\n</html>\n';
+  return '<script src="' + prefix + 'assets/js/data.js?v=6"></script>\n<script src="' + prefix + 'assets/js/app.js?v=6"></script>\n</body>\n</html>\n';
 }
 function ytBtnSmall(yt) {
   return '<a class="yt-btn yt-btn-sm" href="' + esc(yt.url) + '" target="_blank" rel="noopener" title="' + esc(yt.title) + ' — ' + esc(yt.channel) + '">' + PLAY_SVG + 'Watch</a>';
@@ -506,22 +506,22 @@ function moduleCard(m, prefix) {
 
 /* ---------------- index.html (dashboard home) ---------------- */
 const TIMELINE = [
-  ['Wk 1', '1 – 7 Dec', 'Kickoff — Basics (B.1–B.3) + DSA Phase 1 (D.1)', 'Placement Readiness Training runs 9 AM–4 PM (2–8 Dec) and CodeCrafters evenings start 3 Dec — deliberately the lightest week. Just start: HTML base, Git and VS Code, plus the daily 45–60 min DSA block (complexity). Sunday: first LeetCode contest.', '3 + 1 lessons'],
-  ['Wk 2', '8 – 14 Dec', 'Basics finish (B.4–B.10) + Sem 6 pre-study starts (S6.1–S6.2)', 'Training ends 8 Dec, DevFest on 13 Dec, CodeCrafters wraps 14 Dec. Finish the basics (CSS, JS, Python), then open Distributed Systems: basics + communication & coordination. DSA: arrays & two pointers (D.2).', '7 + 2 + 1 lessons'],
-  ['Wk 3', '15 – 21 Dec', 'Sem 6 pre-study — Distributed Systems + IoT start (S6.3–S6.7)', 'The December study push. Consistency & replication, fault tolerance & consensus, resource management & scheduling; then IoT architecture and sensors/embedded basics. DSA: strings & hashing, recursion (D.3–D.4).', '5 + 2 lessons'],
-  ['Wk 4', '22 – 28 Dec', 'Sem 6 pre-study — IoT + AI (S6.8–S6.13) + Bio-Rad kickoff (P.1–P.2)', 'IoT protocols, data & cloud, security & applications; academic AI: foundations & agents, search algorithms, knowledge representation & logic. Bio-Rad: patent basics + data sources — prep for the mentor/Bio-Rad discussion. DSA: linked lists (D.5).', '6 + 2 + 1 lessons'],
-  ['Wk 5', '29 Dec – 4 Jan', 'Sem 6 pre-study finish (S6.14–S6.15) + Bio-Rad data pipeline (P.3–P.4)', 'Skillzify launches Fri 1 Jan; Sem 6 college starts Mon 4 Jan. Probabilistic reasoning + ML/NLP basics complete the pre-study. Bio-Rad: collect patent data with Python, clean it with pandas. DSA: stacks & queues (D.6).', '2 + 2 + 1 lessons'],
-  ['Wk 6–7', '5 – 18 Jan', 'Module 0 — Foundations (0.1–0.11) + Bio-Rad analysis (P.5–P.8)', 'College is on — the course load goes lighter, evenings only. Foundations: how pages load, HTTP & DNS, rendering, semantic HTML, CSS, forms, animation, accessibility, Grid & Flexbox deep. Bio-Rad: TF-IDF, clustering, white-space scoring, Streamlit dashboard — project MVP done. DSA: sorting & binary search, trees (D.7–D.8).', '11 + 4 + 2 lessons'],
-  ['Wk 8–10', '19 Jan – 8 Feb', 'Module 1 — JS Deep (1.1–1.10) + DSA (D.9)', 'QUASAR 5.0 finale 23–24 Jan — that weekend is off. Closures, this & prototypes, async & fetch, the event loop, DOM events, state, DOM deep, then React. DSA: heaps (D.9), 2–3 LeetCode problems a day.', '10 + 1 lessons'],
-  ['Wk 11–12', '9 – 22 Feb', 'Module 2 — Python (2.1–2.11) + DSA (D.10)', 'Core Python, data structures, OOP and OOP deep, files & JSON pipelines, NumPy/Pandas, pytest. DSA: graphs BFS/DFS (D.10). Saturday: re-solve the week’s mistakes.', '11 + 1 lessons'],
-  ['Wk 13–15', '23 Feb – 15 Mar', 'Module 3 — Node & Express (3.1–3.10) + DSA Phase 3 (D.11)', 'Event loop, routing & middleware, REST design, auth & JWT, rate limits, testing deep, GraphQL. DSA: DP (D.11). Take the full 3 weeks.', '10 + 1 lessons'],
-  ['Wk 16–17', '16 – 29 Mar', 'Module 4 — Firebase + SQL (4.1–4.9) + DSA (D.12)', 'Auth, Firestore modelling & queries, merge rules, security rules, offline persistence, SQL contrast. DSA: interview simulation (D.12) — re-solve the whole mistake log from memory.', '9 + 1 lessons'],
-  ['Wk 18–20', '30 Mar – 19 Apr', 'Module 5 — AI Engineering ★ (5.1–5.11) + DSA patterns (D.13–D.17)', 'LLM concepts → Gemini API → prompt patterns → structured output → embeddings & RAG → failover, guardrails and AI agents. DSA patterns: sliding window, two pointers deep, greedy, bit manipulation, tries — plus timed sets (2 problems, 60 min, 3×/week) and Sunday contests. The core month.', '11 + 5 lessons'],
-  ['Wk 21', '20 – 26 Apr', 'Module 6 — Editor & Runtime (6.1–6.9) + mock interviews', 'WASM/Pyodide, CodeMirror, Monaco, Mermaid, DevTools debugging, performance profiling. DSA: mock interviews — explain your approach out loud, record yourself.', '9 lessons'],
-  ['Wk 22–24', '27 Apr – 17 May', 'Module 7 — Android (7.1–7.10) + company-tagged problems', 'Kotlin → Compose → coroutines → navigation → Room and Room deep → Firebase Android → Play Store. DSA: company-tagged LeetCode for wherever you’re applying.', '10 lessons'],
-  ['Wk 25–27', '18 May – 7 Jun', 'Module 8 — DevOps & Shipping (8.1–8.9) + interview sprint', 'Git strategies, Actions CI/CD, Docker, Render, secrets & monitoring. DSA: mediums in ~25 minutes, explaining clearly. Timed for Summer 2027 internship applications.', '9 lessons'],
-  ['Wk 28–30', '8 – 28 Jun', 'Module 9 — Industry Add-Ons (9.1–9.10) + capstone', 'React hooks, TypeScript, SQL deep, Vitest/Jest testing, system design, AWS basics, Docker Compose, Next.js, WebSockets, web performance. Rebuild a Skillzify Mini end-to-end from a blank page and deploy it.', '10 lessons + capstone'],
-  ['Wk 31', '29 – 30 Jun', 'Final pass — applications out', 'Final full re-solve of the mistake log, capstone polish, applications out before the summer window closes.', '2 days']
+  ['Wk 1', '9 – 15 Dec', 'Kickoff — Basics (B.1–B.3) + DSA Phase 1 (D.1)', 'Placement Readiness Training (2–8 Dec) is done — this is the first free week, but still deliberately light: CodeCrafters evenings run to 14 Dec, Codex Community Live on Sat 12 Dec, DevFest on Sun 13 Dec, and Skillzify social posting starts 9 Dec evenings. Just start: HTML base, Git and VS Code, plus the daily 45–60 min DSA block from 9 Dec (complexity). First LeetCode contest: Sun 20 Dec (13 Dec is DevFest).', '3 + 1 lessons'],
+  ['Wk 2', '16 – 22 Dec', 'Basics finish (B.4–B.10) + Sem 6 pre-study starts (S6.1–S6.3)', 'First clear week — no training, no CodeCrafters. Finish the basics (CSS, JS, Python), then open Distributed Systems: basics, communication & coordination, consistency & replication. Pune Expo starts Tue 22 Dec (runs 22–24 Dec). DSA: arrays & two pointers (D.2). Sunday: first LeetCode contest.', '7 + 3 + 1 lessons'],
+  ['Wk 3', '23 – 29 Dec', 'Sem 6 pre-study push — Distributed Systems finish + IoT (S6.4–S6.10)', 'The December study push — the freest week of the month. Fault tolerance & consensus, resource management & scheduling; then the full IoT block: architecture, sensors/embedded basics, protocols, data & cloud, security & applications. Pune Expo wraps Thu 24 Dec. DSA: strings & hashing, recursion (D.3–D.4).', '7 + 2 lessons'],
+  ['Wk 4', '30 Dec – 5 Jan', 'Sem 6 pre-study finish — academic AI (S6.11–S6.15) + Bio-Rad kickoff (P.1–P.2)', 'Skillzify launches Fri 1 Jan — keep launch day light. Academic AI: foundations & agents, search algorithms, knowledge representation & logic, probabilistic reasoning, ML/NLP basics — pre-study done by Sun 3 Jan, before Sem 6 college starts Mon 4 Jan. Bio-Rad: patent basics + data sources — prep for the mentor/Bio-Rad discussion. DSA: linked lists (D.5).', '5 + 2 + 1 lessons'],
+  ['Wk 5', '6 – 12 Jan', 'Bio-Rad data pipeline (P.3–P.4) + DSA (D.6)', 'First full college week — deliberately light, evenings only. Bio-Rad: collect patent data with Python, clean it with pandas. DSA: stacks & queues (D.6), daily block continues.', '2 + 1 lessons'],
+  ['Wk 6–7', '13 – 26 Jan', 'Module 0 — Foundations (0.1–0.11) + Bio-Rad analysis (P.5–P.8)', 'College is on — the course load goes lighter, evenings only. QUASAR 5.0 finale 23–24 Jan — that weekend is off. Foundations: how pages load, HTTP & DNS, rendering, semantic HTML, CSS, forms, animation, accessibility, Grid & Flexbox deep. Bio-Rad: TF-IDF, clustering, white-space scoring, Streamlit dashboard — project MVP done. DSA: sorting & binary search, trees (D.7–D.8).', '11 + 4 + 2 lessons'],
+  ['Wk 8–10', '27 Jan – 16 Feb', 'Module 1 — JS Deep (1.1–1.10) + DSA (D.9)', 'Closures, this & prototypes, async & fetch, the event loop, DOM events, state, DOM deep, then React. DSA: heaps (D.9), 2–3 LeetCode problems a day.', '10 + 1 lessons'],
+  ['Wk 11–12', '17 Feb – 2 Mar', 'Module 2 — Python (2.1–2.11) + DSA (D.10)', 'Core Python, data structures, OOP and OOP deep, files & JSON pipelines, NumPy/Pandas, pytest. DSA: graphs BFS/DFS (D.10). Saturday: re-solve the week’s mistakes.', '11 + 1 lessons'],
+  ['Wk 13–15', '3 – 23 Mar', 'Module 3 — Node & Express (3.1–3.10) + DSA Phase 3 (D.11)', 'Event loop, routing & middleware, REST design, auth & JWT, rate limits, testing deep, GraphQL. DSA: DP (D.11). Take the full 3 weeks.', '10 + 1 lessons'],
+  ['Wk 16–17', '24 Mar – 6 Apr', 'Module 4 — Firebase + SQL (4.1–4.9) + DSA (D.12)', 'Auth, Firestore modelling & queries, merge rules, security rules, offline persistence, SQL contrast. DSA: interview simulation (D.12) — re-solve the whole mistake log from memory.', '9 + 1 lessons'],
+  ['Wk 18–20', '7 – 27 Apr', 'Module 5 — AI Engineering ★ (5.1–5.11) + DSA patterns (D.13–D.17)', 'LLM concepts → Gemini API → prompt patterns → structured output → embeddings & RAG → failover, guardrails and AI agents. DSA patterns: sliding window, two pointers deep, greedy, bit manipulation, tries — plus timed sets (2 problems, 60 min, 3×/week) and Sunday contests. The core month.', '11 + 5 lessons'],
+  ['Wk 21', '28 Apr – 4 May', 'Module 6 — Editor & Runtime (6.1–6.9) + mock interviews', 'WASM/Pyodide, CodeMirror, Monaco, Mermaid, DevTools debugging, performance profiling. DSA: mock interviews — explain your approach out loud, record yourself.', '9 lessons'],
+  ['Wk 22–24', '5 – 25 May', 'Module 7 — Android (7.1–7.10) + company-tagged problems', 'Kotlin → Compose → coroutines → navigation → Room and Room deep → Firebase Android → Play Store. DSA: company-tagged LeetCode for wherever you’re applying.', '10 lessons'],
+  ['Wk 25–27', '26 May – 15 Jun', 'Module 8 — DevOps & Shipping (8.1–8.9) + interview sprint', 'Git strategies, Actions CI/CD, Docker, Render, secrets & monitoring. DSA: mediums in ~25 minutes, explaining clearly. Timed for Summer 2027 internship applications.', '9 lessons'],
+  ['Wk 28–30', '16 Jun – 6 Jul', 'Module 9 — Industry Add-Ons (9.1–9.10) + capstone', 'React hooks, TypeScript, SQL deep, Vitest/Jest testing, system design, AWS basics, Docker Compose, Next.js, WebSockets, web performance. Rebuild a Skillzify Mini end-to-end from a blank page and deploy it.', '10 lessons + capstone'],
+  ['Wk 31', '7 – 8 Jul', 'Final pass — applications out', 'Final full re-solve of the mistake log, capstone polish, applications out before the summer window closes.', '2 days']
 ];
 function buildHome() {
   let h = head('Full Stack Development with AI — Study Lessons', 'assets/css/style.css');
@@ -529,10 +529,10 @@ function buildHome() {
   h += '<main class="wrap">\n';
   /* hero */
   h += '<section class="hero"><div class="hero-grid"><div>\n' +
-    '<div class="eyebrow">For Vikas • Starts Tue 1 Dec 2026 • Sem 6 from 4 Jan 2027</div>\n' +
+    '<div class="eyebrow">For Vikas • Starts Wed 9 Dec 2026 • Sem 6 from 4 Jan 2027</div>\n' +
     '<h1>Full study lessons for the whole Skillzify stack — with AI.</h1>\n' +
     '<p class="lead">This is no longer just a roadmap. Every module is now a set of <b>complete written lessons</b>: watch the video, read the concept explained in plain language, see the real code, how that exact idea works inside Skillzify v2, a hands-on practice task, and self-check questions with answers. Read a lesson, do the task, check yourself — then move on. December front-loads your Sem 6 pre-study and the Bio-Rad project track; the full-stack modules run through to June.</p>\n' +
-    '<div class="chips"><span class="chip">14 modules • 150 lessons</span><span class="chip">31 weeks • 1 Dec 2026 – 30 Jun 2027</span><span class="chip">Video + reading + practice in every lesson</span><span class="chip">DSA daily, in the same plan</span></div>\n' +
+    '<div class="chips"><span class="chip">14 modules • 150 lessons</span><span class="chip">31 weeks • 9 Dec 2026 – 8 Jul 2027</span><span class="chip">Video + reading + practice in every lesson</span><span class="chip">DSA daily, in the same plan</span></div>\n' +
     '<div class="ctas"><a class="btn btn-primary" href="lessons/b-1.html">Open Lesson B.1 — HTML Base</a><a class="btn btn-secondary" href="practice.html">🎯 Practice quizzes</a><a class="btn btn-secondary" href="#timeline">See the week-by-week schedule ↓</a></div>\n' +
     '<p style="font-size:13.5px;color:var(--faint);margin-top:14px;max-width:560px">The rule for every lesson: <b style="color:var(--text)">Watch → read it → say it back in your own words → do the practice task → answer the self-checks.</b> If you can’t explain it, you haven’t learned it yet.</p>\n' +
     '</div>\n' +
@@ -603,7 +603,7 @@ function buildHome() {
   h += '</div>\n<p id="noResults" class="hidden" style="color:var(--muted);font-size:14px">No modules in this filter.</p>\n</section>\n';
   h += '<section class="section" id="review">\n<h2>Marked for review</h2><p class="sub">Lessons you starred with ☆ — re-read them, re-solve their problems, then unstar. This list saves in this browser.</p>\n<div id="reviewList"></div>\n</section>\n';
   /* timeline */
-  h += '<section class="section" id="timeline">\n<h2>Week-by-week study schedule — full-stack + DSA + Sem 6 + Bio-Rad together</h2><p class="sub">One combined plan from Tue 1 Dec 2026: full-stack lessons in the morning, a 45–60 minute DSA block every day, LeetCode Weekly Contest every Sunday, Saturday for re-solving the week’s mistakes. December is deliberately lighter — placement training (2–8 Dec, 9 AM–4 PM), CodeCrafters evenings (3–14 Dec), DevFest (13 Dec) — and front-loads the Sem 6 pre-study and the Bio-Rad project track before college starts Mon 4 Jan 2027. After that the course load lightens around college; Skillzify launches 1 Jan and QUASAR 5.0 lands 23–24 Jan. One full rest day every week.</p>\n<div class="timeline">\n';
+  h += '<section class="section" id="timeline">\n<h2>Week-by-week study schedule — full-stack + DSA + Sem 6 + Bio-Rad together</h2><p class="sub">One combined plan from Wed 9 Dec 2026 (the first free day after placement training, 2–8 Dec): full-stack lessons in the morning, a 45–60 minute DSA block every day from 9 Dec, LeetCode Weekly Contest every Sunday, Saturday for re-solving the week’s mistakes. Week 1 stays light — CodeCrafters evenings (to 14 Dec), Codex Community Live (12 Dec), DevFest (13 Dec), Skillzify social posting from 9 Dec — then December front-loads the Sem 6 pre-study (done by Sun 3 Jan) and the Bio-Rad kickoff before college starts Mon 4 Jan 2027. Pune Expo runs 22–24 Dec, Skillzify launches Fri 1 Jan (kept light), and QUASAR 5.0 lands 23–24 Jan. After college starts, the course load lightens around it. One full rest day every week.</p>\n<div class="timeline">\n';
   for (const w of TIMELINE) {
     h += '<div class="week"><b>' + esc(w[0]) + '<br>' + esc(w[1]) + '</b><div><strong>' + esc(w[2]) + '</strong><p>' + esc(w[3]) + '</p></div><span>' + esc(w[4]) + '</span></div>\n';
   }
