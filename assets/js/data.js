@@ -1,5 +1,5 @@
 window.FSAI = {
-  "total": 150,
+  "total": 142,
   "modules": [
     {
       "id": "B",
@@ -19,7 +19,7 @@ window.FSAI = {
       "title": "DSA — Data Structures & Algorithms",
       "desc": "The interview filter. Patterns, not memorization: complexity, arrays, strings, recursion, linked lists, stacks, trees, heaps, graphs and DP — on Striver’s A2Z sheet with LeetCode practice, a mistake log, spaced re-solves and a Sunday contest. Runs daily alongside the full-stack track.",
       "meta": [
-        "Weeks 1–20 • 9 Dec – 27 Apr",
+        "Weeks 1–19 • 9 Dec – 20 Apr",
         "Spine: Striver A2Z • Practice: LeetCode"
       ],
       "track": "dsa",
@@ -31,7 +31,7 @@ window.FSAI = {
       "title": "Foundations — How the Web Actually Works",
       "desc": "HTTP, the browser rendering path, semantic HTML, the CSS box model, and JavaScript as behaviour. The base everything else stands on.",
       "meta": [
-        "Weeks 6–7 • 13 – 26 Jan",
+        "Weeks 4–6 • 30 Dec – 19 Jan",
         "Files: index.html • style.css • app.js"
       ],
       "track": "frontend",
@@ -43,7 +43,7 @@ window.FSAI = {
       "title": "JavaScript Deep + Modern Frontend",
       "desc": "From JS that works to JS you can reason about — ES6+, async, state — then React, because that is what full-stack roles actually ask for.",
       "meta": [
-        "Weeks 8–10 • 27 Jan – 16 Feb",
+        "Weeks 7–9 • 20 Jan – 9 Feb",
         "Files: learn.js • sync.js • mastery.js"
       ],
       "track": "frontend",
@@ -55,7 +55,7 @@ window.FSAI = {
       "title": "Python Fluency — The Language Skillzify Teaches & Uses",
       "desc": "Python is both the subject and a tool: it generates Skillzify's flowcharts and it's the language of AI. Learn it to advanced level, in PyCharm.",
       "meta": [
-        "Weeks 11–12 • 17 Feb – 2 Mar",
+        "Weeks 10–11 • 10 – 23 Feb",
         "Files: flowchart-gen.py • flowchart-algo.py"
       ],
       "track": "backend",
@@ -67,7 +67,7 @@ window.FSAI = {
       "title": "Backend — Node.js & Express, Properly",
       "desc": "Skillzify's entire backend is one 41KB server.js. By the end of this module you should be able to write it — and explain every protection inside it.",
       "meta": [
-        "Weeks 13–15 • 3 – 23 Mar",
+        "Weeks 12–14 • 24 Feb – 16 Mar",
         "Files: server.js • package.json • .env"
       ],
       "track": "backend",
@@ -79,7 +79,7 @@ window.FSAI = {
       "title": "Data & Auth — Firebase, plus SQL",
       "desc": "Firestore's merge rules are the cleverest part of Skillzify. Learn them deeply — then learn relational data, because most companies do not run on Firestore.",
       "meta": [
-        "Weeks 16–17 • 24 Mar – 6 Apr",
+        "Weeks 15–16 • 17 – 30 Mar",
         "Files: auth.js • sync.js • firestore.rules"
       ],
       "track": "database",
@@ -91,7 +91,7 @@ window.FSAI = {
       "title": "AI Engineering — From Gemini Calls to RAG Systems ★",
       "desc": "The longest module, on purpose. Skillzify already does real AI engineering — failover, rotation, caps. This module teaches the concepts underneath, plus the RAG stack sold elsewhere as 'AI full stack'.",
       "meta": [
-        "Weeks 18–20 • 7 – 27 Apr",
+        "Weeks 17–19 • 31 Mar – 20 Apr",
         "Files: ai.js • server.js AI routes • 15 modes"
       ],
       "track": "ai",
@@ -103,7 +103,7 @@ window.FSAI = {
       "title": "Product Tools — Editor, In-Browser Runtime & Diagrams",
       "desc": "The 'how does the compiler run Python with no server?' module. Short, fascinating, and what makes Skillzify different from a tutorial site.",
       "meta": [
-        "Week 21 • 28 Apr – 4 May",
+        "Week 20 • 21 – 27 Apr",
         "Files: compiler.html • Pyodide • CodeMirror • Mermaid"
       ],
       "track": "frontend",
@@ -115,7 +115,7 @@ window.FSAI = {
       "title": "Android — Kotlin & Jetpack Compose",
       "desc": "Same product, second platform, same Firebase backend. Learn it screen by screen in Android Studio, saving Chaquopy for last.",
       "meta": [
-        "Weeks 22–24 • 5 – 25 May",
+        "Weeks 21–23 • 28 Apr – 18 May",
         "Files: android/ • Gradle 8.10.2 • JDK 17"
       ],
       "track": "android",
@@ -127,7 +127,7 @@ window.FSAI = {
       "title": "DevOps, Cloud & Shipping Like a Professional",
       "desc": "You already use GitHub Actions, Render and GA4 — now understand them line by line, and add the AWS/Docker literacy internships expect.",
       "meta": [
-        "Weeks 25–27 • 26 May – 15 Jun",
+        "Weeks 24–26 • 19 May – 8 Jun",
         "Files: build-apk.yml • render.yaml • SECURITY.md"
       ],
       "track": "devops",
@@ -139,7 +139,7 @@ window.FSAI = {
       "title": "M9 — Industry Add-Ons",
       "desc": "The industry layer on top of the Skillzify stack: React hooks, TypeScript, SQL deep, Vitest/Jest testing, system design for interviews, AWS basics, Docker Compose, Next.js, WebSockets and web performance. The tools job descriptions ask for, sequenced after the core stack.",
       "meta": [
-        "Weeks 28–30 • 16 Jun – 6 Jul",
+        "Weeks 27–29 • 9 – 29 Jun",
         "Skills: React • TypeScript • SQL • AWS • Next.js • Testing"
       ],
       "track": "industry",
@@ -156,18 +156,6 @@ window.FSAI = {
       ],
       "track": "sem6",
       "count": 15
-    },
-    {
-      "id": "P",
-      "badge": "P",
-      "title": "Bio-Rad Project — Patent Landscape",
-      "desc": "The learning track for the Bio-Rad mentored project (SRJ-202610-6218): build a patent landscape and white-space finder for a medical-device area. Patent basics and data sources, collecting with Python, cleaning with pandas, TF-IDF text mining, clustering with scikit-learn, trend and white-space scoring, and a Streamlit dashboard. Studied Dec–Jan, alongside the project itself.",
-      "meta": [
-        "Weeks 4–7 • 30 Dec – 26 Jan",
-        "Skills: patents • pandas • TF-IDF • Streamlit"
-      ],
-      "track": "project",
-      "count": 8
     }
   ],
   "lessons": [
@@ -6866,542 +6854,6 @@ window.FSAI = {
         [
           "TF-IDF",
           "A word weighting: term frequency in a document times inverse document frequency across the corpus, rewarding distinctive words."
-        ]
-      ],
-      "striver": null,
-      "leetcode": null
-    },
-    {
-      "id": "P.1",
-      "module": "P",
-      "moduleTitle": "Bio-Rad Project — Patent Landscape",
-      "title": "Patent Basics — Families, Codes & Claims",
-      "sub": "Read a patent record without getting lost",
-      "mins": 40,
-      "track": "project",
-      "url": "lessons/p-1.html",
-      "yt": {
-        "url": "https://www.youtube.com/watch?v=PFgEbj2gY2Y",
-        "title": "What is a Patent - Patent Definition - Patents Basics #patent #rolfclaessen",
-        "channel": "Rolf Claessen"
-      },
-      "subtopics": [
-        "1. What a patent actually is",
-        "2. Patent families: one invention, many documents",
-        "3. Classification codes: CPC and IPC",
-        "4. Assignees, inventors, claims and prior art"
-      ],
-      "checks": [
-        [
-          "Why must the tool deduplicate by patent family before counting?",
-          "Because one invention filed in several countries creates several publications. Counting publications overcounts inventions and distorts assignee rankings and trends; counting families counts each invention once."
-        ],
-        [
-          "What is the difference between an inventor and an assignee?",
-          "The inventor is the person who created the invention. The assignee is the company or institution that owns the patent rights. Landscape analysis ranks assignees to show who is investing in an area."
-        ],
-        [
-          "Why search with CPC codes as well as keywords?",
-          "CPC codes are assigned by patent examiners and group inventions by technology even when titles use unusual words. Keywords alone miss documents; codes alone can be too broad. Together they give a reliable collection."
-        ],
-        [
-          "What do claims do that the abstract does not?",
-          "The abstract summarises the invention for readers. The claims are the legal sentences that define exactly what is protected, so they set the boundary of the right rather than just describing it."
-        ]
-      ],
-      "cards": [
-        [
-          "Patent",
-          "A time-limited legal right granted in exchange for disclosing an invention, recorded as a structured document with title, abstract, dates, people and codes."
-        ],
-        [
-          "Patent family",
-          "All publications for the same invention across jurisdictions, linked by priority claims; the unit you count to avoid double-counting."
-        ],
-        [
-          "CPC / IPC",
-          "Classification systems that tag patents by technology area; CPC is finer-grained and used with keywords to collect and group patents reliably."
-        ],
-        [
-          "Assignee",
-          "The company or institution that owns the patent; the basis for ranking who is active in a technology area."
-        ],
-        [
-          "Claims",
-          "The numbered legal sentences defining exactly what the patent protects, as opposed to the abstract which only summarises."
-        ],
-        [
-          "Prior art",
-          "Everything known before a filing date that limits what can be claimed as new; the reason filing dates matter in trend analysis."
-        ]
-      ],
-      "striver": null,
-      "leetcode": null
-    },
-    {
-      "id": "P.2",
-      "module": "P",
-      "moduleTitle": "Bio-Rad Project — Patent Landscape",
-      "title": "Patent Data Sources & APIs",
-      "sub": "Pick the right source for each job",
-      "mins": 40,
-      "track": "project",
-      "url": "lessons/p-2.html",
-      "yt": {
-        "url": "https://www.youtube.com/watch?v=UnjsKwGW9QI",
-        "title": "How to Do a Patent Search? (Before You File Anything)",
-        "channel": "J.D. Houvener / Bold Patents Law Firm"
-      },
-      "subtopics": [
-        "1. What you need from a source",
-        "2. The five sources at a glance",
-        "3. Rate limits, keys and bulk options",
-        "4. Choosing and documenting your sources"
-      ],
-      "checks": [
-        [
-          "Why is Google Patents a verification tool rather than the main collection source?",
-          "It has no official public API for bulk collection and its terms do not support automated scraping, but its search interface is excellent for manually checking that your collected counts look right."
-        ],
-        [
-          "What does an HTTP 429 response usually mean?",
-          "Too many requests: you have hit the source's rate limit. The correct response is to slow down, back off, and cache results instead of retrying immediately."
-        ],
-        [
-          "Why does family data quality decide between sources?",
-          "Without a reliable family identifier you cannot deduplicate one invention filed in many countries, so every count, ranking and trend downstream is inflated."
-        ],
-        [
-          "When do bulk downloads beat a paginated API?",
-          "When the technology area is so large that per-request limits make collection impractical. Bulk files remove the request ceiling at the cost of more local storage and parsing."
-        ]
-      ],
-      "cards": [
-        [
-          "PatentsView",
-          "The USPTO's API for clean US patent data with documented endpoints and research-friendly limits."
-        ],
-        [
-          "EPO OPS",
-          "The European Patent Office's Open Patent Services API, covering worldwide bibliographic and family data under a registered quota."
-        ],
-        [
-          "Rate limit",
-          "A cap on requests per time window tied to your API key; exceeding it returns errors such as HTTP 429."
-        ],
-        [
-          "Bulk data",
-          "Downloadable patent datasets published by an office, avoiding per-request limits for large collections."
-        ],
-        [
-          "Field coverage",
-          "Which of your required fields a source actually provides — the first check when choosing a source."
-        ],
-        [
-          "Decision log",
-          "A running record of source, query and scope choices and why they were made, so mentors can audit the method."
-        ]
-      ],
-      "striver": null,
-      "leetcode": null
-    },
-    {
-      "id": "P.3",
-      "module": "P",
-      "moduleTitle": "Bio-Rad Project — Patent Landscape",
-      "title": "Collecting Patent Data with Python",
-      "sub": "Polite, resumable, and saved raw",
-      "mins": 45,
-      "track": "project",
-      "url": "lessons/p-3.html",
-      "yt": {
-        "url": "https://www.youtube.com/watch?v=hCkFg9cE2pM",
-        "title": "10 Python API Requests Every Developer Should Know",
-        "channel": "Dev Level Up"
-      },
-      "subtopics": [
-        "1. The shape of a collection run",
-        "2. Requests, timeouts and status codes",
-        "3. Retries with backoff",
-        "4. Saving raw, resuming, and being a good citizen"
-      ],
-      "checks": [
-        [
-          "Why save raw JSON before cleaning anything?",
-          "So cleaning bugs never force a re-collection. Raw data is the evidence of what the source returned; every cleaned dataset can be rebuilt from it offline."
-        ],
-        [
-          "Which failures should be retried and which should not?",
-          "Retry transient failures: network errors, 429 rate limits and 5xx server errors. Do not retry 400-style errors, because the request itself is wrong and will fail identically every time."
-        ],
-        [
-          "What does exponential backoff do?",
-          "It increases the wait between retries (1s, 2s, 4s...) so a struggling or rate-limiting server gets room to recover instead of being hammered."
-        ],
-        [
-          "Why must every requests call have a timeout?",
-          "Without one, a hung connection can stall the whole collection forever. A timeout turns a hang into a catchable, retryable failure."
-        ]
-      ],
-      "cards": [
-        [
-          "Pagination",
-          "Fetching results page by page with a page size and page number until the reported total is collected."
-        ],
-        [
-          "Raw JSON",
-          "The API response saved exactly as received, before any cleaning, so datasets can be rebuilt offline."
-        ],
-        [
-          "Exponential backoff",
-          "Retrying after waits that double each time, giving a busy server room to recover."
-        ],
-        [
-          "Timeout",
-          "A maximum wait for a response, turning a hung connection into a retryable error instead of a stall."
-        ],
-        [
-          "HTTP 429",
-          "The status code for too many requests — the signal to slow down and back off."
-        ],
-        [
-          "Resumable collection",
-          "A collector that records finished pages and skips them on restart, so interruptions cost minutes, not the whole run."
-        ]
-      ],
-      "striver": null,
-      "leetcode": null
-    },
-    {
-      "id": "P.4",
-      "module": "P",
-      "moduleTitle": "Bio-Rad Project — Patent Landscape",
-      "title": "Cleaning Patent Data with pandas",
-      "sub": "From raw JSON to a table you can trust",
-      "mins": 45,
-      "track": "project",
-      "url": "lessons/p-4.html",
-      "yt": {
-        "url": "https://www.youtube.com/watch?v=bDhvCp3_lYw",
-        "title": "Data Cleaning in Pandas | Python Pandas Tutorials",
-        "channel": "Alex The Analyst"
-      },
-      "subtopics": [
-        "1. A DataFrame is the working table",
-        "2. Deduplicate by family",
-        "3. Normalising assignee names",
-        "4. Missing values and storage"
-      ],
-      "checks": [
-        [
-          "Why deduplicate on publication number before collapsing families?",
-          "The same document returned by overlapping searches is an exact duplicate. Removing those first keeps the family step meaningful and makes the row-count funnel easy to explain."
-        ],
-        [
-          "What goes wrong if assignee names are not normalised?",
-          "One company written several ways becomes several small assignees, so rankings understate real players and trend-per-assignee charts fragment."
-        ],
-        [
-          "How should missing values be handled?",
-          "Per column, deliberately: drop rows that cannot be deduplicated, flag rows missing text but keep them, and never invent a missing assignee. Count missing values before deciding."
-        ],
-        [
-          "CSV or SQLite for the cleaned table — what decides it?",
-          "CSV for small, shareable, inspectable datasets. SQLite when the data grows and you want filtered queries without loading everything into memory."
-        ]
-      ],
-      "cards": [
-        [
-          "DataFrame",
-          "pandas' table structure with named columns, built from records with pd.DataFrame and inspected with head, shape and isna."
-        ],
-        [
-          "drop_duplicates",
-          "The pandas method that removes repeated rows on chosen columns — here, one row per patent family."
-        ],
-        [
-          "Assignee normalisation",
-          "Cleaning company name variants (case, punctuation, legal suffixes) so one player is counted once."
-        ],
-        [
-          "groupby",
-          "Splitting a DataFrame by a column's values to count or aggregate per group, like patents per assignee."
-        ],
-        [
-          "Missing values",
-          "Empty fields counted with isna and handled per column by dropping, flagging or filling — never by guessing."
-        ],
-        [
-          "SQLite",
-          "A file-based database for storing the cleaned table when CSV becomes too big to load whole."
-        ]
-      ],
-      "striver": null,
-      "leetcode": null
-    },
-    {
-      "id": "P.5",
-      "module": "P",
-      "moduleTitle": "Bio-Rad Project — Patent Landscape",
-      "title": "Text Mining & TF-IDF",
-      "sub": "Turn patent words into numbers",
-      "mins": 40,
-      "track": "project",
-      "url": "lessons/p-5.html",
-      "yt": {
-        "url": "https://www.youtube.com/watch?v=O9aAwvk6SNI",
-        "title": "Term Frequency - Inverse Document Frequency (TF-IDF) | Feature Extraction | NLP | Python",
-        "channel": "Hackers Realm"
-      },
-      "subtopics": [
-        "1. Why text needs numbers",
-        "2. Tokenising and stop words",
-        "3. TF-IDF: common here, rare overall",
-        "4. Reading the vectors before trusting them"
-      ],
-      "checks": [
-        [
-          "Why does the word insulin score low in TF-IDF for an insulin pump collection?",
-          "Because inverse document frequency penalises words that appear in almost every document. A word everywhere cannot separate themes, however important it is to the topic."
-        ],
-        [
-          "What do stop words remove, and why add patent-specific ones?",
-          "They remove high-frequency words with no topic signal. Patent boilerplate like embodiment and comprising appears constantly, so a custom list stops it from polluting the vectors."
-        ],
-        [
-          "Why use ngrams instead of single words only?",
-          "Word pairs like insulin pump or occlusion detection carry meaning that single words lose. Bigrams let the vectoriser treat those phrases as single features."
-        ],
-        [
-          "What shape is the TF-IDF matrix and what does each row mean?",
-          "One row per patent and one column per vocabulary token, mostly zeros. Each row is that patent's numeric fingerprint, ready for clustering."
-        ]
-      ],
-      "cards": [
-        [
-          "Tokenising",
-          "Splitting text into words, lowercased and cleaned, as the first step from prose to numbers."
-        ],
-        [
-          "Stop words",
-          "High-frequency words with no topic signal, removed before vectorising; patent text needs custom additions."
-        ],
-        [
-          "TF-IDF",
-          "Term frequency times inverse document frequency: rewards words common in a document but rare across the collection."
-        ],
-        [
-          "TfidfVectorizer",
-          "scikit-learn's tool that learns a vocabulary from texts and produces the sparse TF-IDF matrix."
-        ],
-        [
-          "Ngram",
-          "A sequence of words treated as one token, like the bigram insulin pump, preserving phrase meaning."
-        ],
-        [
-          "Sparse matrix",
-          "A matrix stored by its non-zero entries only — the natural shape of TF-IDF output, mostly zeros."
-        ]
-      ],
-      "striver": null,
-      "leetcode": null
-    },
-    {
-      "id": "P.6",
-      "module": "P",
-      "moduleTitle": "Bio-Rad Project — Patent Landscape",
-      "title": "Clustering Patents with scikit-learn",
-      "sub": "Find the themes hiding in the collection",
-      "mins": 45,
-      "track": "project",
-      "url": "lessons/p-6.html",
-      "yt": {
-        "url": "https://www.youtube.com/watch?v=4Bbkl3xcc_c",
-        "title": "Unsupervised Learning Explained | K-Means, DBSCAN, PCA, Anomaly Detection + Python",
-        "channel": "Ai Engineer | Azizullah"
-      },
-      "subtopics": [
-        "1. What clustering gives the landscape",
-        "2. KMeans: pick centres, assign, repeat",
-        "3. Choosing k and the hierarchical alternative",
-        "4. Labelling clusters with terms and CPC codes"
-      ],
-      "checks": [
-        [
-          "Why set random_state in KMeans?",
-          "KMeans starts from random centres, so without a fixed seed each run can produce different clusters. A fixed random_state makes the landscape reproducible and discussable."
-        ],
-        [
-          "What do the elbow method and silhouette score each tell you?",
-          "The elbow shows where adding clusters stops improving tightness much. The silhouette score measures how well-separated clusters are. Together they narrow the plausible range for k."
-        ],
-        [
-          "How do you turn Cluster 3 into a readable name?",
-          "From the cluster's highest-weight TF-IDF terms and its most common CPC codes, checked against a few member patents read by hand."
-        ],
-        [
-          "When is hierarchical clustering preferable to KMeans?",
-          "When you do not know k in advance or want to see how themes nest inside larger themes. It is slower, so it often cross-checks KMeans on a sample rather than replacing it at scale."
-        ]
-      ],
-      "cards": [
-        [
-          "KMeans",
-          "A clustering algorithm that assigns points to k centres and recomputes the centres until assignments stabilise."
-        ],
-        [
-          "k",
-          "The number of clusters requested from KMeans; chosen by the analyst, not discovered automatically."
-        ],
-        [
-          "Elbow method",
-          "Plotting clustering tightness against k and choosing the bend where extra clusters stop helping much."
-        ],
-        [
-          "Silhouette score",
-          "A measure of how much closer points are to their own cluster than to the next nearest; higher means better separated."
-        ],
-        [
-          "Hierarchical clustering",
-          "Merging the closest points step by step into a tree that can be cut at any height to get clusters."
-        ],
-        [
-          "Cluster label",
-          "A human-readable name for a cluster derived from its top TF-IDF terms and dominant CPC codes."
-        ]
-      ],
-      "striver": null,
-      "leetcode": null
-    },
-    {
-      "id": "P.7",
-      "module": "P",
-      "moduleTitle": "Bio-Rad Project — Patent Landscape",
-      "title": "Trends & White-Space Scoring",
-      "sub": "Crowded, cooling, or wide open?",
-      "mins": 45,
-      "track": "project",
-      "url": "lessons/p-7.html",
-      "yt": {
-        "url": "https://www.youtube.com/watch?v=SlfF_vyTl1E",
-        "title": "[Tips&Tricks] How to carry out a Patent Landscape analysis with Orbit Intelligence?",
-        "channel": "Questel"
-      },
-      "subtopics": [
-        "1. Ranking the players",
-        "2. Filings per year: the trend lines",
-        "3. Density versus recent activity",
-        "4. A simple, explainable white-space score"
-      ],
-      "checks": [
-        [
-          "Why use filing year rather than publication year for trends?",
-          "Publication lags filing by about eighteen months, so publication-year trends are shifted late and the most recent years look artificially empty. Filing year shows when inventors actually acted."
-        ],
-        [
-          "Why is density alone not enough to find white spaces?",
-          "A small cluster might be new and heating up rather than open. White-space judgement needs both total density and recent activity to tell sparse-and-quiet from sparse-and-accelerating."
-        ],
-        [
-          "What can a sparse, quiet cluster mean besides opportunity?",
-          "It can mean the idea does not work, the market is absent, or the problem was solved another way. That is why the tool flags candidates for expert review instead of declaring opportunities."
-        ],
-        [
-          "Why keep the white-space score formula simple?",
-          "So every ingredient can be shown and challenged. An explainable score with visible weights is more trustworthy to mentors than a black-box number."
-        ]
-      ],
-      "cards": [
-        [
-          "Assignee ranking",
-          "Patent family counts per normalised assignee, sorted descending, with each player's share of the landscape."
-        ],
-        [
-          "Filing trend",
-          "Families counted by filing year, overall and per cluster or assignee, showing where investment is rising or cooling."
-        ],
-        [
-          "Density",
-          "How crowded a cluster is in total, usually its size relative to the largest cluster."
-        ],
-        [
-          "Recent activity",
-          "The share of a cluster's filings in the last few years, distinguishing heating-up areas from quiet ones."
-        ],
-        [
-          "White space",
-          "A sub-area with low density and low recent activity that may offer room to innovate, flagged for expert review."
-        ],
-        [
-          "White-space score",
-          "A simple transparent combination of normalised density and recent activity, ranking clusters from crowded to open."
-        ]
-      ],
-      "striver": null,
-      "leetcode": null
-    },
-    {
-      "id": "P.8",
-      "module": "P",
-      "moduleTitle": "Bio-Rad Project — Patent Landscape",
-      "title": "Dashboard with Streamlit",
-      "sub": "Make the landscape explorable",
-      "mins": 40,
-      "track": "project",
-      "url": "lessons/p-8.html",
-      "yt": {
-        "url": "https://www.youtube.com/watch?v=7yAw1nPareM",
-        "title": "Python Interactive Dashboard Development using Streamlit and Plotly",
-        "channel": "Programming Is Fun"
-      },
-      "subtopics": [
-        "1. Why Streamlit fits this project",
-        "2. Charts: ranking and trends",
-        "3. The cluster map table and filters",
-        "4. Export, limits and the demo"
-      ],
-      "checks": [
-        [
-          "How does Streamlit turn a script into an app?",
-          "It renders display calls as a web page and re-runs the whole script whenever a widget value changes, so filtered DataFrames and charts update automatically with no separate frontend code."
-        ],
-        [
-          "Why cache the data load with st.cache_data?",
-          "Because the script re-runs on every interaction. Caching stops the file being re-read from disk on each slider move, keeping the dashboard responsive."
-        ],
-        [
-          "Why must the CSV export reflect the current filters?",
-          "So a downloaded file is never mistaken for the full landscape. Exporting the filtered view, clearly labelled, keeps every number traceable to the patents behind it."
-        ],
-        [
-          "What is Streamlit not suited for here?",
-          "A public product with user accounts, fine-grained permissions and heavy concurrent traffic. It is ideal for a small-team internal demo tool, which is what this MVP needs."
-        ]
-      ],
-      "cards": [
-        [
-          "Streamlit",
-          "A Python framework that turns a script into a web app, re-running it on every widget interaction."
-        ],
-        [
-          "st.bar_chart / st.line_chart",
-          "Built-in charts that accept a DataFrame directly — here, assignee rankings and filings per year."
-        ],
-        [
-          "st.dataframe",
-          "An interactive table widget showing the cluster map and the underlying patent list."
-        ],
-        [
-          "Sidebar filter",
-          "A widget in the sidebar (slider, multiselect) whose value narrows the DataFrame feeding every view."
-        ],
-        [
-          "st.cache_data",
-          "A decorator that caches data loading so re-runs do not re-read files from disk."
-        ],
-        [
-          "st.download_button",
-          "A button that exports data — here the filtered patent list as CSV — for review outside the dashboard."
         ]
       ],
       "striver": null,

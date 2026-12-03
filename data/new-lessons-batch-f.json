@@ -1,325 +1,325 @@
 {
- "lessons": [
-  {
-   "id": "S6.11",
-   "module": "S6",
-   "t": "AI Foundations & Intelligent Agents",
-   "sub": "What AI is, and what an agent does",
-   "mins": 40,
-   "goal": "By the end you can define AI in exam terms, explain the Turing test, write a PEAS description for any system, and tell the five agent types apart with examples.",
-   "body": "<h4>1. What AI is: four ways to define it</h4><p>Artificial Intelligence is the study of building systems that act intelligently. Textbooks group definitions into four boxes: thinking humanly (modelling how minds reason), thinking rationally (following correct logic), acting humanly (behaving so a person cannot tell the difference), and acting rationally (doing the right thing to achieve a goal). The modern, exam-friendly definition is the last one: <code>AI</code> is about rational agents that perceive an environment and act to maximise a performance measure.</p><p>The <code>Turing test</code> belongs to the acting-humanly box: a judge chats by text with a human and a machine, and if the judge cannot reliably tell which is which, the machine passes. The test matters historically, but notice its weakness — it rewards imitation, not correctness. A system can sound clever and still give wrong answers. That is why the rational-agent view replaced it as the working definition: we judge an agent by whether its actions succeed, not by whether it sounds human.</p><h4>2. Rational agents: percepts, actions and performance</h4><p>An <code>agent</code> is anything that perceives its environment through sensors and acts on it through actuators. The sequence of everything it has perceived so far is its <code>percept sequence</code>, and the rule mapping percept sequences to actions is its <code>agent function</code>. A <code>rational agent</code> chooses, for each percept sequence, the action expected to maximise its performance measure, given what it knows. Rationality is about expected success, not perfection — an agent cannot be blamed for outcomes it could not foresee.</p><p>Three ideas examiners love: <code>autonomy</code> means the agent relies on its own percepts rather than built-in prior knowledge; <code>omniscience</code> (knowing the actual outcome of every action) is impossible and is not required for rationality; and information gathering is itself a rational action, because acting blind is worse than looking first. Keep these distinctions crisp — confusing rationality with omniscience is a classic lost mark.</p><h4>3. PEAS: describing the task environment</h4><p>Before designing an agent, describe its task with <code>PEAS</code>: <code>Performance measure</code> (how success is scored), <code>Environment</code> (where it operates), <code>Actuators</code> (how it acts) and <code>Sensors</code> (how it perceives). For a vacuum-cleaner robot: performance is dirt cleaned minus time and energy used; environment is the room; actuators are wheels and suction; sensors are dirt and bump detectors. Writing PEAS first forces you to say what good even means before arguing about algorithms.</p><p>Environments also differ along axes worth memorising: <code>fully vs partially observable</code> (can sensors see the whole state?), <code>deterministic vs stochastic</code> (does an action always have the same result?), <code>episodic vs sequential</code> (do actions affect future episodes?), <code>static vs dynamic</code> (does the world change while the agent thinks?), and <code>discrete vs continuous</code>. A chess program faces a fully observable, deterministic, sequential, static, discrete world — the easiest corner. A self-driving car faces the opposite on nearly every axis, which is why it is hard.</p><h4>4. The five agent types, weakest to strongest</h4><p>A <code>simple reflex agent</code> acts on the current percept only, using condition-action rules: if dirt is here, suck. It has no memory, so it fails when the current percept is not enough to decide. A <code>model-based reflex agent</code> keeps an internal state — a model of how the world works and how its actions change it — so it can handle partial observability. A <code>goal-based agent</code> also knows what state it wants and plans actions to reach it, which adds search: it must consider the future, not just react.</p><p>A <code>utility-based agent</code> goes further: when several paths reach the goal, or goals conflict, it scores outcomes with a <code>utility function</code> and picks the best trade-off — faster but riskier, or slower but safer. A <code>learning agent</code> improves its own behaviour from experience: a performance element acts, a critic judges the result, a learning element updates the rules, and a problem generator suggests exploratory actions. In M5 you met learning systems as products; here is the theory underneath — every agent you will meet in this module is one of these five shapes.</p><pre>PEAS = {\n    \"performance\": \"dirt cleaned, minus time and energy used\",\n    \"environment\": \"a two-room floor: A and B\",\n    \"actuators\": [\"suck\", \"move left\", \"move right\"],\n    \"sensors\": [\"location sensor\", \"dirt sensor\"],\n}\n\ndef reflex_agent(percept):\n    # percept is a tuple: (location, status) e.g. (\"A\", \"Dirty\")\n    location, status = percept\n    if status == \"Dirty\":\n        return \"Suck\"\n    if location == \"A\":\n        return \"Right\"\n    return \"Left\"\n\nprint(reflex_agent((\"A\", \"Dirty\")))   # Suck\nprint(reflex_agent((\"A\", \"Clean\")))   # Right\nprint(reflex_agent((\"B\", \"Clean\")))   # Left</pre>",
-   "task": "Write PEAS descriptions for two systems: a medical diagnosis assistant and a self-driving taxi. For each, classify the environment on all five axes (observable, deterministic, episodic, static, discrete) with one line of justification each. Then trace the reflex vacuum agent by hand on a two-room world starting at A dirty and B dirty, writing the percept, action and resulting state for each step until both rooms are clean, and state one situation where the reflex agent loops forever and how a model-based agent fixes it.",
-   "checks": [
-    [
-     "What makes an agent rational rather than merely correct?",
-     "A rational agent picks the action expected to maximise its performance measure given its percept sequence and knowledge. It is judged on expected success, not on knowing outcomes in advance — omniscience is not required."
-    ],
-    [
-     "What does PEAS stand for, and why write it first?",
-     "Performance measure, Environment, Actuators, Sensors. It forces you to define what success means and what the agent can see and do before choosing any algorithm."
-    ],
-    [
-     "Why does a simple reflex agent fail in a partially observable world?",
-     "It decides from the current percept alone and has no memory. If the current percept does not reveal the full state, it cannot choose correctly — it needs an internal model of past percepts."
-    ],
-    [
-     "How does a utility-based agent differ from a goal-based agent?",
-     "A goal-based agent only needs to reach a goal state. A utility-based agent scores outcomes with a utility function, so it can trade off competing goals and choose the best among several goal-reaching paths."
-    ]
-   ],
-   "interview": [
-    [
-     "Explain the Turing test and one weakness of it.",
-     "A judge converses by text with a human and a machine and tries to tell them apart; if the judge cannot, the machine passes. Its weakness is that it tests imitation, not competence — a system can sound human while being wrong, which is why rational-agent definitions are preferred."
-    ],
-    [
-     "You must design an agent for a warehouse robot. Where do you start?",
-     "With PEAS: define the performance measure (orders picked per hour, damage, energy), the environment (warehouse layout, other robots), actuators (wheels, gripper) and sensors (cameras, lidar, barcode reader). Then classify the environment — partially observable, stochastic, sequential, dynamic — which points to at least a model-based, goal-based design."
-    ]
-   ],
-   "cards": [
-    [
-     "Agent",
-     "Anything that perceives its environment through sensors and acts on it through actuators."
-    ],
-    [
-     "Rational agent",
-     "An agent that, for each percept sequence, chooses the action expected to maximise its performance measure."
-    ],
-    [
-     "PEAS",
-     "A task description: Performance measure, Environment, Actuators, Sensors — written before designing the agent."
-    ],
-    [
-     "Simple reflex agent",
-     "An agent that maps the current percept directly to an action with condition-action rules and no memory."
-    ],
-    [
-     "Utility function",
-     "A scoring of outcomes that lets an agent compare desirability and trade off conflicting goals."
-    ],
-    [
-     "Learning agent",
-     "An agent that improves its own behaviour from experience, using a critic, a learning element and a problem generator."
-    ]
-   ]
-  },
-  {
-   "id": "S6.12",
-   "module": "S6",
-   "t": "Search Algorithms — BFS to A*",
-   "sub": "Finding paths, with and without a map",
-   "mins": 45,
-   "goal": "By the end you can formulate a problem as a search problem, trace BFS, DFS, UCS, greedy and A* by hand, state when A* is optimal, and explain minimax with alpha-beta pruning.",
-   "body": "<h4>1. Formulating a problem as search</h4><p>Search solves problems where you know where you start, where you want to be, and what moves are legal — but not the route. A <code>search problem</code> needs five parts: the <code>initial state</code>, the <code>actions</code> available in each state, a <code>transition model</code> saying what each action does, a <code>goal test</code>, and a <code>path cost</code> for each step. The set of reachable states is the <code>state space</code>, and the tree of paths through it is the <code>search tree</code>. Formulating well is half the marks: a sloppy state description makes every algorithm look broken.</p><p>Every search algorithm is the same loop with a different rule for picking the next node from the <code>frontier</code> (the set of generated but unexpanded nodes): expand a node, add its children, repeat until a goal is expanded. Judge any algorithm on four criteria: <code>completeness</code> (does it always find a solution if one exists?), <code>optimality</code> (is the solution the cheapest?), <code>time complexity</code> and <code>space complexity</code>, usually expressed with branching factor b and depth d. That four-way comparison table is a guaranteed exam question.</p><h4>2. Uninformed search: BFS, DFS and UCS</h4><p>Uninformed (blind) search uses no knowledge about where the goal is. <code>Breadth-first search</code> expands the shallowest node first using a FIFO queue: complete, and optimal when every step costs the same, but its memory grows as b to the power d. <code>Depth-first search</code> expands the deepest node first using a stack: tiny memory (linear in depth) but incomplete on infinite spaces and never optimal. <code>Uniform-cost search</code> expands the node with the lowest path cost g(n) using a priority queue: complete and optimal for any positive step costs, at the price of exploring in all directions equally.</p><p>The exam trap is optimality conditions. BFS is optimal only if all step costs are equal — if a direct edge costs 10 and a two-step detour costs 2, BFS returns the expensive direct path because it counts steps, not cost. UCS fixes exactly that by ordering on g(n). And DFS with a depth limit becomes <code>depth-limited search</code>, while repeating it with growing limits gives <code>iterative deepening</code>, which keeps DFS memory but gains BFS completeness and optimality (for unit costs).</p><h4>3. Informed search: greedy best-first and A*</h4><p>Informed search adds a <code>heuristic</code> h(n): an estimate of the remaining cost from node n to the goal. <code>Greedy best-first search</code> expands the node with the smallest h(n) — fast when the heuristic is good, but neither complete nor optimal, because it ignores cost already spent and can be lured into dead ends. <code>A* search</code> expands by f(n) = g(n) + h(n): cost so far plus estimated cost to go. That single addition — remembering what you already paid — is what makes A* the workhorse of pathfinding.</p><p>A* is optimal when the heuristic is <code>admissible</code>: h(n) never overestimates the true remaining cost. Straight-line distance is the classic admissible heuristic for road maps, since no road is shorter than the crow flies. If h overestimates, A* may settle for a suboptimal path; if h is zero everywhere, A* degenerates into UCS. The better (larger but still admissible) the heuristic, the fewer nodes A* expands — that is the whole game of heuristic design. You met the same idea in M5 as retrieval scoring; here it is stated exactly.</p><h4>4. Adversarial search: minimax and alpha-beta</h4><p>Games add an opponent who actively works against you, so the search tree alternates between <code>MAX</code> nodes (your move, pick the highest value) and <code>MIN</code> nodes (opponent move, pick the lowest). <code>Minimax</code> assumes optimal play from both sides: evaluate terminal states with a utility, then back values up — MAX takes the maximum of its children, MIN takes the minimum. The value at the root is the outcome under perfect play, and the best move is the child achieving it. The full tree is far too big for chess, so in practice we cut off at a depth limit and use a heuristic <code>evaluation function</code> instead of true utility.</p><p><code>Alpha-beta pruning</code> computes the exact same minimax answer while skipping branches that cannot affect it. Alpha is the best value MAX can already guarantee, beta the best MIN can guarantee; when a node value crosses the bound, the remaining siblings are pruned. With good move ordering it roughly halves the effective branching factor, letting you search about twice as deep in the same time. Remember the key sentence for the exam: pruning changes the effort, never the result.</p><pre>from collections import deque\nimport heapq\n\ngraph = {\n    \"S\": [(\"A\", 1), (\"B\", 4)],\n    \"A\": [(\"C\", 2), (\"D\", 5)],\n    \"B\": [(\"D\", 1)],\n    \"C\": [(\"G\", 3)],\n    \"D\": [(\"G\", 2)],\n    \"G\": [],\n}\nh = {\"S\": 5, \"A\": 4, \"B\": 2, \"C\": 3, \"D\": 2, \"G\": 0}\n\ndef bfs(start, goal):\n    q = deque([start])\n    seen = {start}\n    order = []\n    while q:\n        node = q.popleft()\n        order.append(node)\n        if node == goal:\n            return order\n        for nxt, _ in graph[node]:\n            if nxt not in seen:\n                seen.add(nxt)\n                q.append(nxt)\n    return order\n\ndef astar(start, goal):\n    pq = [(h[start], 0, start)]\n    came = {start: None}\n    cost = {start: 0}\n    while pq:\n        f, g, node = heapq.heappop(pq)\n        if node == goal:\n            path = []\n            while node is not None:\n                path.append(node)\n                node = came[node]\n            return list(reversed(path)), cost[goal]\n        for nxt, w in graph[node]:\n            ng = g + w\n            if nxt not in cost or ng &lt; cost[nxt]:\n                cost[nxt] = ng\n                came[nxt] = node\n                heapq.heappush(pq, (ng + h[nxt], ng, nxt))\n    return None, None\n\nprint(bfs(\"S\", \"G\"))\nprint(astar(\"S\", \"G\"))</pre>",
-   "task": "On paper, draw the graph from the code sample (S to A cost 1, S to B cost 4, A to C cost 2, A to D cost 5, B to D cost 1, C to G cost 3, D to G cost 2) and trace BFS, UCS and A-star step by step, writing the frontier after every expansion. State the path and total cost each returns and explain why BFS can return a costlier path here. Then draw a two-level minimax tree with three MIN children holding leaf values of your choice, compute the root value, and mark which leaves alpha-beta pruning can skip.",
-   "checks": [
-    [
-     "When is BFS optimal, and when is it not?",
-     "BFS is optimal only when every step has the same cost, because it minimises the number of steps. With unequal costs it can return a short but expensive path; UCS or A-star must be used instead."
-    ],
-    [
-     "What makes a heuristic admissible, and why does it matter?",
-     "An admissible heuristic never overestimates the true remaining cost to the goal. With one, A-star is guaranteed to return an optimal path; overestimating can make A-star settle for a suboptimal route."
-    ],
-    [
-     "How do greedy best-first and A-star differ in one line?",
-     "Greedy expands by h(n) alone, ignoring cost already spent, so it is fast but not optimal. A-star expands by f(n) = g(n) + h(n), which keeps it optimal with an admissible heuristic."
-    ],
-    [
-     "Does alpha-beta pruning ever change the minimax answer?",
-     "No. It only skips branches that provably cannot affect the root value, so the move chosen is identical — the saving is purely in nodes expanded."
-    ]
-   ],
-   "interview": [
-    [
-     "Compare BFS, DFS and UCS for a viva in one minute.",
-     "BFS expands shallowest first: complete and optimal for unit costs, but memory grows exponentially. DFS expands deepest first: linear memory, but incomplete on infinite spaces and never optimal. UCS expands cheapest path first: complete and optimal for positive costs, still memory-hungry. The choice depends on cost structure and memory limits."
-    ],
-    [
-     "Your A-star returns a wrong path on a map. What do you check first?",
-     "Whether the heuristic overestimates — for example using road distance from a lookup that exceeds true remaining cost, or an inconsistent heuristic with a closed list. Admissibility is the usual culprit; second, check that g values are updated when a cheaper path to a node is found."
-    ]
-   ],
-   "cards": [
-    [
-     "Frontier",
-     "The set of generated but not yet expanded nodes; the rule for choosing from it defines the search algorithm."
-    ],
-    [
-     "Breadth-first search",
-     "Uninformed search expanding the shallowest node first (FIFO queue); complete, optimal for unit costs, memory-hungry."
-    ],
-    [
-     "Uniform-cost search",
-     "Search expanding the node with lowest path cost g(n); complete and optimal for positive step costs."
-    ],
-    [
-     "Heuristic h(n)",
-     "An estimate of the remaining cost from node n to the goal, used by informed search to guide expansion."
-    ],
-    [
-     "Admissible heuristic",
-     "A heuristic that never overestimates true remaining cost; it guarantees A-star optimality."
-    ],
-    [
-     "Minimax",
-     "Adversarial search alternating MAX and MIN levels, backing up terminal utilities assuming optimal play from both sides."
-    ]
-   ]
-  },
-  {
-   "id": "S6.13",
-   "module": "S6",
-   "t": "Knowledge Representation & Logic",
-   "sub": "Teaching machines to reason in symbols",
-   "mins": 40,
-   "goal": "By the end you can write propositional and first-order logic formulas, build truth tables, apply inference rules, and explain forward chaining, backward chaining and resolution.",
-   "body": "<h4>1. Propositional logic: syntax and truth tables</h4><p><code>Propositional logic</code> reasons about statements that are simply true or false. Its symbols are <code>propositions</code> like P and Q, combined with connectives: NOT (negation), AND (conjunction), OR (disjunction), IMPLIES (implication) and IFF (biconditional). A <code>sentence</code> is built by grammar rules — P is a sentence, and if A and B are sentences then (A AND B) is too. <code>Semantics</code> assigns each proposition a truth value in a <code>model</code>, and the connectives then fix the truth of every compound sentence. Syntax is the shape; semantics is the meaning.</p><p>A <code>truth table</code> lists every assignment of truth values and the resulting truth of a formula — with n propositions there are 2 to the power n rows. From it you can read off the key properties: a sentence is <code>valid</code> (a tautology) if true in every row, <code>satisfiable</code> if true in at least one row, and unsatisfiable if true in none. Implication P IMPLIES Q is false only when P is true and Q is false — the row students most often get wrong. Truth tables are complete but explode exponentially, which is exactly why smarter inference exists.</p><h4>2. First-order logic: objects, relations and quantifiers</h4><p>Propositional logic cannot say all humans are mortal without one proposition per human. <code>First-order logic</code> (predicate logic) adds <code>objects</code>, <code>predicates</code> (relations and properties), <code>functions</code> and <code>variables</code>. Human(x) is a predicate applied to a variable; Loves(x, y) is a binary relation; FatherOf(x) is a function returning an object. Terms name objects, atomic sentences apply predicates to terms, and connectives combine them as before.</p><p>Two <code>quantifiers</code> complete the language. The <code>universal quantifier</code> (for all x) asserts something about every object, and almost always pairs with implication: for all x, Human(x) IMPLIES Mortal(x). The <code>existential quantifier</code> (there exists x) asserts at least one object has a property, and pairs with AND: there exists x, Human(x) AND Mortal(x). Swapping those pairings is the classic error — universal with AND would claim everything is human. Quantifiers are what let one sentence replace infinitely many propositional ones.</p><h4>3. Inference: rules, chaining and resolution</h4><p><code>Inference</code> derives new true sentences from known ones. The workhorse rule is <code>Modus Ponens</code>: from P and (P IMPLIES Q), conclude Q. Others include And-Elimination (from P AND Q get P), Or-Introduction, and <code>Modus Tollens</code> (from NOT Q and P IMPLIES Q, get NOT P). An inference procedure is <code>sound</code> if it derives only true conclusions and <code>complete</code> if it can derive every true conclusion. Entailment — KB entails a sentence if it is true in every model of the KB — is the semantic standard these rules must respect.</p><p>Two chaining strategies organise inference. <code>Forward chaining</code> is data-driven: start from known facts, fire every rule whose premises hold, add conclusions, repeat until the query is derived or nothing new appears. <code>Backward chaining</code> is goal-driven: start from the query, find rules that could prove it, and recursively prove their premises — this is how Prolog works. <code>Resolution</code> is a single complete rule for refutation: convert everything to clause form, negate the goal, and derive the empty clause by repeatedly resolving complementary literals. One rule, mechanically applied, proves everything provable.</p><h4>4. Knowledge bases and knowledge-based agents</h4><p>A <code>knowledge base</code> (KB) is a set of sentences in a formal language, and a <code>knowledge-based agent</code> works in a loop: TELL the KB what it perceives, ASK the KB what action to take, act, and TELL the KB the action taken. The separation is the point: knowledge is declared, not buried in code, so the same inference engine works for any domain by swapping the KB. A <code>Horn clause</code> — a disjunction with at most one positive literal, like (NOT A OR NOT B OR C) — is the restricted form that makes forward chaining efficient, and it is the basis of logic programming.</p><p>Choosing a representation is an engineering trade-off. Propositional logic is simple and decidable but inexpressive; first-order logic is expressive but only semi-decidable (proof search may never end); restricted forms like Horn clauses sacrifice expressiveness for guaranteed, fast inference. In M5 you met knowledge as retrieved text chunks for an LLM; classical AI stores knowledge as logic instead, which buys exact, auditable reasoning at the cost of hand-writing every fact. Knowing both styles is the point of this module.</p><pre>import itertools\n\ndef evaluate(formula, env):\n    # formula uses Python operators over names P, Q, R\n    return eval(formula, {}, env)\n\ndef truth_table(formula, names):\n    print(names, \"->\", formula)\n    for values in itertools.product([False, True], repeat=len(names)):\n        env = dict(zip(names, values))\n        print(values, \"->\", evaluate(formula, env))\n\n# Implication P -> Q written as (not P) or Q\ntruth_table(\"(not P) or Q\", [\"P\", \"Q\"])\n\n# Modus Ponens check: (P and (P -> Q)) -> Q is a tautology\ntruth_table(\"not (P and ((not P) or Q)) or Q\", [\"P\", \"Q\"])</pre>",
-   "task": "By hand, build the full truth table for the formula (P AND Q) IMPLIES (P OR R) over all three propositions, and state whether it is valid, satisfiable or unsatisfiable with a one-line reason. Then translate three English sentences into first-order logic: every student who studies passes; some student studies; therefore some student passes. Finally, given facts A and B and rules A AND B IMPLIES C and C IMPLIES D, run forward chaining on paper showing each new fact derived, and run backward chaining for the query D showing the subgoal tree.",
-   "checks": [
-    [
-     "When is P IMPLIES Q false?",
-     "Only when P is true and Q is false. In every other row of the truth table the implication is true, including when P is false."
-    ],
-    [
-     "Why does the universal quantifier pair with implication and the existential with AND?",
-     "For-all claims usually say every object with property A also has property B, which is an implication. There-exists claims at least one object has both properties, which is a conjunction. Swapping them changes the meaning entirely."
-    ],
-    [
-     "What do sound and complete mean for an inference procedure?",
-     "Sound means it derives only sentences that are truly entailed. Complete means it can derive every sentence that is entailed. A procedure can be sound but incomplete if it misses some valid conclusions."
-    ],
-    [
-     "How do forward and backward chaining differ in direction?",
-     "Forward chaining starts from facts and fires rules to derive new facts until the goal appears. Backward chaining starts from the goal and recursively proves the premises of rules that could conclude it."
-    ]
-   ],
-   "interview": [
-    [
-     "Explain entailment to a beginner in one minute.",
-     "A knowledge base entails a sentence if that sentence is true in every possible world where everything in the KB is true. Inference rules are just mechanical shortcuts that must respect that definition — sound rules never conclude anything that is not entailed."
-    ],
-    [
-     "Why not use full first-order logic for everything?",
-     "It is expressive but proof search is only semi-decidable — a prover may run forever on unprovable queries. Restricted forms like Horn clauses give up some expressiveness in exchange for guaranteed, efficient inference, which is why logic programming uses them."
-    ]
-   ],
-   "cards": [
-    [
-     "Propositional logic",
-     "Logic over statements that are true or false, combined with NOT, AND, OR, IMPLIES and IFF."
-    ],
-    [
-     "Truth table",
-     "A listing of every truth assignment and the resulting value of a formula; 2 to the power n rows for n propositions."
-    ],
-    [
-     "First-order logic",
-     "Logic with objects, predicates, functions, variables and quantifiers, able to express relations over many objects in one sentence."
-    ],
-    [
-     "Modus Ponens",
-     "The inference rule: from P and (P IMPLIES Q), conclude Q."
-    ],
-    [
-     "Forward chaining",
-     "Data-driven inference that fires rules whose premises hold, deriving new facts until the goal is reached."
-    ],
-    [
-     "Resolution",
-     "A single complete refutation rule: negate the goal, convert to clauses, and derive the empty clause by resolving complementary literals."
-    ]
-   ]
-  },
-  {
-   "id": "S6.14",
-   "module": "S6",
-   "t": "Uncertainty & Probabilistic Reasoning",
-   "sub": "Reasoning when facts are not certain",
-   "mins": 40,
-   "goal": "By the end you can apply Bayes theorem to a medical-test problem, read and build a small Bayesian network with CPTs, explain d-separation in plain words, and compute a posterior by enumeration.",
-   "body": "<h4>1. Probability basics: the language of uncertainty</h4><p>Logic assumes facts are true or false, but the real world gives evidence, not certainty. <code>Probability</code> P(A) is a number between 0 and 1 expressing belief that event A holds. The rules to know cold: probabilities of all outcomes sum to 1; P(NOT A) = 1 minus P(A); the <code>joint probability</code> P(A, B) is the probability both hold; and <code>conditional probability</code> P(A given B) = P(A, B) / P(B) is belief in A after learning B. Two events are <code>independent</code> when P(A given B) = P(A) — learning B tells you nothing about A.</p><p>Conditioning is the engine of everything that follows: evidence updates belief. The <code>chain rule</code> writes any joint as a product of conditionals, and <code>marginalisation</code> recovers a probability by summing out the variables you do not care about. The full joint distribution over n boolean variables needs 2 to the power n entries, which explodes immediately — the entire point of Bayesian networks later is to represent that joint compactly using independence.</p><h4>2. Bayes theorem: turning evidence around</h4><p><code>Bayes theorem</code> relates the two directions of conditioning: P(A given B) = P(B given A) times P(A), divided by P(B). Read it as: posterior equals likelihood times prior, normalised by evidence. The <code>prior</code> P(A) is belief before evidence; the <code>likelihood</code> P(B given A) is how expected the evidence is if A holds; the <code>posterior</code> P(A given B) is updated belief. This matters because causal knowledge (disease causes positive test) is easy to get, while the diagnostic direction (positive test means disease) is what we actually need.</p><p>The classic trap is ignoring the base rate. A test that is 99 percent accurate sounds decisive, but if the disease affects only 1 in 1000 people, most positive results are false alarms — the posterior stays surprisingly low. Examiners set this trap deliberately: always write down the prior, the likelihood and the false-positive rate, compute P(evidence) by summing over both cases, and only then divide. The code sample does exactly this, and the task makes you do it by hand.</p><h4>3. Bayesian networks: graphs plus CPTs</h4><p>A <code>Bayesian network</code> is a directed acyclic graph where each node is a random variable, an arrow from parent to child means direct influence, and each node carries a <code>conditional probability table</code> (CPT) giving P(node given its parents) for every parent combination. The network defines the full joint compactly: P(all variables) equals the product over nodes of P(node given parents). The famous example is Burglary, Earthquake, Alarm, JohnCalls, MaryCalls — the alarm depends on burglary and earthquake; the calls depend only on the alarm.</p><p>The graph encodes <code>conditional independence</code>: a node is independent of its non-descendants given its parents. <code>d-separation</code> is the graphical test for this — roughly, evidence blocks information flow along a path when a chain or fork node on the path is observed, while a collider (two arrows into one node) blocks flow unless the collider or its descendant is observed. You do not need the full formalism for most exams; you need the intuition: observed nodes block chains and forks, and observing a common effect creates dependence between its causes (explaining away).</p><h4>4. Inference by enumeration, and its limits</h4><p>Exact inference asks for a posterior like P(Burglary given JohnCalls). <code>Inference by enumeration</code> computes it directly from the definition: write the joint as a product of CPT entries, sum out every hidden variable, and normalise so the answers sum to 1. It is simple, exact, and exponential — fine for five variables, hopeless for fifty. That cost is why approximate methods (sampling, Gibbs sampling) exist, and why network structure matters: the sparser the graph, the cheaper the inference.</p><p>Keep the exam framing straight: a Bayesian network is a representation, enumeration is one inference algorithm over it, and Bayes theorem is the single-variable special case. In M5, retrieval and generation handled uncertainty statistically inside a model; here uncertainty is explicit — every number is written down, inspectable and arguable. When a viva asks why classical probabilistic AI still matters, that auditability is the answer.</p><pre># Medical test: disease prevalence 1 in 1000\nprior = 0.001            # P(Disease)\nsensitivity = 0.99       # P(Positive | Disease)\nfalse_pos = 0.05         # P(Positive | No disease)\n\np_positive = sensitivity * prior + false_pos * (1 - prior)\nposterior = sensitivity * prior / p_positive\n\nprint(\"P(Positive) =\", round(p_positive, 4))\nprint(\"P(Disease | Positive) =\", round(posterior, 4))\n# Even with a 99% sensitive test, most positives are false alarms\n# because the disease is rare: the base rate dominates.</pre>",
-   "task": "By hand, solve this: a disease affects 2 percent of a population. A test detects it with probability 0.95 when present, and gives a false positive with probability 0.10 when absent. A patient tests positive — compute the probability they have the disease, showing the prior, likelihood, evidence and posterior steps. Then draw a Bayesian network for WetGrass with parents Rain and Sprinkler, write the shape of each CPT (how many rows each needs), and state one conditional independence the graph claims, in words.",
-   "checks": [
-    [
-     "State Bayes theorem and name each term.",
-     "P(A given B) = P(B given A) P(A) / P(B). P(A) is the prior, P(B given A) the likelihood, P(B) the evidence, and P(A given B) the posterior."
-    ],
-    [
-     "Why can a 99 percent accurate test still give mostly false positives?",
-     "Because of the base rate: if the disease is very rare, the large healthy population produces more false positives than the tiny diseased population produces true positives, so the posterior stays low."
-    ],
-    [
-     "What does a CPT store, and how big is it?",
-     "A conditional probability table stores P(node given parents) for every combination of parent values. With k boolean parents it needs 2 to the power k rows."
-    ],
-    [
-     "What does d-separation tell you?",
-     "It is the graphical test for conditional independence in a Bayesian network: whether evidence blocks the flow of dependence between two variables along every path between them."
-    ]
-   ],
-   "interview": [
-    [
-     "Explain explaining away with a simple example.",
-     "If the alarm rings, burglary and earthquake both become more likely. But if you then learn an earthquake definitely happened, burglary becomes less likely again — the earthquake explains away the alarm. Observing a common effect makes its causes dependent."
-    ],
-    [
-     "Why use a Bayesian network instead of the full joint table?",
-     "The full joint over n boolean variables needs 2 to the power n entries. A network factors it into small CPTs using conditional independence, so storage and reasoning scale — and the structure itself shows what depends on what."
-    ]
-   ],
-   "cards": [
-    [
-     "Conditional probability",
-     "P(A given B) = P(A, B) / P(B): belief in A after learning B."
-    ],
-    [
-     "Bayes theorem",
-     "P(A given B) = P(B given A) P(A) / P(B): posterior from likelihood times prior, normalised by evidence."
-    ],
-    [
-     "Prior and posterior",
-     "The prior is belief before evidence; the posterior is belief after conditioning on evidence."
-    ],
-    [
-     "Bayesian network",
-     "A directed acyclic graph of variables with a CPT per node, defining the full joint as a product of conditionals."
-    ],
-    [
-     "CPT",
-     "Conditional probability table: P(node given parents) for every combination of parent values."
-    ],
-    [
-     "d-separation",
-     "The graphical criterion deciding conditional independence in a Bayesian network from the graph structure and observed nodes."
-    ]
-   ]
-  },
-  {
-   "id": "S6.15",
-   "module": "S6",
-   "t": "Machine Learning & NLP Basics",
-   "sub": "Learning from data, and text as data",
-   "mins": 45,
-   "goal": "By the end you can distinguish supervised, unsupervised and reinforcement learning, explain decision trees and k-NN, describe how a perceptron and a small neural network train, and walk the NLP pipeline through to TF-IDF.",
-   "body": "<h4>1. Three kinds of learning: supervised, unsupervised, reinforcement</h4><p><code>Machine learning</code> builds behaviour from data instead of hand-written rules. In <code>supervised learning</code> the data comes with correct answers (labels) and the model learns to predict them: classification when the answer is a category (spam or not), regression when it is a number (house price). In <code>unsupervised learning</code> there are no labels and the model finds structure: clustering groups similar items, dimensionality reduction compresses them. In <code>reinforcement learning</code> an agent acts in an environment and learns from rewards and penalties over time, trading off exploring new actions against exploiting known good ones.</p><p>Two ideas govern all three. First, the split between <code>training data</code> (what the model learns from) and <code>test data</code> (what honestly measures it) — evaluating on training data proves nothing. Second, <code>overfitting</code>: a model that memorises training examples, noise included, fails on new data, while underfitting is too simple to capture the pattern. Every algorithm choice below is really a choice about where to sit on that bias-variance trade-off, and every exam answer should mention it.</p><h4>2. Decision trees and k-NN: two classic classifiers</h4><p>A <code>decision tree</code> classifies by asking a sequence of questions about features: each internal node tests one feature, each branch is an answer, each leaf is a prediction. Training picks, at each node, the split that best separates the classes — measured by <code>information gain</code> (reduction in entropy) or Gini impurity — and recurses until leaves are pure or a stopping rule fires. Trees are readable (you can print the rules) but a single deep tree overfits easily; pruning and ensembles like random forests exist to fix exactly that.</p><p><code>k-nearest neighbours</code> (k-NN) takes the opposite approach: store all training points, and classify a new point by majority vote among its k closest neighbours under some distance, usually Euclidean. There is almost no training, but prediction is slow and everything depends on k and on feature scaling — an unscaled feature with big numbers dominates the distance. Small k overfits (noisy boundaries), large k oversmooths. The code sample implements k-NN from scratch so you can see there is no magic: distance, sort, vote.</p><h4>3. Neural networks: perceptron, layers and training</h4><p>A <code>perceptron</code> is the smallest neural unit: it multiplies each input by a weight, adds a bias, passes the sum through an <code>activation function</code>, and outputs the result. A single perceptron can only draw one straight decision boundary — it famously cannot learn XOR. Stacking perceptrons into <code>layers</code> fixes that: hidden layers build intermediate features, and with enough units a network can approximate almost any function. Inputs flow forward through the network (the <code>forward pass</code>) to produce a prediction.</p><p>Training adjusts the weights so predictions improve. A <code>loss function</code> measures error; <code>backpropagation</code> computes, by the chain rule, how each weight contributed to that error; and <code>gradient descent</code> nudges every weight a small step (scaled by the <code>learning rate</code>) in the direction that reduces loss. Repeat over the data many times (epochs) and the network fits the pattern. In M5 you used large pretrained networks through APIs — this is the machinery inside them, at toy scale: weights, activations, loss, gradients.</p><h4>4. NLP pipeline: from raw text to TF-IDF</h4><p><code>Natural language processing</code> turns text into numbers a model can use. The classic pipeline: <code>tokenisation</code> splits text into tokens (words or subwords); normalisation lowercases and strips punctuation; <code>stop-word removal</code> drops frequent function words like the and is; <code>stemming</code> or lemmatisation reduces words to a root form (running, runs to run). What remains is a vocabulary, and each document becomes a vector over it — the <code>bag-of-words</code> representation, which counts words and ignores order.</p><p>Raw counts over-reward common words, so <code>TF-IDF</code> reweights them: term frequency (how often a word appears in this document) times inverse document frequency (how rare it is across all documents). Words appearing everywhere score near zero; words distinctive to one document score high. This is exactly the machinery Module P uses to mine patent text — TF-IDF vectors over patent abstracts, clustered to find technology areas and white space. And it is the direct ancestor of the embeddings you met in 5.5: TF-IDF counts words, embeddings learn meaning, but both answer the same question — how to turn text into geometry.</p><pre>import math\nfrom collections import Counter\n\ntrain = [\n    ((1, 1), \"A\"), ((2, 1), \"A\"), ((1, 2), \"A\"),\n    ((8, 8), \"B\"), ((9, 8), \"B\"), ((8, 9), \"B\"),\n]\n\ndef dist(p, q):\n    return math.sqrt((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2)\n\ndef knn(point, k):\n    ranked = sorted(train, key=lambda item: dist(point, item[0]))\n    votes = Counter(label for _, label in ranked[:k])\n    return votes.most_common(1)[0][0]\n\nprint(knn((2, 2), 3))   # A\nprint(knn((7, 9), 3))   # B</pre>",
-   "task": "By hand, classify the point (3, 3) with k-NN using the six training points from the code sample: compute all six distances, rank them, and give the prediction for k equals 1, 3 and 5, noting where the answer changes. Then compute TF-IDF by hand for the word patent in a three-document corpus you invent (two documents mention patent once each, one does not mention it), showing term frequency, document frequency and the final score. Finish with two lines on how overfitting would show up in each method.",
-   "checks": [
-    [
-     "What separates supervised from unsupervised learning?",
-     "Supervised learning trains on labelled examples to predict the label for new inputs. Unsupervised learning has no labels and finds structure such as clusters in the data itself."
-    ],
-    [
-     "Why must test data be separate from training data?",
-     "A model can memorise training examples, so accuracy on them is meaningless. Held-out test data measures generalisation — performance on examples the model has never seen."
-    ],
-    [
-     "Why can a single perceptron not learn XOR?",
-     "A perceptron draws one linear decision boundary, and XOR is not linearly separable — no single straight line separates its classes. Hidden layers are needed to build non-linear features."
-    ],
-    [
-     "What does TF-IDF reward, in one sentence?",
-     "It rewards words that are frequent in one document but rare across the whole corpus — the words that make that document distinctive."
-    ]
-   ],
-   "interview": [
-    [
-     "Explain overfitting and two ways to fight it.",
-     "Overfitting is memorising training data including its noise, so test performance collapses. Fight it with more training data, simpler models or pruning, regularisation that penalises complexity, and honest validation on held-out data to catch it."
-    ],
-    [
-     "How does TF-IDF connect to the patent project and to embeddings?",
-     "Module P turns patent abstracts into TF-IDF vectors and clusters them to map technology areas and find white space. Embeddings from 5.5 do the same job with learned meaning instead of word counts — TF-IDF is the transparent baseline, embeddings the richer successor."
-    ]
-   ],
-   "cards": [
-    [
-     "Supervised learning",
-     "Learning from labelled examples to predict labels (classification) or values (regression) for new inputs."
-    ],
-    [
-     "Overfitting",
-     "Memorising training data including noise, so performance on unseen test data collapses."
-    ],
-    [
-     "Decision tree",
-     "A classifier that asks a sequence of feature questions, choosing splits by information gain, with predictions at the leaves."
-    ],
-    [
-     "k-NN",
-     "A classifier that labels a point by majority vote of its k nearest training points under a distance measure."
-    ],
-    [
-     "Perceptron",
-     "A single neural unit: weighted sum of inputs plus bias, passed through an activation function."
-    ],
-    [
-     "TF-IDF",
-     "A word weighting: term frequency in a document times inverse document frequency across the corpus, rewarding distinctive words."
-    ]
-   ]
-  }
- ],
- "mastery": {}
+  "lessons": [
+    {
+      "id": "S6.11",
+      "module": "S6",
+      "t": "AI Foundations & Intelligent Agents",
+      "sub": "What AI is, and what an agent does",
+      "mins": 40,
+      "goal": "By the end you can define AI in exam terms, explain the Turing test, write a PEAS description for any system, and tell the five agent types apart with examples.",
+      "body": "<h4>1. What AI is: four ways to define it</h4><p>Artificial Intelligence is the study of building systems that act intelligently. Textbooks group definitions into four boxes: thinking humanly (modelling how minds reason), thinking rationally (following correct logic), acting humanly (behaving so a person cannot tell the difference), and acting rationally (doing the right thing to achieve a goal). The modern, exam-friendly definition is the last one: <code>AI</code> is about rational agents that perceive an environment and act to maximise a performance measure.</p><p>The <code>Turing test</code> belongs to the acting-humanly box: a judge chats by text with a human and a machine, and if the judge cannot reliably tell which is which, the machine passes. The test matters historically, but notice its weakness — it rewards imitation, not correctness. A system can sound clever and still give wrong answers. That is why the rational-agent view replaced it as the working definition: we judge an agent by whether its actions succeed, not by whether it sounds human.</p><h4>2. Rational agents: percepts, actions and performance</h4><p>An <code>agent</code> is anything that perceives its environment through sensors and acts on it through actuators. The sequence of everything it has perceived so far is its <code>percept sequence</code>, and the rule mapping percept sequences to actions is its <code>agent function</code>. A <code>rational agent</code> chooses, for each percept sequence, the action expected to maximise its performance measure, given what it knows. Rationality is about expected success, not perfection — an agent cannot be blamed for outcomes it could not foresee.</p><p>Three ideas examiners love: <code>autonomy</code> means the agent relies on its own percepts rather than built-in prior knowledge; <code>omniscience</code> (knowing the actual outcome of every action) is impossible and is not required for rationality; and information gathering is itself a rational action, because acting blind is worse than looking first. Keep these distinctions crisp — confusing rationality with omniscience is a classic lost mark.</p><h4>3. PEAS: describing the task environment</h4><p>Before designing an agent, describe its task with <code>PEAS</code>: <code>Performance measure</code> (how success is scored), <code>Environment</code> (where it operates), <code>Actuators</code> (how it acts) and <code>Sensors</code> (how it perceives). For a vacuum-cleaner robot: performance is dirt cleaned minus time and energy used; environment is the room; actuators are wheels and suction; sensors are dirt and bump detectors. Writing PEAS first forces you to say what good even means before arguing about algorithms.</p><p>Environments also differ along axes worth memorising: <code>fully vs partially observable</code> (can sensors see the whole state?), <code>deterministic vs stochastic</code> (does an action always have the same result?), <code>episodic vs sequential</code> (do actions affect future episodes?), <code>static vs dynamic</code> (does the world change while the agent thinks?), and <code>discrete vs continuous</code>. A chess program faces a fully observable, deterministic, sequential, static, discrete world — the easiest corner. A self-driving car faces the opposite on nearly every axis, which is why it is hard.</p><h4>4. The five agent types, weakest to strongest</h4><p>A <code>simple reflex agent</code> acts on the current percept only, using condition-action rules: if dirt is here, suck. It has no memory, so it fails when the current percept is not enough to decide. A <code>model-based reflex agent</code> keeps an internal state — a model of how the world works and how its actions change it — so it can handle partial observability. A <code>goal-based agent</code> also knows what state it wants and plans actions to reach it, which adds search: it must consider the future, not just react.</p><p>A <code>utility-based agent</code> goes further: when several paths reach the goal, or goals conflict, it scores outcomes with a <code>utility function</code> and picks the best trade-off — faster but riskier, or slower but safer. A <code>learning agent</code> improves its own behaviour from experience: a performance element acts, a critic judges the result, a learning element updates the rules, and a problem generator suggests exploratory actions. In M5 you met learning systems as products; here is the theory underneath — every agent you will meet in this module is one of these five shapes.</p><pre>PEAS = {\n    \"performance\": \"dirt cleaned, minus time and energy used\",\n    \"environment\": \"a two-room floor: A and B\",\n    \"actuators\": [\"suck\", \"move left\", \"move right\"],\n    \"sensors\": [\"location sensor\", \"dirt sensor\"],\n}\n\ndef reflex_agent(percept):\n    # percept is a tuple: (location, status) e.g. (\"A\", \"Dirty\")\n    location, status = percept\n    if status == \"Dirty\":\n        return \"Suck\"\n    if location == \"A\":\n        return \"Right\"\n    return \"Left\"\n\nprint(reflex_agent((\"A\", \"Dirty\")))   # Suck\nprint(reflex_agent((\"A\", \"Clean\")))   # Right\nprint(reflex_agent((\"B\", \"Clean\")))   # Left</pre>",
+      "task": "Write PEAS descriptions for two systems: a medical diagnosis assistant and a self-driving taxi. For each, classify the environment on all five axes (observable, deterministic, episodic, static, discrete) with one line of justification each. Then trace the reflex vacuum agent by hand on a two-room world starting at A dirty and B dirty, writing the percept, action and resulting state for each step until both rooms are clean, and state one situation where the reflex agent loops forever and how a model-based agent fixes it.",
+      "checks": [
+        [
+          "What makes an agent rational rather than merely correct?",
+          "A rational agent picks the action expected to maximise its performance measure given its percept sequence and knowledge. It is judged on expected success, not on knowing outcomes in advance — omniscience is not required."
+        ],
+        [
+          "What does PEAS stand for, and why write it first?",
+          "Performance measure, Environment, Actuators, Sensors. It forces you to define what success means and what the agent can see and do before choosing any algorithm."
+        ],
+        [
+          "Why does a simple reflex agent fail in a partially observable world?",
+          "It decides from the current percept alone and has no memory. If the current percept does not reveal the full state, it cannot choose correctly — it needs an internal model of past percepts."
+        ],
+        [
+          "How does a utility-based agent differ from a goal-based agent?",
+          "A goal-based agent only needs to reach a goal state. A utility-based agent scores outcomes with a utility function, so it can trade off competing goals and choose the best among several goal-reaching paths."
+        ]
+      ],
+      "interview": [
+        [
+          "Explain the Turing test and one weakness of it.",
+          "A judge converses by text with a human and a machine and tries to tell them apart; if the judge cannot, the machine passes. Its weakness is that it tests imitation, not competence — a system can sound human while being wrong, which is why rational-agent definitions are preferred."
+        ],
+        [
+          "You must design an agent for a warehouse robot. Where do you start?",
+          "With PEAS: define the performance measure (orders picked per hour, damage, energy), the environment (warehouse layout, other robots), actuators (wheels, gripper) and sensors (cameras, lidar, barcode reader). Then classify the environment — partially observable, stochastic, sequential, dynamic — which points to at least a model-based, goal-based design."
+        ]
+      ],
+      "cards": [
+        [
+          "Agent",
+          "Anything that perceives its environment through sensors and acts on it through actuators."
+        ],
+        [
+          "Rational agent",
+          "An agent that, for each percept sequence, chooses the action expected to maximise its performance measure."
+        ],
+        [
+          "PEAS",
+          "A task description: Performance measure, Environment, Actuators, Sensors — written before designing the agent."
+        ],
+        [
+          "Simple reflex agent",
+          "An agent that maps the current percept directly to an action with condition-action rules and no memory."
+        ],
+        [
+          "Utility function",
+          "A scoring of outcomes that lets an agent compare desirability and trade off conflicting goals."
+        ],
+        [
+          "Learning agent",
+          "An agent that improves its own behaviour from experience, using a critic, a learning element and a problem generator."
+        ]
+      ]
+    },
+    {
+      "id": "S6.12",
+      "module": "S6",
+      "t": "Search Algorithms — BFS to A*",
+      "sub": "Finding paths, with and without a map",
+      "mins": 45,
+      "goal": "By the end you can formulate a problem as a search problem, trace BFS, DFS, UCS, greedy and A* by hand, state when A* is optimal, and explain minimax with alpha-beta pruning.",
+      "body": "<h4>1. Formulating a problem as search</h4><p>Search solves problems where you know where you start, where you want to be, and what moves are legal — but not the route. A <code>search problem</code> needs five parts: the <code>initial state</code>, the <code>actions</code> available in each state, a <code>transition model</code> saying what each action does, a <code>goal test</code>, and a <code>path cost</code> for each step. The set of reachable states is the <code>state space</code>, and the tree of paths through it is the <code>search tree</code>. Formulating well is half the marks: a sloppy state description makes every algorithm look broken.</p><p>Every search algorithm is the same loop with a different rule for picking the next node from the <code>frontier</code> (the set of generated but unexpanded nodes): expand a node, add its children, repeat until a goal is expanded. Judge any algorithm on four criteria: <code>completeness</code> (does it always find a solution if one exists?), <code>optimality</code> (is the solution the cheapest?), <code>time complexity</code> and <code>space complexity</code>, usually expressed with branching factor b and depth d. That four-way comparison table is a guaranteed exam question.</p><h4>2. Uninformed search: BFS, DFS and UCS</h4><p>Uninformed (blind) search uses no knowledge about where the goal is. <code>Breadth-first search</code> expands the shallowest node first using a FIFO queue: complete, and optimal when every step costs the same, but its memory grows as b to the power d. <code>Depth-first search</code> expands the deepest node first using a stack: tiny memory (linear in depth) but incomplete on infinite spaces and never optimal. <code>Uniform-cost search</code> expands the node with the lowest path cost g(n) using a priority queue: complete and optimal for any positive step costs, at the price of exploring in all directions equally.</p><p>The exam trap is optimality conditions. BFS is optimal only if all step costs are equal — if a direct edge costs 10 and a two-step detour costs 2, BFS returns the expensive direct path because it counts steps, not cost. UCS fixes exactly that by ordering on g(n). And DFS with a depth limit becomes <code>depth-limited search</code>, while repeating it with growing limits gives <code>iterative deepening</code>, which keeps DFS memory but gains BFS completeness and optimality (for unit costs).</p><h4>3. Informed search: greedy best-first and A*</h4><p>Informed search adds a <code>heuristic</code> h(n): an estimate of the remaining cost from node n to the goal. <code>Greedy best-first search</code> expands the node with the smallest h(n) — fast when the heuristic is good, but neither complete nor optimal, because it ignores cost already spent and can be lured into dead ends. <code>A* search</code> expands by f(n) = g(n) + h(n): cost so far plus estimated cost to go. That single addition — remembering what you already paid — is what makes A* the workhorse of pathfinding.</p><p>A* is optimal when the heuristic is <code>admissible</code>: h(n) never overestimates the true remaining cost. Straight-line distance is the classic admissible heuristic for road maps, since no road is shorter than the crow flies. If h overestimates, A* may settle for a suboptimal path; if h is zero everywhere, A* degenerates into UCS. The better (larger but still admissible) the heuristic, the fewer nodes A* expands — that is the whole game of heuristic design. You met the same idea in M5 as retrieval scoring; here it is stated exactly.</p><h4>4. Adversarial search: minimax and alpha-beta</h4><p>Games add an opponent who actively works against you, so the search tree alternates between <code>MAX</code> nodes (your move, pick the highest value) and <code>MIN</code> nodes (opponent move, pick the lowest). <code>Minimax</code> assumes optimal play from both sides: evaluate terminal states with a utility, then back values up — MAX takes the maximum of its children, MIN takes the minimum. The value at the root is the outcome under perfect play, and the best move is the child achieving it. The full tree is far too big for chess, so in practice we cut off at a depth limit and use a heuristic <code>evaluation function</code> instead of true utility.</p><p><code>Alpha-beta pruning</code> computes the exact same minimax answer while skipping branches that cannot affect it. Alpha is the best value MAX can already guarantee, beta the best MIN can guarantee; when a node value crosses the bound, the remaining siblings are pruned. With good move ordering it roughly halves the effective branching factor, letting you search about twice as deep in the same time. Remember the key sentence for the exam: pruning changes the effort, never the result.</p><pre>from collections import deque\nimport heapq\n\ngraph = {\n    \"S\": [(\"A\", 1), (\"B\", 4)],\n    \"A\": [(\"C\", 2), (\"D\", 5)],\n    \"B\": [(\"D\", 1)],\n    \"C\": [(\"G\", 3)],\n    \"D\": [(\"G\", 2)],\n    \"G\": [],\n}\nh = {\"S\": 5, \"A\": 4, \"B\": 2, \"C\": 3, \"D\": 2, \"G\": 0}\n\ndef bfs(start, goal):\n    q = deque([start])\n    seen = {start}\n    order = []\n    while q:\n        node = q.popleft()\n        order.append(node)\n        if node == goal:\n            return order\n        for nxt, _ in graph[node]:\n            if nxt not in seen:\n                seen.add(nxt)\n                q.append(nxt)\n    return order\n\ndef astar(start, goal):\n    pq = [(h[start], 0, start)]\n    came = {start: None}\n    cost = {start: 0}\n    while pq:\n        f, g, node = heapq.heappop(pq)\n        if node == goal:\n            path = []\n            while node is not None:\n                path.append(node)\n                node = came[node]\n            return list(reversed(path)), cost[goal]\n        for nxt, w in graph[node]:\n            ng = g + w\n            if nxt not in cost or ng &lt; cost[nxt]:\n                cost[nxt] = ng\n                came[nxt] = node\n                heapq.heappush(pq, (ng + h[nxt], ng, nxt))\n    return None, None\n\nprint(bfs(\"S\", \"G\"))\nprint(astar(\"S\", \"G\"))</pre>",
+      "task": "On paper, draw the graph from the code sample (S to A cost 1, S to B cost 4, A to C cost 2, A to D cost 5, B to D cost 1, C to G cost 3, D to G cost 2) and trace BFS, UCS and A-star step by step, writing the frontier after every expansion. State the path and total cost each returns and explain why BFS can return a costlier path here. Then draw a two-level minimax tree with three MIN children holding leaf values of your choice, compute the root value, and mark which leaves alpha-beta pruning can skip.",
+      "checks": [
+        [
+          "When is BFS optimal, and when is it not?",
+          "BFS is optimal only when every step has the same cost, because it minimises the number of steps. With unequal costs it can return a short but expensive path; UCS or A-star must be used instead."
+        ],
+        [
+          "What makes a heuristic admissible, and why does it matter?",
+          "An admissible heuristic never overestimates the true remaining cost to the goal. With one, A-star is guaranteed to return an optimal path; overestimating can make A-star settle for a suboptimal route."
+        ],
+        [
+          "How do greedy best-first and A-star differ in one line?",
+          "Greedy expands by h(n) alone, ignoring cost already spent, so it is fast but not optimal. A-star expands by f(n) = g(n) + h(n), which keeps it optimal with an admissible heuristic."
+        ],
+        [
+          "Does alpha-beta pruning ever change the minimax answer?",
+          "No. It only skips branches that provably cannot affect the root value, so the move chosen is identical — the saving is purely in nodes expanded."
+        ]
+      ],
+      "interview": [
+        [
+          "Compare BFS, DFS and UCS for a viva in one minute.",
+          "BFS expands shallowest first: complete and optimal for unit costs, but memory grows exponentially. DFS expands deepest first: linear memory, but incomplete on infinite spaces and never optimal. UCS expands cheapest path first: complete and optimal for positive costs, still memory-hungry. The choice depends on cost structure and memory limits."
+        ],
+        [
+          "Your A-star returns a wrong path on a map. What do you check first?",
+          "Whether the heuristic overestimates — for example using road distance from a lookup that exceeds true remaining cost, or an inconsistent heuristic with a closed list. Admissibility is the usual culprit; second, check that g values are updated when a cheaper path to a node is found."
+        ]
+      ],
+      "cards": [
+        [
+          "Frontier",
+          "The set of generated but not yet expanded nodes; the rule for choosing from it defines the search algorithm."
+        ],
+        [
+          "Breadth-first search",
+          "Uninformed search expanding the shallowest node first (FIFO queue); complete, optimal for unit costs, memory-hungry."
+        ],
+        [
+          "Uniform-cost search",
+          "Search expanding the node with lowest path cost g(n); complete and optimal for positive step costs."
+        ],
+        [
+          "Heuristic h(n)",
+          "An estimate of the remaining cost from node n to the goal, used by informed search to guide expansion."
+        ],
+        [
+          "Admissible heuristic",
+          "A heuristic that never overestimates true remaining cost; it guarantees A-star optimality."
+        ],
+        [
+          "Minimax",
+          "Adversarial search alternating MAX and MIN levels, backing up terminal utilities assuming optimal play from both sides."
+        ]
+      ]
+    },
+    {
+      "id": "S6.13",
+      "module": "S6",
+      "t": "Knowledge Representation & Logic",
+      "sub": "Teaching machines to reason in symbols",
+      "mins": 40,
+      "goal": "By the end you can write propositional and first-order logic formulas, build truth tables, apply inference rules, and explain forward chaining, backward chaining and resolution.",
+      "body": "<h4>1. Propositional logic: syntax and truth tables</h4><p><code>Propositional logic</code> reasons about statements that are simply true or false. Its symbols are <code>propositions</code> like P and Q, combined with connectives: NOT (negation), AND (conjunction), OR (disjunction), IMPLIES (implication) and IFF (biconditional). A <code>sentence</code> is built by grammar rules — P is a sentence, and if A and B are sentences then (A AND B) is too. <code>Semantics</code> assigns each proposition a truth value in a <code>model</code>, and the connectives then fix the truth of every compound sentence. Syntax is the shape; semantics is the meaning.</p><p>A <code>truth table</code> lists every assignment of truth values and the resulting truth of a formula — with n propositions there are 2 to the power n rows. From it you can read off the key properties: a sentence is <code>valid</code> (a tautology) if true in every row, <code>satisfiable</code> if true in at least one row, and unsatisfiable if true in none. Implication P IMPLIES Q is false only when P is true and Q is false — the row students most often get wrong. Truth tables are complete but explode exponentially, which is exactly why smarter inference exists.</p><h4>2. First-order logic: objects, relations and quantifiers</h4><p>Propositional logic cannot say all humans are mortal without one proposition per human. <code>First-order logic</code> (predicate logic) adds <code>objects</code>, <code>predicates</code> (relations and properties), <code>functions</code> and <code>variables</code>. Human(x) is a predicate applied to a variable; Loves(x, y) is a binary relation; FatherOf(x) is a function returning an object. Terms name objects, atomic sentences apply predicates to terms, and connectives combine them as before.</p><p>Two <code>quantifiers</code> complete the language. The <code>universal quantifier</code> (for all x) asserts something about every object, and almost always pairs with implication: for all x, Human(x) IMPLIES Mortal(x). The <code>existential quantifier</code> (there exists x) asserts at least one object has a property, and pairs with AND: there exists x, Human(x) AND Mortal(x). Swapping those pairings is the classic error — universal with AND would claim everything is human. Quantifiers are what let one sentence replace infinitely many propositional ones.</p><h4>3. Inference: rules, chaining and resolution</h4><p><code>Inference</code> derives new true sentences from known ones. The workhorse rule is <code>Modus Ponens</code>: from P and (P IMPLIES Q), conclude Q. Others include And-Elimination (from P AND Q get P), Or-Introduction, and <code>Modus Tollens</code> (from NOT Q and P IMPLIES Q, get NOT P). An inference procedure is <code>sound</code> if it derives only true conclusions and <code>complete</code> if it can derive every true conclusion. Entailment — KB entails a sentence if it is true in every model of the KB — is the semantic standard these rules must respect.</p><p>Two chaining strategies organise inference. <code>Forward chaining</code> is data-driven: start from known facts, fire every rule whose premises hold, add conclusions, repeat until the query is derived or nothing new appears. <code>Backward chaining</code> is goal-driven: start from the query, find rules that could prove it, and recursively prove their premises — this is how Prolog works. <code>Resolution</code> is a single complete rule for refutation: convert everything to clause form, negate the goal, and derive the empty clause by repeatedly resolving complementary literals. One rule, mechanically applied, proves everything provable.</p><h4>4. Knowledge bases and knowledge-based agents</h4><p>A <code>knowledge base</code> (KB) is a set of sentences in a formal language, and a <code>knowledge-based agent</code> works in a loop: TELL the KB what it perceives, ASK the KB what action to take, act, and TELL the KB the action taken. The separation is the point: knowledge is declared, not buried in code, so the same inference engine works for any domain by swapping the KB. A <code>Horn clause</code> — a disjunction with at most one positive literal, like (NOT A OR NOT B OR C) — is the restricted form that makes forward chaining efficient, and it is the basis of logic programming.</p><p>Choosing a representation is an engineering trade-off. Propositional logic is simple and decidable but inexpressive; first-order logic is expressive but only semi-decidable (proof search may never end); restricted forms like Horn clauses sacrifice expressiveness for guaranteed, fast inference. In M5 you met knowledge as retrieved text chunks for an LLM; classical AI stores knowledge as logic instead, which buys exact, auditable reasoning at the cost of hand-writing every fact. Knowing both styles is the point of this module.</p><pre>import itertools\n\ndef evaluate(formula, env):\n    # formula uses Python operators over names P, Q, R\n    return eval(formula, {}, env)\n\ndef truth_table(formula, names):\n    print(names, \"->\", formula)\n    for values in itertools.product([False, True], repeat=len(names)):\n        env = dict(zip(names, values))\n        print(values, \"->\", evaluate(formula, env))\n\n# Implication P -> Q written as (not P) or Q\ntruth_table(\"(not P) or Q\", [\"P\", \"Q\"])\n\n# Modus Ponens check: (P and (P -> Q)) -> Q is a tautology\ntruth_table(\"not (P and ((not P) or Q)) or Q\", [\"P\", \"Q\"])</pre>",
+      "task": "By hand, build the full truth table for the formula (P AND Q) IMPLIES (P OR R) over all three propositions, and state whether it is valid, satisfiable or unsatisfiable with a one-line reason. Then translate three English sentences into first-order logic: every student who studies passes; some student studies; therefore some student passes. Finally, given facts A and B and rules A AND B IMPLIES C and C IMPLIES D, run forward chaining on paper showing each new fact derived, and run backward chaining for the query D showing the subgoal tree.",
+      "checks": [
+        [
+          "When is P IMPLIES Q false?",
+          "Only when P is true and Q is false. In every other row of the truth table the implication is true, including when P is false."
+        ],
+        [
+          "Why does the universal quantifier pair with implication and the existential with AND?",
+          "For-all claims usually say every object with property A also has property B, which is an implication. There-exists claims at least one object has both properties, which is a conjunction. Swapping them changes the meaning entirely."
+        ],
+        [
+          "What do sound and complete mean for an inference procedure?",
+          "Sound means it derives only sentences that are truly entailed. Complete means it can derive every sentence that is entailed. A procedure can be sound but incomplete if it misses some valid conclusions."
+        ],
+        [
+          "How do forward and backward chaining differ in direction?",
+          "Forward chaining starts from facts and fires rules to derive new facts until the goal appears. Backward chaining starts from the goal and recursively proves the premises of rules that could conclude it."
+        ]
+      ],
+      "interview": [
+        [
+          "Explain entailment to a beginner in one minute.",
+          "A knowledge base entails a sentence if that sentence is true in every possible world where everything in the KB is true. Inference rules are just mechanical shortcuts that must respect that definition — sound rules never conclude anything that is not entailed."
+        ],
+        [
+          "Why not use full first-order logic for everything?",
+          "It is expressive but proof search is only semi-decidable — a prover may run forever on unprovable queries. Restricted forms like Horn clauses give up some expressiveness in exchange for guaranteed, efficient inference, which is why logic programming uses them."
+        ]
+      ],
+      "cards": [
+        [
+          "Propositional logic",
+          "Logic over statements that are true or false, combined with NOT, AND, OR, IMPLIES and IFF."
+        ],
+        [
+          "Truth table",
+          "A listing of every truth assignment and the resulting value of a formula; 2 to the power n rows for n propositions."
+        ],
+        [
+          "First-order logic",
+          "Logic with objects, predicates, functions, variables and quantifiers, able to express relations over many objects in one sentence."
+        ],
+        [
+          "Modus Ponens",
+          "The inference rule: from P and (P IMPLIES Q), conclude Q."
+        ],
+        [
+          "Forward chaining",
+          "Data-driven inference that fires rules whose premises hold, deriving new facts until the goal is reached."
+        ],
+        [
+          "Resolution",
+          "A single complete refutation rule: negate the goal, convert to clauses, and derive the empty clause by resolving complementary literals."
+        ]
+      ]
+    },
+    {
+      "id": "S6.14",
+      "module": "S6",
+      "t": "Uncertainty & Probabilistic Reasoning",
+      "sub": "Reasoning when facts are not certain",
+      "mins": 40,
+      "goal": "By the end you can apply Bayes theorem to a medical-test problem, read and build a small Bayesian network with CPTs, explain d-separation in plain words, and compute a posterior by enumeration.",
+      "body": "<h4>1. Probability basics: the language of uncertainty</h4><p>Logic assumes facts are true or false, but the real world gives evidence, not certainty. <code>Probability</code> P(A) is a number between 0 and 1 expressing belief that event A holds. The rules to know cold: probabilities of all outcomes sum to 1; P(NOT A) = 1 minus P(A); the <code>joint probability</code> P(A, B) is the probability both hold; and <code>conditional probability</code> P(A given B) = P(A, B) / P(B) is belief in A after learning B. Two events are <code>independent</code> when P(A given B) = P(A) — learning B tells you nothing about A.</p><p>Conditioning is the engine of everything that follows: evidence updates belief. The <code>chain rule</code> writes any joint as a product of conditionals, and <code>marginalisation</code> recovers a probability by summing out the variables you do not care about. The full joint distribution over n boolean variables needs 2 to the power n entries, which explodes immediately — the entire point of Bayesian networks later is to represent that joint compactly using independence.</p><h4>2. Bayes theorem: turning evidence around</h4><p><code>Bayes theorem</code> relates the two directions of conditioning: P(A given B) = P(B given A) times P(A), divided by P(B). Read it as: posterior equals likelihood times prior, normalised by evidence. The <code>prior</code> P(A) is belief before evidence; the <code>likelihood</code> P(B given A) is how expected the evidence is if A holds; the <code>posterior</code> P(A given B) is updated belief. This matters because causal knowledge (disease causes positive test) is easy to get, while the diagnostic direction (positive test means disease) is what we actually need.</p><p>The classic trap is ignoring the base rate. A test that is 99 percent accurate sounds decisive, but if the disease affects only 1 in 1000 people, most positive results are false alarms — the posterior stays surprisingly low. Examiners set this trap deliberately: always write down the prior, the likelihood and the false-positive rate, compute P(evidence) by summing over both cases, and only then divide. The code sample does exactly this, and the task makes you do it by hand.</p><h4>3. Bayesian networks: graphs plus CPTs</h4><p>A <code>Bayesian network</code> is a directed acyclic graph where each node is a random variable, an arrow from parent to child means direct influence, and each node carries a <code>conditional probability table</code> (CPT) giving P(node given its parents) for every parent combination. The network defines the full joint compactly: P(all variables) equals the product over nodes of P(node given parents). The famous example is Burglary, Earthquake, Alarm, JohnCalls, MaryCalls — the alarm depends on burglary and earthquake; the calls depend only on the alarm.</p><p>The graph encodes <code>conditional independence</code>: a node is independent of its non-descendants given its parents. <code>d-separation</code> is the graphical test for this — roughly, evidence blocks information flow along a path when a chain or fork node on the path is observed, while a collider (two arrows into one node) blocks flow unless the collider or its descendant is observed. You do not need the full formalism for most exams; you need the intuition: observed nodes block chains and forks, and observing a common effect creates dependence between its causes (explaining away).</p><h4>4. Inference by enumeration, and its limits</h4><p>Exact inference asks for a posterior like P(Burglary given JohnCalls). <code>Inference by enumeration</code> computes it directly from the definition: write the joint as a product of CPT entries, sum out every hidden variable, and normalise so the answers sum to 1. It is simple, exact, and exponential — fine for five variables, hopeless for fifty. That cost is why approximate methods (sampling, Gibbs sampling) exist, and why network structure matters: the sparser the graph, the cheaper the inference.</p><p>Keep the exam framing straight: a Bayesian network is a representation, enumeration is one inference algorithm over it, and Bayes theorem is the single-variable special case. In M5, retrieval and generation handled uncertainty statistically inside a model; here uncertainty is explicit — every number is written down, inspectable and arguable. When a viva asks why classical probabilistic AI still matters, that auditability is the answer.</p><pre># Medical test: disease prevalence 1 in 1000\nprior = 0.001            # P(Disease)\nsensitivity = 0.99       # P(Positive | Disease)\nfalse_pos = 0.05         # P(Positive | No disease)\n\np_positive = sensitivity * prior + false_pos * (1 - prior)\nposterior = sensitivity * prior / p_positive\n\nprint(\"P(Positive) =\", round(p_positive, 4))\nprint(\"P(Disease | Positive) =\", round(posterior, 4))\n# Even with a 99% sensitive test, most positives are false alarms\n# because the disease is rare: the base rate dominates.</pre>",
+      "task": "By hand, solve this: a disease affects 2 percent of a population. A test detects it with probability 0.95 when present, and gives a false positive with probability 0.10 when absent. A patient tests positive — compute the probability they have the disease, showing the prior, likelihood, evidence and posterior steps. Then draw a Bayesian network for WetGrass with parents Rain and Sprinkler, write the shape of each CPT (how many rows each needs), and state one conditional independence the graph claims, in words.",
+      "checks": [
+        [
+          "State Bayes theorem and name each term.",
+          "P(A given B) = P(B given A) P(A) / P(B). P(A) is the prior, P(B given A) the likelihood, P(B) the evidence, and P(A given B) the posterior."
+        ],
+        [
+          "Why can a 99 percent accurate test still give mostly false positives?",
+          "Because of the base rate: if the disease is very rare, the large healthy population produces more false positives than the tiny diseased population produces true positives, so the posterior stays low."
+        ],
+        [
+          "What does a CPT store, and how big is it?",
+          "A conditional probability table stores P(node given parents) for every combination of parent values. With k boolean parents it needs 2 to the power k rows."
+        ],
+        [
+          "What does d-separation tell you?",
+          "It is the graphical test for conditional independence in a Bayesian network: whether evidence blocks the flow of dependence between two variables along every path between them."
+        ]
+      ],
+      "interview": [
+        [
+          "Explain explaining away with a simple example.",
+          "If the alarm rings, burglary and earthquake both become more likely. But if you then learn an earthquake definitely happened, burglary becomes less likely again — the earthquake explains away the alarm. Observing a common effect makes its causes dependent."
+        ],
+        [
+          "Why use a Bayesian network instead of the full joint table?",
+          "The full joint over n boolean variables needs 2 to the power n entries. A network factors it into small CPTs using conditional independence, so storage and reasoning scale — and the structure itself shows what depends on what."
+        ]
+      ],
+      "cards": [
+        [
+          "Conditional probability",
+          "P(A given B) = P(A, B) / P(B): belief in A after learning B."
+        ],
+        [
+          "Bayes theorem",
+          "P(A given B) = P(B given A) P(A) / P(B): posterior from likelihood times prior, normalised by evidence."
+        ],
+        [
+          "Prior and posterior",
+          "The prior is belief before evidence; the posterior is belief after conditioning on evidence."
+        ],
+        [
+          "Bayesian network",
+          "A directed acyclic graph of variables with a CPT per node, defining the full joint as a product of conditionals."
+        ],
+        [
+          "CPT",
+          "Conditional probability table: P(node given parents) for every combination of parent values."
+        ],
+        [
+          "d-separation",
+          "The graphical criterion deciding conditional independence in a Bayesian network from the graph structure and observed nodes."
+        ]
+      ]
+    },
+    {
+      "id": "S6.15",
+      "module": "S6",
+      "t": "Machine Learning & NLP Basics",
+      "sub": "Learning from data, and text as data",
+      "mins": 45,
+      "goal": "By the end you can distinguish supervised, unsupervised and reinforcement learning, explain decision trees and k-NN, describe how a perceptron and a small neural network train, and walk the NLP pipeline through to TF-IDF.",
+      "body": "<h4>1. Three kinds of learning: supervised, unsupervised, reinforcement</h4><p><code>Machine learning</code> builds behaviour from data instead of hand-written rules. In <code>supervised learning</code> the data comes with correct answers (labels) and the model learns to predict them: classification when the answer is a category (spam or not), regression when it is a number (house price). In <code>unsupervised learning</code> there are no labels and the model finds structure: clustering groups similar items, dimensionality reduction compresses them. In <code>reinforcement learning</code> an agent acts in an environment and learns from rewards and penalties over time, trading off exploring new actions against exploiting known good ones.</p><p>Two ideas govern all three. First, the split between <code>training data</code> (what the model learns from) and <code>test data</code> (what honestly measures it) — evaluating on training data proves nothing. Second, <code>overfitting</code>: a model that memorises training examples, noise included, fails on new data, while underfitting is too simple to capture the pattern. Every algorithm choice below is really a choice about where to sit on that bias-variance trade-off, and every exam answer should mention it.</p><h4>2. Decision trees and k-NN: two classic classifiers</h4><p>A <code>decision tree</code> classifies by asking a sequence of questions about features: each internal node tests one feature, each branch is an answer, each leaf is a prediction. Training picks, at each node, the split that best separates the classes — measured by <code>information gain</code> (reduction in entropy) or Gini impurity — and recurses until leaves are pure or a stopping rule fires. Trees are readable (you can print the rules) but a single deep tree overfits easily; pruning and ensembles like random forests exist to fix exactly that.</p><p><code>k-nearest neighbours</code> (k-NN) takes the opposite approach: store all training points, and classify a new point by majority vote among its k closest neighbours under some distance, usually Euclidean. There is almost no training, but prediction is slow and everything depends on k and on feature scaling — an unscaled feature with big numbers dominates the distance. Small k overfits (noisy boundaries), large k oversmooths. The code sample implements k-NN from scratch so you can see there is no magic: distance, sort, vote.</p><h4>3. Neural networks: perceptron, layers and training</h4><p>A <code>perceptron</code> is the smallest neural unit: it multiplies each input by a weight, adds a bias, passes the sum through an <code>activation function</code>, and outputs the result. A single perceptron can only draw one straight decision boundary — it famously cannot learn XOR. Stacking perceptrons into <code>layers</code> fixes that: hidden layers build intermediate features, and with enough units a network can approximate almost any function. Inputs flow forward through the network (the <code>forward pass</code>) to produce a prediction.</p><p>Training adjusts the weights so predictions improve. A <code>loss function</code> measures error; <code>backpropagation</code> computes, by the chain rule, how each weight contributed to that error; and <code>gradient descent</code> nudges every weight a small step (scaled by the <code>learning rate</code>) in the direction that reduces loss. Repeat over the data many times (epochs) and the network fits the pattern. In M5 you used large pretrained networks through APIs — this is the machinery inside them, at toy scale: weights, activations, loss, gradients.</p><h4>4. NLP pipeline: from raw text to TF-IDF</h4><p><code>Natural language processing</code> turns text into numbers a model can use. The classic pipeline: <code>tokenisation</code> splits text into tokens (words or subwords); normalisation lowercases and strips punctuation; <code>stop-word removal</code> drops frequent function words like the and is; <code>stemming</code> or lemmatisation reduces words to a root form (running, runs to run). What remains is a vocabulary, and each document becomes a vector over it — the <code>bag-of-words</code> representation, which counts words and ignores order.</p><p>Raw counts over-reward common words, so <code>TF-IDF</code> reweights them: term frequency (how often a word appears in this document) times inverse document frequency (how rare it is across all documents). Words appearing everywhere score near zero; words distinctive to one document score high. This is exactly the machinery text mining uses on document collections — TF-IDF vectors over document text, clustered to find topic areas. And it is the direct ancestor of the embeddings you met in 5.5: TF-IDF counts words, embeddings learn meaning, but both answer the same question — how to turn text into geometry.</p><pre>import math\nfrom collections import Counter\n\ntrain = [\n    ((1, 1), \"A\"), ((2, 1), \"A\"), ((1, 2), \"A\"),\n    ((8, 8), \"B\"), ((9, 8), \"B\"), ((8, 9), \"B\"),\n]\n\ndef dist(p, q):\n    return math.sqrt((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2)\n\ndef knn(point, k):\n    ranked = sorted(train, key=lambda item: dist(point, item[0]))\n    votes = Counter(label for _, label in ranked[:k])\n    return votes.most_common(1)[0][0]\n\nprint(knn((2, 2), 3))   # A\nprint(knn((7, 9), 3))   # B</pre>",
+      "task": "By hand, classify the point (3, 3) with k-NN using the six training points from the code sample: compute all six distances, rank them, and give the prediction for k equals 1, 3 and 5, noting where the answer changes. Then compute TF-IDF by hand for the word goal in a three-document corpus you invent (two documents mention goal once each, one does not mention it), showing term frequency, document frequency and the final score. Finish with two lines on how overfitting would show up in each method.",
+      "checks": [
+        [
+          "What separates supervised from unsupervised learning?",
+          "Supervised learning trains on labelled examples to predict the label for new inputs. Unsupervised learning has no labels and finds structure such as clusters in the data itself."
+        ],
+        [
+          "Why must test data be separate from training data?",
+          "A model can memorise training examples, so accuracy on them is meaningless. Held-out test data measures generalisation — performance on examples the model has never seen."
+        ],
+        [
+          "Why can a single perceptron not learn XOR?",
+          "A perceptron draws one linear decision boundary, and XOR is not linearly separable — no single straight line separates its classes. Hidden layers are needed to build non-linear features."
+        ],
+        [
+          "What does TF-IDF reward, in one sentence?",
+          "It rewards words that are frequent in one document but rare across the whole corpus — the words that make that document distinctive."
+        ]
+      ],
+      "interview": [
+        [
+          "Explain overfitting and two ways to fight it.",
+          "Overfitting is memorising training data including its noise, so test performance collapses. Fight it with more training data, simpler models or pruning, regularisation that penalises complexity, and honest validation on held-out data to catch it."
+        ],
+        [
+          "How does TF-IDF connect to embeddings?",
+          "TF-IDF turns documents into sparse word-count vectors that can be clustered to map topic areas. Embeddings from 5.5 do the same job with learned meaning instead of word counts — TF-IDF is the transparent baseline, embeddings the richer successor."
+        ]
+      ],
+      "cards": [
+        [
+          "Supervised learning",
+          "Learning from labelled examples to predict labels (classification) or values (regression) for new inputs."
+        ],
+        [
+          "Overfitting",
+          "Memorising training data including noise, so performance on unseen test data collapses."
+        ],
+        [
+          "Decision tree",
+          "A classifier that asks a sequence of feature questions, choosing splits by information gain, with predictions at the leaves."
+        ],
+        [
+          "k-NN",
+          "A classifier that labels a point by majority vote of its k nearest training points under a distance measure."
+        ],
+        [
+          "Perceptron",
+          "A single neural unit: weighted sum of inputs plus bias, passed through an activation function."
+        ],
+        [
+          "TF-IDF",
+          "A word weighting: term frequency in a document times inverse document frequency across the corpus, rewarding distinctive words."
+        ]
+      ]
+    }
+  ],
+  "mastery": {}
 }

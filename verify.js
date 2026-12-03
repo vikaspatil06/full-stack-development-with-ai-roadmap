@@ -1,7 +1,7 @@
 /* Verify the built site. Run: node verify.js [port]
    Checks: all pages exist + HTTP 200, every lesson page's red Watch button
-   carries exactly its resolved YouTube URL, prev/next chain covers all 150
-   in order with no dead links/dups, data.js has 150 lessons with
+   carries exactly its resolved YouTube URL, prev/next chain covers all 142
+   in order with no dead links/dups, data.js has 142 lessons with
    titles/subtopics, no stale counts, required element IDs present. */
 'use strict';
 const fs = require('fs');
@@ -22,7 +22,6 @@ const batchA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'new-lessons-b
 const batchB = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'new-lessons-batch-b.json'), 'utf8'));
 const batchC = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'new-lessons-batch-c.json'), 'utf8'));
 const ytBatchC = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'youtube-links-batch-c.json'), 'utf8'));
-const ytBatchD = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'youtube-links-batch-d.json'), 'utf8'));
 const ytBatchE = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'youtube-links-batch-e.json'), 'utf8'));
 const ytFixes = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'youtube-links-fixes.json'), 'utf8'));
 
@@ -65,17 +64,15 @@ for (const L of batchA.lessons.concat(batchB.lessons)) {
     expected[L.id] = resolveShared(L.id, target);
   }
 }
-/* batch C/D/E videos + fixes overrides (applied last, mirroring build.js) */
+/* batch C/E videos + fixes overrides (applied last, mirroring build.js) */
 for (const v of ytBatchC) expected[v.id] = v.youtube_url;
-for (const v of ytBatchD) expected[v.id] = v.youtube_url;
 for (const v of ytBatchE) expected[v.id] = v.youtube_url;
 for (const f of ytFixes) { if (f.youtube_url) expected[f.id] = f.youtube_url; }
 
-const ORDER = ['B', 'D', 'M0', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'S6', 'P'];
+const ORDER = ['B', 'D', 'M0', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'S6'];
 function keyOf(id) {
   if (id.indexOf('B.') === 0) return 'B';
   if (id.indexOf('D.') === 0) return 'D';
-  if (id.indexOf('P.') === 0) return 'P';
   if (id.indexOf('S6.') === 0) return 'S6';
   return 'M' + id.split('.')[0];
 }
@@ -85,7 +82,7 @@ const lessonIds = Object.keys(expected).sort(function (a, b) {
   if (ka !== kb) return ka - kb;
   return parseInt(a.split('.')[1], 10) - parseInt(b.split('.')[1], 10);
 });
-check(lessonIds.length === 150, 'expected URL map has 150 lessons (got ' + lessonIds.length + ')');
+check(lessonIds.length === 142, 'expected URL map has 142 lessons (got ' + lessonIds.length + ')');
 function fileFor(id) { return id.replace('.', '-').toLowerCase() + '.html'; }
 
 /* ---- file-level checks (no server needed) ---- */
@@ -107,7 +104,7 @@ for (const id of lessonIds) {
   if (m[1] === expected[id]) ytOk++;
   else ytBad.push(id + ': button=' + m[1] + ' expected=' + expected[id]);
 }
-check(ytOk === 150, 'red Watch button URL matches resolved URL for ' + ytOk + '/150' + (ytBad.length ? ' — ' + ytBad.slice(0, 5).join(' | ') : ''));
+check(ytOk === 142, 'red Watch button URL matches resolved URL for ' + ytOk + '/142' + (ytBad.length ? ' — ' + ytBad.slice(0, 5).join(' | ') : ''));
 
 /* prev/next chain */
 let chainOk = true, chainIssues = [];
@@ -125,17 +122,17 @@ for (let i = 0; i < lessonIds.length; i++) {
   if (!nextId && nextM) { chainOk = false; chainIssues.push(id + ' should have no next link'); }
   chainFiles.push(fileFor(id));
 }
-check(chainOk, 'prev/next chain covers all 150 in order, no dead links, no duplicates' + (chainIssues.length ? ' — ' + chainIssues.slice(0, 5).join(' | ') : ''));
-check(new Set(chainFiles).size === 150, '150 unique lesson files in chain');
+check(chainOk, 'prev/next chain covers all 142 in order, no dead links, no duplicates' + (chainIssues.length ? ' — ' + chainIssues.slice(0, 5).join(' | ') : ''));
+check(new Set(chainFiles).size === 142, '142 unique lesson files in chain');
 
 /* data.js validation */
 const sandbox = { window: {} };
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets', 'js', 'data.js'), 'utf8'), sandbox);
 const FSAI = sandbox.window.FSAI;
-check(FSAI && FSAI.total === 150, 'data.js total is 150');
-check(FSAI.lessons.length === 150, 'data.js has 150 lessons');
-check(FSAI.modules.length === 14, 'data.js has 14 modules');
+check(FSAI && FSAI.total === 142, 'data.js total is 142');
+check(FSAI.lessons.length === 142, 'data.js has 142 lessons');
+check(FSAI.modules.length === 13, 'data.js has 13 modules');
 let dataBad = [];
 for (const L of FSAI.lessons) {
   if (!L.title || !L.sub || !L.url || !L.yt || !L.yt.url) dataBad.push(L.id + ': missing fields');
@@ -146,10 +143,10 @@ for (const L of FSAI.lessons) {
 }
 check(dataBad.length === 0, 'data.js lessons all have title/sub/url/yt/subtopics(>=3)' + (dataBad.length ? ' — ' + dataBad.slice(0, 5).join(' | ') : ''));
 const dataOrder = FSAI.lessons.map(function (l) { return l.id; });
-check(JSON.stringify(dataOrder) === JSON.stringify(lessonIds), 'data.js lesson order matches B -> D -> M9 -> S6 -> P chain');
+check(JSON.stringify(dataOrder) === JSON.stringify(lessonIds), 'data.js lesson order matches B -> D -> M9 -> S6 chain');
 
 /* stale counts */
-const stalePats = ['37 lessons', '47 lessons', '93 lessons', '105 lessons', '127 lessons', '9 modules', '10 modules', '11 modules', '12 modules', '~20 weeks', '20 weeks', '25 weeks', '28 weeks', 'mid-Apr 2027', '20 May 2027', '9 Jun 2027', '27 Nov 2026', 'Hacktopia', '1 Dec 2026', '30 Jun 2027', 'Tue 1 Dec', '1 – 14 Dec', '1 Dec – 19 Apr', 'Weeks 2–5', '8 Dec – 4 Jan', '22 Dec – 18 Jan', '5 – 18 Jan', '19 Jan – 8 Feb', '9 – 22 Feb', '23 Feb – 15 Mar', '16 – 29 Mar', '30 Mar – 19 Apr', '20 – 26 Apr', '27 Apr – 17 May', '18 May – 7 Jun', '8 – 28 Jun', '29 – 30 Jun', '1 – 7 Dec', '8 – 14 Dec', '15 – 21 Dec', '22 – 28 Dec', '29 Dec – 4 Jan'];
+const stalePats = ['37 lessons', '47 lessons', '93 lessons', '105 lessons', '127 lessons', '9 modules', '10 modules', '11 modules', '12 modules', '~20 weeks', '20 weeks', '25 weeks', '28 weeks', 'mid-Apr 2027', '20 May 2027', '9 Jun 2027', '27 Nov 2026', 'Hacktopia', '1 Dec 2026', '30 Jun 2027', 'Tue 1 Dec', '1 – 14 Dec', '1 Dec – 19 Apr', 'Weeks 2–5', '8 Dec – 4 Jan', '22 Dec – 18 Jan', '5 – 18 Jan', '19 Jan – 8 Feb', '9 – 22 Feb', '23 Feb – 15 Mar', '16 – 29 Mar', '30 Mar – 19 Apr', '20 – 26 Apr', '27 Apr – 17 May', '18 May – 7 Jun', '8 – 28 Jun', '29 – 30 Jun', '1 – 7 Dec', '8 – 14 Dec', '15 – 21 Dec', '22 – 28 Dec', '29 Dec – 4 Jan', '150 lessons', '14 modules', '8 Jul 2027', '31 weeks', '31-week plan', 'Bio-Rad', 'Patent Landscape', 'modules/p.html', '13 – 26 Jan', '27 Jan – 16 Feb', '17 Feb – 2 Mar', '3 – 23 Mar', '24 Mar – 6 Apr', '7 – 27 Apr', '28 Apr – 4 May', '5 – 25 May', '26 May – 15 Jun', '16 Jun – 6 Jul', '7 – 8 Jul', 'Weeks 6–7', 'Weeks 8–10', 'Weeks 28–30', 'Wk 31'];
 let staleHits = [];
 for (const f of files) {
   if (f === 'README.md') continue;
@@ -164,16 +161,19 @@ for (const id of ['ringFg', 'ringPct', 'statLessons', 'statXp', 'statStreak', 's
   check(home.indexOf('id="' + id + '"') !== -1, 'home has #' + id);
 }
 check(home.indexOf('data-page="home"') !== -1, 'home body[data-page=home]');
-check((home.match(/data-module-progress/g) || []).length === 14, 'home has 14 module progress blocks');
+check((home.match(/data-module-progress/g) || []).length === 13, 'home has 13 module progress blocks');
 check(home.indexOf('data-filter="dsa"') !== -1, 'home has DSA filter');
-check(home.indexOf('data-filter="project"') !== -1 && home.indexOf('data-filter="sem6"') !== -1, 'home has Bio-Rad + Sem 6 filters');
-check(home.indexOf('150 lessons') !== -1 && home.indexOf('14 modules') !== -1, 'home shows 150 lessons / 14 modules');
-check(home.indexOf('9 Dec 2026') !== -1 && home.indexOf('4 Jan 2027') !== -1 && home.indexOf('8 Jul 2027') !== -1, 'home shows new plan dates (9 Dec 2026 start, Sem 6 4 Jan 2027, ends 8 Jul 2027)');
-check(home.indexOf('Wed 9 Dec 2026') !== -1 && home.indexOf('31 weeks') !== -1 && home.indexOf('31-week plan to 8 Jul 2027') !== -1, 'home shows Wed 9 Dec 2026 start + 31-week plan to 8 Jul 2027');
-check(home.indexOf('9 – 15 Dec') !== -1 && home.indexOf('16 – 22 Dec') !== -1 && home.indexOf('23 – 29 Dec') !== -1 && home.indexOf('30 Dec – 5 Jan') !== -1 && home.indexOf('7 – 8 Jul') !== -1, 'timeline week ranges realigned (Wk1 9–15 Dec, Wk2 16–22 Dec, Wk3 23–29 Dec, Wk4 30 Dec–5 Jan, Wk31 7–8 Jul)');
+check(home.indexOf('data-filter="project"') === -1 && home.indexOf('data-filter="sem6"') !== -1, 'home has Sem 6 filter and no Bio-Rad filter');
+check(home.indexOf('142 lessons') !== -1 && home.indexOf('13 modules') !== -1, 'home shows 142 lessons / 13 modules');
+check(home.indexOf('9 Dec 2026') !== -1 && home.indexOf('4 Jan 2027') !== -1 && home.indexOf('1 Jul 2027') !== -1, 'home shows new plan dates (9 Dec 2026 start, Sem 6 4 Jan 2027, ends 1 Jul 2027)');
+check(home.indexOf('Wed 9 Dec 2026') !== -1 && home.indexOf('30 weeks') !== -1 && home.indexOf('30-week plan to 1 Jul 2027') !== -1, 'home shows Wed 9 Dec 2026 start + 30-week plan to 1 Jul 2027');
+check(home.indexOf('9 – 15 Dec') !== -1 && home.indexOf('16 – 22 Dec') !== -1 && home.indexOf('23 – 29 Dec') !== -1 && home.indexOf('30 Dec – 5 Jan') !== -1 && home.indexOf('30 Jun – 1 Jul') !== -1, 'timeline week ranges realigned (Wk1 9–15 Dec, Wk2 16–22 Dec, Wk3 23–29 Dec, Wk4 30 Dec–5 Jan, Wk30 30 Jun–1 Jul)');
 check(home.indexOf('S6.1–S6.3') !== -1 && home.indexOf('S6.4–S6.10') !== -1 && home.indexOf('S6.11–S6.15') !== -1, 'Sem 6 pre-study re-paced (Wk2 S6.1–3, Wk3 S6.4–10, Wk4 S6.11–15 — done by 3 Jan)');
-check(home.indexOf('16 Dec – 3 Jan') !== -1 && home.indexOf('9 Dec – 27 Apr') !== -1 && home.indexOf('16 Jun – 6 Jul') !== -1, 'module chips realigned (S6 16 Dec–3 Jan, D 9 Dec–27 Apr, M9 16 Jun–6 Jul)');
-check(home.indexOf('modules/p.html') !== -1 && home.indexOf('modules/s6.html') !== -1, 'home links to Bio-Rad + Sem 6 module pages');
+check(home.indexOf('16 Dec – 3 Jan') !== -1 && home.indexOf('9 Dec – 20 Apr') !== -1 && home.indexOf('9 – 29 Jun') !== -1 && home.indexOf('30 Dec – 19 Jan') !== -1, 'module chips realigned (S6 16 Dec–3 Jan, D 9 Dec–20 Apr, M0 30 Dec–19 Jan, M9 9–29 Jun)');
+check(home.indexOf('modules/p.html') === -1 && home.indexOf('modules/s6.html') !== -1, 'home links to Sem 6 module page and not to Bio-Rad');
+check(!fs.existsSync(path.join(ROOT, 'modules', 'p.html')), 'Bio-Rad module page modules/p.html is gone');
+check(!fs.existsSync(path.join(ROOT, 'lessons', 'p-1.html')) && !fs.existsSync(path.join(ROOT, 'lessons', 'p-8.html')), 'Bio-Rad lesson pages lessons/p-*.html are gone');
+check(FSAI.lessons.every(function (l) { return l.id.indexOf('P.') !== 0 && l.module !== 'P'; }), 'data.js has no P lessons or P module');
 check(home.indexOf('id="modDropBtn"') !== -1, 'home has Modules dropdown button');
 let modOk = true;
 for (const k of ORDER) {
@@ -184,7 +184,7 @@ for (const k of ORDER) {
   if (t.indexOf('data-module="' + k + '"') === -1) { modOk = false; console.log('FAIL module ' + k + ' missing data-module'); }
   if ((t.match(/class="mastery-check"/g) || []).length !== 3) { modOk = false; console.log('FAIL module ' + k + ' mastery-check count != 3'); }
 }
-check(modOk, 'all 14 module pages have modProgFill/modProgText/startNextBtn/masteryCount/jumpSelect + 3 mastery checks');
+check(modOk, 'all 13 module pages have modProgFill/modProgText/startNextBtn/masteryCount/jumpSelect + 3 mastery checks');
 let lesOk = true, lesIssues = [];
 for (const id of lessonIds) {
   const t = fs.readFileSync(path.join(ROOT, 'lessons', fileFor(id)), 'utf8');
@@ -202,7 +202,7 @@ for (const id of lessonIds) {
   if (id.indexOf('D.') === 0 && t.indexOf('dsa-practice') === -1) { lesOk = false; lesIssues.push(id + ' missing DSA practice box'); }
   if (id.indexOf('D.') === 0 && t.indexOf('class="challenge"') === -1) { lesOk = false; lesIssues.push(id + ' missing coding challenge block'); }
 }
-check(lesOk, 'all 150 lesson pages have required IDs + quiz (knew+missed, 2+) + 2 interview + flashcards + review star + 8 accordions + DSA challenges' + (lesIssues.length ? ' — ' + lesIssues.slice(0, 5).join(' | ') : ''));
+check(lesOk, 'all 142 lesson pages have required IDs + quiz (knew+missed, 2+) + 2 interview + flashcards + review star + 8 accordions + DSA challenges' + (lesIssues.length ? ' — ' + lesIssues.slice(0, 5).join(' | ') : ''));
 
 /* original content preservation: every original goal/task/check text appears in its new page */
 let presOk = true, presIssues = [];
@@ -277,12 +277,12 @@ for (const rule of ['.xp-badge{', '.nav-toggle{display:none', '.nav-drop-menu{di
 check(cssOk, 'style.css parses: balanced comments/braces, navbar/XP/dropdown/filter rules present' + (cssIssues.length ? ' — ' + cssIssues.join(' | ') : ''));
 const appTxt = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
 let navOk = true, navIssues = [];
-const samplePages = ['index.html', 'modules/d.html', 'modules/p.html', 'modules/s6.html', 'lessons/d-1.html', 'lessons/p-1.html', 'lessons/s6-1.html', 'lessons/8-4.html'];
+const samplePages = ['index.html', 'modules/d.html', 'modules/s6.html', 'lessons/d-1.html', 'lessons/s6-1.html', 'lessons/s6-15.html', 'lessons/8-4.html'];
 for (const f of samplePages) {
   const t = fs.readFileSync(path.join(ROOT, f), 'utf8');
-  if (t.indexOf('assets/css/style.css?v=6') === -1 && t.indexOf('../assets/css/style.css?v=6') === -1) { navOk = false; navIssues.push(f + ' missing ?v=6 on style.css'); }
-  if (t.indexOf('assets/js/data.js?v=6') === -1 && t.indexOf('../assets/js/data.js?v=6') === -1) { navOk = false; navIssues.push(f + ' missing ?v=6 on data.js'); }
-  if (t.indexOf('assets/js/app.js?v=6') === -1 && t.indexOf('../assets/js/app.js?v=6') === -1) { navOk = false; navIssues.push(f + ' missing ?v=6 on app.js'); }
+  if (t.indexOf('assets/css/style.css?v=7') === -1 && t.indexOf('../assets/css/style.css?v=7') === -1) { navOk = false; navIssues.push(f + ' missing ?v=7 on style.css'); }
+  if (t.indexOf('assets/js/data.js?v=7') === -1 && t.indexOf('../assets/js/data.js?v=7') === -1) { navOk = false; navIssues.push(f + ' missing ?v=7 on data.js'); }
+  if (t.indexOf('assets/js/app.js?v=7') === -1 && t.indexOf('../assets/js/app.js?v=7') === -1) { navOk = false; navIssues.push(f + ' missing ?v=7 on app.js'); }
   if (t.indexOf('>How to study</a>') !== -1 || t.indexOf('>Schedule</a>') !== -1 || t.indexOf('>Mastery check</a>') !== -1) { navOk = false; navIssues.push(f + ' still has a removed nav link'); }
   if (t.indexOf('aria-expanded="false">Show lessons') === -1 && f === 'index.html') { navOk = false; navIssues.push('index module cards not collapsed by default'); }
 }
@@ -291,7 +291,7 @@ if (cssTxt.indexOf('max-width:1100px') === -1) { navOk = false; navIssues.push('
 if (cssTxt.indexOf('.nav{flex-wrap:nowrap}') === -1 || cssTxt.indexOf('.brand{white-space:nowrap') === -1) { navOk = false; navIssues.push('style.css missing no-wrap navbar hardening'); }
 if (appTxt.indexOf('isModCollapsed(mod, true)') === -1) { navOk = false; navIssues.push('app.js module cards do not default collapsed'); }
 if (appTxt.indexOf('innerWidth > 1100') === -1) { navOk = false; navIssues.push('app.js resize handler still uses 860'); }
-check(navOk, 'navbar fix: ?v=6 on all assets, slim nav, 1100px breakpoint, cards collapsed by default' + (navIssues.length ? ' — ' + navIssues.join(' | ') : ''));
+check(navOk, 'navbar fix: ?v=7 on all assets, slim nav, 1100px breakpoint, cards collapsed by default' + (navIssues.length ? ' — ' + navIssues.join(' | ') : ''));
 
 /* ---- Nov 2026 round: theme, highlighter, practice, daily, challenges ---- */
 let featOk = true, featIssues = [];
@@ -336,7 +336,7 @@ server.listen(PORT, function () {
       res.resume();
       res.on('end', function () {
         if (++done === urls.length) {
-          check(bad.length === 0, 'HTTP 200 for ' + urls.length + ' URLs (index + practice + 14 modules + 150 lessons + 3 assets)' + (bad.length ? ' — ' + bad.join(', ') : ''));
+          check(bad.length === 0, 'HTTP 200 for ' + urls.length + ' URLs (index + practice + 13 modules + 142 lessons + 3 assets)' + (bad.length ? ' — ' + bad.join(', ') : ''));
           server.close();
           console.log(failures === 0 ? '\nALL CHECKS PASSED' : '\n' + failures + ' CHECK(S) FAILED');
           process.exit(failures === 0 ? 0 : 1);
