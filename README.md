@@ -68,3 +68,4 @@ Then open http://localhost:8080
 Deployed with GitHub Pages from `main`.
 
 Study plan: 30 weeks, 18 Dec 2026 – 10 Jul 2027.
+Last updated: 18 Dec 2026.
