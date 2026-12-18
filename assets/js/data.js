@@ -7,7 +7,7 @@ window.FSAI = {
       "title": "Basics — Start From Zero",
       "desc": "True-beginner foundations: HTML, CSS and JavaScript from a blank file, Python from zero, Git and VS Code. No prior knowledge assumed — if you have never written a line of code, start here.",
       "meta": [
-        "Weeks 1–2 • 9 – 22 Dec",
+        "Weeks 1–2 • 18 – 31 Dec",
         "Skills: HTML • CSS • JS • Python • Git • VS Code"
       ],
       "track": "basics",
@@ -19,7 +19,7 @@ window.FSAI = {
       "title": "DSA — Data Structures & Algorithms",
       "desc": "The interview filter. Patterns, not memorization: complexity, arrays, strings, recursion, linked lists, stacks, trees, heaps, graphs and DP — on Striver’s A2Z sheet with LeetCode practice, a mistake log, spaced re-solves and a Sunday contest. Runs daily alongside the full-stack track.",
       "meta": [
-        "Weeks 1–19 • 9 Dec – 20 Apr",
+        "Weeks 1–19 • 18 Dec – 29 Apr",
         "Spine: Striver A2Z • Practice: LeetCode"
       ],
       "track": "dsa",
@@ -31,7 +31,7 @@ window.FSAI = {
       "title": "Foundations — How the Web Actually Works",
       "desc": "HTTP, the browser rendering path, semantic HTML, the CSS box model, and JavaScript as behaviour. The base everything else stands on.",
       "meta": [
-        "Weeks 4–6 • 30 Dec – 19 Jan",
+        "Weeks 4–6 • 8 – 28 Jan",
         "Files: index.html • style.css • app.js"
       ],
       "track": "frontend",
@@ -43,7 +43,7 @@ window.FSAI = {
       "title": "JavaScript Deep + Modern Frontend",
       "desc": "From JS that works to JS you can reason about — ES6+, async, state — then React, because that is what full-stack roles actually ask for.",
       "meta": [
-        "Weeks 7–9 • 20 Jan – 9 Feb",
+        "Weeks 7–9 • 29 Jan – 18 Feb",
         "Files: learn.js • sync.js • mastery.js"
       ],
       "track": "frontend",
@@ -55,7 +55,7 @@ window.FSAI = {
       "title": "Python Fluency — The Language Skillzify Teaches & Uses",
       "desc": "Python is both the subject and a tool: it generates Skillzify's flowcharts and it's the language of AI. Learn it to advanced level, in PyCharm.",
       "meta": [
-        "Weeks 10–11 • 10 – 23 Feb",
+        "Weeks 10–11 • 19 Feb – 4 Mar",
         "Files: flowchart-gen.py • flowchart-algo.py"
       ],
       "track": "backend",
@@ -67,7 +67,7 @@ window.FSAI = {
       "title": "Backend — Node.js & Express, Properly",
       "desc": "Skillzify's entire backend is one 41KB server.js. By the end of this module you should be able to write it — and explain every protection inside it.",
       "meta": [
-        "Weeks 12–14 • 24 Feb – 16 Mar",
+        "Weeks 12–14 • 5 – 25 Mar",
         "Files: server.js • package.json • .env"
       ],
       "track": "backend",
@@ -79,7 +79,7 @@ window.FSAI = {
       "title": "Data & Auth — Firebase, plus SQL",
       "desc": "Firestore's merge rules are the cleverest part of Skillzify. Learn them deeply — then learn relational data, because most companies do not run on Firestore.",
       "meta": [
-        "Weeks 15–16 • 17 – 30 Mar",
+        "Weeks 15–16 • 26 Mar – 8 Apr",
         "Files: auth.js • sync.js • firestore.rules"
       ],
       "track": "database",
@@ -91,7 +91,7 @@ window.FSAI = {
       "title": "AI Engineering — From Gemini Calls to RAG Systems ★",
       "desc": "The longest module, on purpose. Skillzify already does real AI engineering — failover, rotation, caps. This module teaches the concepts underneath, plus the RAG stack sold elsewhere as 'AI full stack'.",
       "meta": [
-        "Weeks 17–19 • 31 Mar – 20 Apr",
+        "Weeks 17–19 • 9 – 29 Apr",
         "Files: ai.js • server.js AI routes • 15 modes"
       ],
       "track": "ai",
@@ -103,7 +103,7 @@ window.FSAI = {
       "title": "Product Tools — Editor, In-Browser Runtime & Diagrams",
       "desc": "The 'how does the compiler run Python with no server?' module. Short, fascinating, and what makes Skillzify different from a tutorial site.",
       "meta": [
-        "Week 20 • 21 – 27 Apr",
+        "Week 20 • 30 Apr – 6 May",
         "Files: compiler.html • Pyodide • CodeMirror • Mermaid"
       ],
       "track": "frontend",
@@ -115,7 +115,7 @@ window.FSAI = {
       "title": "Android — Kotlin & Jetpack Compose",
       "desc": "Same product, second platform, same Firebase backend. Learn it screen by screen in Android Studio, saving Chaquopy for last.",
       "meta": [
-        "Weeks 21–23 • 28 Apr – 18 May",
+        "Weeks 21–23 • 7 – 27 May",
         "Files: android/ • Gradle 8.10.2 • JDK 17"
       ],
       "track": "android",
@@ -127,7 +127,7 @@ window.FSAI = {
       "title": "DevOps, Cloud & Shipping Like a Professional",
       "desc": "You already use GitHub Actions, Render and GA4 — now understand them line by line, and add the AWS/Docker literacy internships expect.",
       "meta": [
-        "Weeks 24–26 • 19 May – 8 Jun",
+        "Weeks 24–26 • 28 May – 17 Jun",
         "Files: build-apk.yml • render.yaml • SECURITY.md"
       ],
       "track": "devops",
@@ -139,7 +139,7 @@ window.FSAI = {
       "title": "M9 — Industry Add-Ons",
       "desc": "The industry layer on top of the Skillzify stack: React hooks, TypeScript, SQL deep, Vitest/Jest testing, system design for interviews, AWS basics, Docker Compose, Next.js, WebSockets and web performance. The tools job descriptions ask for, sequenced after the core stack.",
       "meta": [
-        "Weeks 27–29 • 9 – 29 Jun",
+        "Weeks 27–29 • 18 Jun – 8 Jul",
         "Skills: React • TypeScript • SQL • AWS • Next.js • Testing"
       ],
       "track": "industry",
@@ -149,9 +149,9 @@ window.FSAI = {
       "id": "S6",
       "badge": "S6",
       "title": "Sem 6 — College Pre-Study",
-      "desc": "Pre-study for Semester 6 (college starts Mon 4 Jan 2027), front-loaded into December: Distributed Systems and Resource Management (transparency, logical clocks, consistency, Raft/Paxos, MapReduce), Internet of Things (architecture, sensors, MQTT/CoAP/LoRaWAN, edge vs cloud, security), and academic Artificial Intelligence (agents & PEAS, search incl. A*, logic, Bayesian networks, ML/NLP basics — the theory under Module 5). No exact syllabus yet, so standard topic coverage.",
+      "desc": "Pre-study for Semester 6 (college starts Mon 4 Jan 2027), front-loaded from 18 Dec 2026 to 3 Jan 2027: Distributed Systems and Resource Management (transparency, logical clocks, consistency, Raft/Paxos, MapReduce), Internet of Things (architecture, sensors, MQTT/CoAP/LoRaWAN, edge vs cloud, security), and academic Artificial Intelligence (agents & PEAS, search incl. A*, logic, Bayesian networks, ML/NLP basics — the theory under Module 5). No exact syllabus yet, so standard topic coverage.",
       "meta": [
-        "Weeks 2–4 • 16 Dec – 3 Jan",
+        "Weeks 1–3 • 18 Dec – 3 Jan",
         "Subjects: Distributed Systems • IoT • AI"
       ],
       "track": "sem6",

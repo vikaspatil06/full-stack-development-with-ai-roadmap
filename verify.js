@@ -146,7 +146,7 @@ const dataOrder = FSAI.lessons.map(function (l) { return l.id; });
 check(JSON.stringify(dataOrder) === JSON.stringify(lessonIds), 'data.js lesson order matches B -> D -> M9 -> S6 chain');
 
 /* stale counts */
-const stalePats = ['37 lessons', '47 lessons', '93 lessons', '105 lessons', '127 lessons', '9 modules', '10 modules', '11 modules', '12 modules', '~20 weeks', '20 weeks', '25 weeks', '28 weeks', 'mid-Apr 2027', '20 May 2027', '9 Jun 2027', '27 Nov 2026', 'Hacktopia', '1 Dec 2026', '30 Jun 2027', 'Tue 1 Dec', '1 – 14 Dec', '1 Dec – 19 Apr', 'Weeks 2–5', '8 Dec – 4 Jan', '22 Dec – 18 Jan', '5 – 18 Jan', '19 Jan – 8 Feb', '9 – 22 Feb', '23 Feb – 15 Mar', '16 – 29 Mar', '30 Mar – 19 Apr', '20 – 26 Apr', '27 Apr – 17 May', '18 May – 7 Jun', '8 – 28 Jun', '29 – 30 Jun', '1 – 7 Dec', '8 – 14 Dec', '15 – 21 Dec', '22 – 28 Dec', '29 Dec – 4 Jan', '150 lessons', '14 modules', '8 Jul 2027', '31 weeks', '31-week plan', 'Bio-Rad', 'Patent Landscape', 'modules/p.html', '13 – 26 Jan', '27 Jan – 16 Feb', '17 Feb – 2 Mar', '3 – 23 Mar', '24 Mar – 6 Apr', '7 – 27 Apr', '28 Apr – 4 May', '5 – 25 May', '26 May – 15 Jun', '16 Jun – 6 Jul', '7 – 8 Jul', 'Weeks 6–7', 'Weeks 8–10', 'Weeks 28–30', 'Wk 31'];
+const stalePats = ['37 lessons', '47 lessons', '93 lessons', '105 lessons', '127 lessons', '9 modules', '10 modules', '11 modules', '12 modules', '~20 weeks', '20 weeks', '25 weeks', '28 weeks', 'mid-Apr 2027', '20 May 2027', '9 Jun 2027', '27 Nov 2026', 'Hacktopia', '1 Dec 2026', '30 Jun 2027', 'Tue 1 Dec', '1 – 14 Dec', '1 Dec – 19 Apr', 'Weeks 2–5', '8 Dec – 4 Jan', '22 Dec – 18 Jan', '5 – 18 Jan', '19 Jan – 8 Feb', '9 – 22 Feb', '23 Feb – 15 Mar', '16 – 29 Mar', '30 Mar – 19 Apr', '20 – 26 Apr', '27 Apr – 17 May', '18 May – 7 Jun', '8 – 28 Jun', '29 – 30 Jun', '1 – 7 Dec', '8 – 14 Dec', '15 – 21 Dec', '22 – 28 Dec', '29 Dec – 4 Jan', '150 lessons', '14 modules', '8 Jul 2027', '31 weeks', '31-week plan', 'Bio-Rad', 'Patent Landscape', 'modules/p.html', '13 – 26 Jan', '27 Jan – 16 Feb', '17 Feb – 2 Mar', '3 – 23 Mar', '24 Mar – 6 Apr', '7 – 27 Apr', '28 Apr – 4 May', '5 – 25 May', '26 May – 15 Jun', '16 Jun – 6 Jul', '7 – 8 Jul', 'Weeks 6–7', 'Weeks 8–10', 'Weeks 28–30', 'Wk 31', '9 Dec 2026', 'Wed 9 Dec', '9 – 15 Dec', '16 – 22 Dec', '23 – 29 Dec', '30 Dec – 5 Jan', '6 – 12 Jan', '13 – 19 Jan', '20 Jan – 9 Feb', '10 – 23 Feb', '24 Feb – 16 Mar', '17 – 30 Mar', '31 Mar – 20 Apr', '21 – 27 Apr', '28 Apr – 18 May', '19 May – 8 Jun', '9 – 29 Jun', '30 Jun – 1 Jul', '1 Jul 2027', '9 Dec – 20 Apr', '16 Dec – 3 Jan', '30 Dec – 19 Jan', 'Weeks 2–4 • 16 Dec', 'CodeCrafters', 'DevFest', 'placement training', 'first free day'];
 let staleHits = [];
 for (const f of files) {
   if (f === 'README.md') continue;
@@ -165,11 +165,11 @@ check((home.match(/data-module-progress/g) || []).length === 13, 'home has 13 mo
 check(home.indexOf('data-filter="dsa"') !== -1, 'home has DSA filter');
 check(home.indexOf('data-filter="project"') === -1 && home.indexOf('data-filter="sem6"') !== -1, 'home has Sem 6 filter and no Bio-Rad filter');
 check(home.indexOf('142 lessons') !== -1 && home.indexOf('13 modules') !== -1, 'home shows 142 lessons / 13 modules');
-check(home.indexOf('9 Dec 2026') !== -1 && home.indexOf('4 Jan 2027') !== -1 && home.indexOf('1 Jul 2027') !== -1, 'home shows new plan dates (9 Dec 2026 start, Sem 6 4 Jan 2027, ends 1 Jul 2027)');
-check(home.indexOf('Wed 9 Dec 2026') !== -1 && home.indexOf('30 weeks') !== -1 && home.indexOf('30-week plan to 1 Jul 2027') !== -1, 'home shows Wed 9 Dec 2026 start + 30-week plan to 1 Jul 2027');
-check(home.indexOf('9 – 15 Dec') !== -1 && home.indexOf('16 – 22 Dec') !== -1 && home.indexOf('23 – 29 Dec') !== -1 && home.indexOf('30 Dec – 5 Jan') !== -1 && home.indexOf('30 Jun – 1 Jul') !== -1, 'timeline week ranges realigned (Wk1 9–15 Dec, Wk2 16–22 Dec, Wk3 23–29 Dec, Wk4 30 Dec–5 Jan, Wk30 30 Jun–1 Jul)');
-check(home.indexOf('S6.1–S6.3') !== -1 && home.indexOf('S6.4–S6.10') !== -1 && home.indexOf('S6.11–S6.15') !== -1, 'Sem 6 pre-study re-paced (Wk2 S6.1–3, Wk3 S6.4–10, Wk4 S6.11–15 — done by 3 Jan)');
-check(home.indexOf('16 Dec – 3 Jan') !== -1 && home.indexOf('9 Dec – 20 Apr') !== -1 && home.indexOf('9 – 29 Jun') !== -1 && home.indexOf('30 Dec – 19 Jan') !== -1, 'module chips realigned (S6 16 Dec–3 Jan, D 9 Dec–20 Apr, M0 30 Dec–19 Jan, M9 9–29 Jun)');
+check(home.indexOf('18 Dec 2026') !== -1 && home.indexOf('4 Jan 2027') !== -1 && home.indexOf('10 Jul 2027') !== -1, 'home shows new plan dates (18 Dec 2026 start, Sem 6 4 Jan 2027, ends 10 Jul 2027)');
+check(home.indexOf('Fri 18 Dec 2026') !== -1 && home.indexOf('30 weeks') !== -1 && home.indexOf('30-week plan to 10 Jul 2027') !== -1, 'home shows Fri 18 Dec 2026 start + 30-week plan to 10 Jul 2027');
+check(home.indexOf('18 – 24 Dec') !== -1 && home.indexOf('25 – 31 Dec') !== -1 && home.indexOf('1 – 7 Jan') !== -1 && home.indexOf('8 – 14 Jan') !== -1 && home.indexOf('9 – 10 Jul') !== -1, 'timeline week ranges realigned (Wk1 18–24 Dec, Wk2 25–31 Dec, Wk3 1–7 Jan, Wk4 8–14 Jan, Wk30 9–10 Jul)');
+check(home.indexOf('S6.1–S6.3') !== -1 && home.indexOf('S6.4–S6.10') !== -1 && home.indexOf('S6.11–S6.15') !== -1, 'Sem 6 pre-study re-paced (Wk1 S6.1–3, Wk2 S6.4–10, Wk3 S6.11–15 — done by 3 Jan)');
+check(home.indexOf('18 Dec – 3 Jan') !== -1 && home.indexOf('18 Dec – 29 Apr') !== -1 && home.indexOf('18 Jun – 8 Jul') !== -1 && home.indexOf('8 – 28 Jan') !== -1, 'module chips realigned (S6 18 Dec–3 Jan, D 18 Dec–29 Apr, M0 8–28 Jan, M9 18 Jun–8 Jul)');
 check(home.indexOf('modules/p.html') === -1 && home.indexOf('modules/s6.html') !== -1, 'home links to Sem 6 module page and not to Bio-Rad');
 check(!fs.existsSync(path.join(ROOT, 'modules', 'p.html')), 'Bio-Rad module page modules/p.html is gone');
 check(!fs.existsSync(path.join(ROOT, 'lessons', 'p-1.html')) && !fs.existsSync(path.join(ROOT, 'lessons', 'p-8.html')), 'Bio-Rad lesson pages lessons/p-*.html are gone');
@@ -280,9 +280,9 @@ let navOk = true, navIssues = [];
 const samplePages = ['index.html', 'modules/d.html', 'modules/s6.html', 'lessons/d-1.html', 'lessons/s6-1.html', 'lessons/s6-15.html', 'lessons/8-4.html'];
 for (const f of samplePages) {
   const t = fs.readFileSync(path.join(ROOT, f), 'utf8');
-  if (t.indexOf('assets/css/style.css?v=7') === -1 && t.indexOf('../assets/css/style.css?v=7') === -1) { navOk = false; navIssues.push(f + ' missing ?v=7 on style.css'); }
-  if (t.indexOf('assets/js/data.js?v=7') === -1 && t.indexOf('../assets/js/data.js?v=7') === -1) { navOk = false; navIssues.push(f + ' missing ?v=7 on data.js'); }
-  if (t.indexOf('assets/js/app.js?v=7') === -1 && t.indexOf('../assets/js/app.js?v=7') === -1) { navOk = false; navIssues.push(f + ' missing ?v=7 on app.js'); }
+  if (t.indexOf('assets/css/style.css?v=8') === -1 && t.indexOf('../assets/css/style.css?v=8') === -1) { navOk = false; navIssues.push(f + ' missing ?v=8 on style.css'); }
+  if (t.indexOf('assets/js/data.js?v=8') === -1 && t.indexOf('../assets/js/data.js?v=8') === -1) { navOk = false; navIssues.push(f + ' missing ?v=8 on data.js'); }
+  if (t.indexOf('assets/js/app.js?v=8') === -1 && t.indexOf('../assets/js/app.js?v=8') === -1) { navOk = false; navIssues.push(f + ' missing ?v=8 on app.js'); }
   if (t.indexOf('>How to study</a>') !== -1 || t.indexOf('>Schedule</a>') !== -1 || t.indexOf('>Mastery check</a>') !== -1) { navOk = false; navIssues.push(f + ' still has a removed nav link'); }
   if (t.indexOf('aria-expanded="false">Show lessons') === -1 && f === 'index.html') { navOk = false; navIssues.push('index module cards not collapsed by default'); }
 }
@@ -291,7 +291,7 @@ if (cssTxt.indexOf('max-width:1100px') === -1) { navOk = false; navIssues.push('
 if (cssTxt.indexOf('.nav{flex-wrap:nowrap}') === -1 || cssTxt.indexOf('.brand{white-space:nowrap') === -1) { navOk = false; navIssues.push('style.css missing no-wrap navbar hardening'); }
 if (appTxt.indexOf('isModCollapsed(mod, true)') === -1) { navOk = false; navIssues.push('app.js module cards do not default collapsed'); }
 if (appTxt.indexOf('innerWidth > 1100') === -1) { navOk = false; navIssues.push('app.js resize handler still uses 860'); }
-check(navOk, 'navbar fix: ?v=7 on all assets, slim nav, 1100px breakpoint, cards collapsed by default' + (navIssues.length ? ' — ' + navIssues.join(' | ') : ''));
+check(navOk, 'navbar fix: ?v=8 on all assets, slim nav, 1100px breakpoint, cards collapsed by default' + (navIssues.length ? ' — ' + navIssues.join(' | ') : ''));
 
 /* ---- Nov 2026 round: theme, highlighter, practice, daily, challenges ---- */
 let featOk = true, featIssues = [];
